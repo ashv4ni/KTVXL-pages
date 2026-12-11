@@ -125,44 +125,15 @@
     loadSavedState();
     currentExamCode = selectedExamCodes[subject];
     const subjectData = { ktvxl: window.KTVXL_QUESTIONS, tthcm: window.TTHCM_QUESTIONS_DATA, vldc: window.VLDC_QUESTIONS_DATA, xstk: window.XSTK_QUESTIONS_DATA };
-    const subjectLabels = { ktvxl: '⚡ Vi Xử Lý', tthcm: '📕 Tư Tưởng HCM', vldc: '⚛️ Vật Lý ĐC', xstk: '🎲 XS Thống Kê' };
-    for (const [key, label] of Object.entries(subjectLabels)) {
-      const btn = document.getElementById('btn-subj-' + key);
-      if (btn) btn.textContent = label + ' (' + (subjectData[key] || []).length + ')';
+    const formatter = new Intl.NumberFormat('vi-VN');
+    for (const [key, data] of Object.entries(subjectData)) {
+      const button = document.getElementById('btn-subj-' + key);
+      const active = key === subject;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+      button.querySelector('.subject-count').textContent = formatter.format((data || []).length) + ' câu';
     }
     document.title = examConfig.subjects[subject].name + ' • Ôn luyện KMA';
-
-    // Update Header Brand
-    const brandBadge = document.getElementById('app-brand-badge');
-    if (brandBadge) {
-      if (subject === 'xstk') {
-        brandBadge.textContent = '🎲 XSTK';
-        brandBadge.style.background = '#059669';
-        brandBadge.style.color = '#FFF';
-      } else if (subject === 'vldc') {
-        brandBadge.textContent = '⚛️ VLDC';
-        brandBadge.style.background = '#2563EB';
-        brandBadge.style.color = '#FFF';
-      } else if (subject === 'tthcm') {
-        brandBadge.textContent = '📕 TTHCM';
-        brandBadge.style.background = '#EF4444';
-        brandBadge.style.color = '#FFF';
-      } else {
-        brandBadge.textContent = '⚡ KTVXL';
-        brandBadge.style.background = '#000';
-        brandBadge.style.color = 'var(--neo-yellow)';
-      }
-    }
-
-    // Update Subject Toggle Buttons
-    const btnKtvxl = document.getElementById('btn-subj-ktvxl');
-    const btnTthcm = document.getElementById('btn-subj-tthcm');
-    const btnVldc = document.getElementById('btn-subj-vldc');
-    const btnXstk = document.getElementById('btn-subj-xstk');
-    if (btnKtvxl) btnKtvxl.classList.toggle('active', subject === 'ktvxl');
-    if (btnTthcm) btnTthcm.classList.toggle('active', subject === 'tthcm');
-    if (btnVldc) btnVldc.classList.toggle('active', subject === 'vldc');
-    if (btnXstk) btnXstk.classList.toggle('active', subject === 'xstk');
 
     // Update Lab Tab button and Lab containers (Bỏ phần Mô phỏng vật lý và xác suất theo yêu cầu)
     const btnLab = document.getElementById('btn-tab-visualize');
@@ -239,15 +210,17 @@
     renderPracticeQuestions();
     setupKnowledgeHub();
     updateStatsBar();
-    document.getElementById('panel-q-title').textContent = '💡 PHƯƠNG PHÁP & MẸO NHỚ';
+    document.getElementById('panel-q-title').textContent = 'Phương pháp và mẹo nhớ';
     document.getElementById('panel-q-badge').textContent = 'Đang xem';
-    document.getElementById('panel-content').innerHTML = '<div class="panel-placeholder"><p>📚 ' + escapeHtml(examConfig.subjects[subject].name) + '</p><p>Bấm vào câu hỏi để xem phương pháp và mẹo nhớ.</p></div>';
+    document.getElementById('panel-content').innerHTML = '<p class="panel-placeholder">Chọn một câu để xem phương pháp làm bài.</p>';
   }
 
   function updateFilterUI() {
     const sourceSelect = document.getElementById('filter-source');
     if (!sourceSelect) return;
     sourceSelect.innerHTML = '';
+    const byChapter = currentSubject !== 'ktvxl';
+    const chapters = byChapter ? [...new Set(questions.map(q => q.chapter))].filter(Number.isInteger).sort((a, b) => a - b) : [];
     function group(label, entries) {
       const optgroup = document.createElement('optgroup');
       optgroup.label = label;
@@ -261,17 +234,17 @@
     }
     if (currentSubject === 'ktvxl') {
       const official = questions.filter(q => (q.exam_id || '').startsWith('DE_'));
-      group('Đề thi chính thức KMA', [['ALL_EXAMS', '⭐ Tất cả 12 đề thi (' + official.length + ' câu)'],
+      group('Đề thi chính thức KMA', [['ALL_EXAMS', 'Tất cả 12 đề thi (' + official.length + ' câu)'],
         ...[1,2,3,4,5,6,7,8,9,10,11,12].map(n => {
           const code = 'DE_' + String(n).padStart(3, '0');
           return [code, 'Đề kiểm tra ' + String(n).padStart(3, '0') + ' (' + questions.filter(q => q.exam_id === code).length + ' câu)'];
         })]);
-      group('Toàn bộ ngân hàng', [['ALL', '🌟 Toàn bộ ngân hàng (' + questions.length + ' câu)']]);
+      group('Toàn bộ ngân hàng', [['ALL', 'Toàn bộ ngân hàng (' + questions.length + ' câu)']]);
       const parts = [...new Set(questions.map(q => q.exam_id).filter(code => code && code.startsWith('PART_')))];
       group('Chuyên đề bài tập', parts.map(code => [code, questions.find(q => q.exam_id === code).exam_title + ' (' + questions.filter(q => q.exam_id === code).length + ' câu)']));
       currentSource = 'ALL_EXAMS';
     } else {
-      group('Toàn bộ ngân hàng', [['ALL', '🌟 Toàn bộ ngân hàng (' + questions.length + ' câu)']]);
+      group('Toàn bộ ngân hàng', [['ALL', 'Toàn bộ ngân hàng (' + questions.length + ' câu)']]);
       const codes = [...new Set(questions.map(q => q.source))];
       const exams = examConfig.catalog(currentSubject, questions);
       group('Nguồn đề thi & đề cương', codes.map(code => {
@@ -279,8 +252,7 @@
         const question = questions.find(q => q.source === code);
         return [code, (exam ? exam.title : question.source_title || code) + ' (' + questions.filter(q => q.source === code).length + ' câu)'];
       }));
-      const chapterCount = currentSubject === 'xstk' ? 8 : 6;
-      group('Lọc theo chương', Array.from({ length: chapterCount }, (_, i) => i + 1).map(chapter => {
+      group('Lọc theo chương', chapters.map(chapter => {
         const inChapter = questions.filter(q => q.chapter === chapter);
         return ['CHAP_' + chapter, (inChapter[0] ? inChapter[0].chapter_title : 'Chương ' + chapter) + ' (' + inChapter.length + ' câu)'];
       }));
@@ -288,13 +260,12 @@
     }
     sourceSelect.value = currentSource;
     const search = document.getElementById('search-input');
-    if (search) search.placeholder = currentSubject === 'ktvxl' ? '🔍 Tìm TMOD, Baud, PSW, tập lệnh...' : '🔍 Tìm từ khóa trong câu hỏi và đáp án...';
+    if (search) search.placeholder = currentSubject === 'ktvxl' ? 'Tìm TMOD, Baud, PSW, tập lệnh…' : 'Tìm từ khóa trong câu hỏi và đáp án…';
     const btnGroup = document.querySelector('.filter-btn-group');
-    const byChapter = currentSubject !== 'ktvxl';
     if (btnGroup) {
       const secLabel = document.getElementById('filter-secondary-label') || btnGroup.previousElementSibling;
       if (secLabel) secLabel.textContent = byChapter ? 'Chương:' : 'Chuẩn đầu ra:';
-      const entries = byChapter ? Array.from({ length: currentSubject === 'xstk' ? 8 : 6 }, (_, i) => [String(i + 1), 'Chương ' + (i + 1)]) : [['CLO1','CLO1: Tổng quan'],['CLO2','CLO2: Phần cứng & Tập lệnh'],['CLO3','CLO3: Lập trình & Ứng dụng']];
+      const entries = byChapter ? chapters.map(chapter => [String(chapter), 'Chương ' + chapter]) : [['CLO1','CLO1: Tổng quan'],['CLO2','CLO2: Phần cứng & Tập lệnh'],['CLO3','CLO3: Lập trình & Ứng dụng']];
       btnGroup.innerHTML = [['ALL', 'Tất cả'], ...entries].map(([code, text]) => '<button class="neo-filter-btn' + (code === 'ALL' ? ' active' : '') + '" data-clo="' + code + '">' + text + '</button>').join('');
       currentClo = 'ALL';
       btnGroup.querySelectorAll('[data-clo]').forEach(btn => btn.addEventListener('click', () => {
@@ -312,7 +283,7 @@
     if (!btnStart) return;
     const exam = examConfig.catalog(currentSubject, questions).find(item => item.code === currentExamCode);
     const timeMins = examConfig.subjects[currentSubject].minutes;
-    btnStart.textContent = exam ? '🚀 BẮT ĐẦU: ' + exam.title + ' (' + timeMins + ':00)' : 'Chưa có đề thi';
+    btnStart.textContent = exam ? 'Bắt đầu ' + exam.title + ' (' + timeMins + ' phút)' : 'Chưa có đề thi';
   }
 
   function updateExamSetupUI() {
@@ -323,8 +294,7 @@
       currentExamCode = (exams.find(exam => exam.count) || {}).code;
     }
     selectedExamCodes[currentSubject] = currentExamCode;
-    document.getElementById('exam-setup-title').textContent = 'PHÒNG THI THỬ • ' + examConfig.subjects[currentSubject].name.toUpperCase();
-    document.getElementById('btn-tab-exam').textContent = '⏱️ Thi Thử ' + examConfig.subjects[currentSubject].minutes + ' Phút';
+    document.getElementById('exam-setup-title').textContent = 'Thi thử ' + examConfig.subjects[currentSubject].name;
     examGrid.innerHTML = '';
     for (const exam of exams) {
       const card = document.createElement('button');
@@ -438,6 +408,11 @@
     if (elAns) elAns.textContent = answeredCount;
     if (elTot) elTot.textContent = totalCount;
     if (elAcc) elAcc.textContent = accuracy + '%';
+    const progress = document.getElementById('course-progress');
+    if (progress) {
+      progress.max = Math.max(totalCount, 1);
+      progress.value = answeredCount;
+    }
   }
 
   // Tab Navigation
@@ -447,8 +422,11 @@
       btn.addEventListener('click', () => {
         const targetTab = btn.getAttribute('data-tab');
 
-        tabBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        tabBtns.forEach(b => {
+          b.classList.toggle('active', b === btn);
+          if (b === btn) b.setAttribute('aria-current', 'page');
+          else b.removeAttribute('aria-current');
+        });
 
         document.querySelectorAll('.tab-pane').forEach(pane => {
           pane.classList.remove('active');
@@ -597,16 +575,10 @@
       return;
     }
 
-    let subjName = currentSubject === 'xstk' ? 'Xác Suất Thống Kê' : (currentSubject === 'vldc' ? 'Vật Lý Đại Cương' : (currentSubject === 'tthcm' ? 'Tư Tưởng HCM' : 'Vi Xử Lý'));
-    let sourceLabel = currentSource;
-    if (currentSource === 'ALL') sourceLabel = `Toàn Bộ Ngân Hàng ${subjName}`;
-    else if (currentSource === 'ALL_EXAMS') sourceLabel = '7 Đề Thi Chính Thức KMA';
+    const shownCount = Math.min(filtered.length, practiceDisplayLimit);
 
     container.innerHTML = `
-      <div style="font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center;">
-        <span>Hiển thị <strong>${filtered.length}</strong> câu hỏi (${subjName})</span>
-        <span class="neo-badge badge-exam">${sourceLabel}</span>
-      </div>
+      <p class="practice-result-count">Hiển thị <strong>${shownCount}</strong> trên <strong>${filtered.length}</strong> câu phù hợp</p>
     `;
 
     const displayList = filtered.slice(0, practiceDisplayLimit);
@@ -1222,10 +1194,12 @@
   // Setup Knowledge Hub Cards
   function setupKnowledgeHub() {
     const container = document.getElementById('knowledge-chapters-container');
+    const index = document.getElementById('knowledge-index');
     if (!container) return;
-    container.innerHTML = '';
+    container.replaceChildren();
+    index.replaceChildren();
     if (!knowledge || !knowledge.chapters) return;
-    document.querySelector('#tab-knowledge .knowledge-hero h1').textContent = 'KIẾN THỨC TRỌNG TÂM • ' + examConfig.subjects[currentSubject].name.toUpperCase();
+    document.querySelector('#tab-knowledge .knowledge-hero h1').textContent = 'Kiến thức ' + examConfig.subjects[currentSubject].name;
     document.querySelector('#tab-knowledge .knowledge-hero p').textContent = 'Tổng hợp theo các chương trong ngân hàng câu hỏi, kèm công thức, phương pháp và mẹo ôn tập.';
 
     const chapters = [...knowledge.chapters];
@@ -1242,7 +1216,7 @@
       header.className = `chapter-header ${chapterTheme}`;
       header.innerHTML = `
         <div>
-          <span class="neo-badge" style="background:#000; color:#fff; font-size: 0.75rem; margin-bottom: 4px;">${chap.clo || `CHƯƠNG ${chap.num || chap.id}`}</span>
+          <span class="neo-badge badge-exam">${escapeHtml(chap.clo || `Chương ${chap.num || chap.id}`)}</span>
           <h3 class="chapter-title">${escapeHtml(chap.title)}</h3>
         </div>
         <span style="font-size: 1.2rem;">▼</span>
@@ -1394,18 +1368,16 @@
       if (window.KMA_CHAPTER_DIAGRAMS?.has(currentSubject, chap.id)) {
         const actions = document.createElement('div');
         actions.className = 'chapter-diagram-actions';
-        const hint = document.createElement('span');
-        hint.textContent = currentSubject === 'ktvxl' ? 'Khám phá các khối và luồng hoạt động' : 'Khám phá các nội dung và mối liên hệ';
         const diagramButton = document.createElement('button');
         diagramButton.type = 'button';
         diagramButton.className = 'neo-btn neo-btn-sm chapter-diagram-button';
-        diagramButton.textContent = '🧩 Xem đồ thị';
+        diagramButton.textContent = 'Xem đồ thị';
         diagramButton.setAttribute('aria-label', 'Xem đồ thị: ' + chap.title);
         diagramButton.setAttribute('aria-haspopup', 'dialog');
         diagramButton.addEventListener('click', () => window.KMA_CHAPTER_DIAGRAMS.open(chap, {
           subject: currentSubject, trigger: diagramButton, formatText: formatMarkdownText, renderMath
         }));
-        actions.append(hint, diagramButton);
+        actions.append(diagramButton);
         card.appendChild(actions);
       }
       card.appendChild(body);
@@ -1551,12 +1523,25 @@
       const id = body.closest('.chapter-card').dataset.chapterId || 'extra-' + index;
       body.dataset.hlRoot = window.KMA_HIGHLIGHTS_STORE.key(currentSubject, 'knowledge', id);
     });
-    container.querySelectorAll('.chapter-header').forEach(header => {
+    container.querySelectorAll('.chapter-header').forEach((header, position) => {
       const body = header.closest('.chapter-card').querySelector('.chapter-body');
       if (!body) return;
       header.setAttribute('role', 'button');
       header.tabIndex = 0;
       header.setAttribute('aria-expanded', 'true');
+      body.id = 'knowledge-chapter-' + position;
+      header.setAttribute('aria-controls', body.id);
+      const jump = document.createElement('button');
+      jump.type = 'button';
+      jump.className = 'knowledge-index-item';
+      jump.textContent = header.querySelector('.chapter-title').textContent.trim();
+      jump.addEventListener('click', () => {
+        body.hidden = false;
+        header.setAttribute('aria-expanded', 'true');
+        header.focus({ preventScroll: true });
+        header.scrollIntoView({ block: 'start' });
+      });
+      index.appendChild(jump);
       const toggle = () => {
         body.hidden = !body.hidden;
         header.setAttribute('aria-expanded', String(!body.hidden));
@@ -1566,6 +1551,12 @@
         if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(); }
       });
     });
+    if (index.childElementCount) {
+      const heading = document.createElement('h2');
+      heading.className = 'knowledge-index-title';
+      heading.textContent = 'Mục lục';
+      index.prepend(heading);
+    }
     renderMath(container);
   }
 

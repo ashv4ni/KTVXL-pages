@@ -11,11 +11,13 @@
     <style>
       :root {
         color-scheme: light dark;
-        --paper: #fffdf7;
-        --page: #f4f0e5;
-        --ink: #171117;
-        --accent: #ffd400;
-        --muted: #514b55;
+        --paper: #fff;
+        --page: #f2f5fa;
+        --ink: #172a42;
+        --accent: #234fbc;
+        --accent-ink: #fff;
+        --line: #cfd9e7;
+        --muted: #526481;
       }
       * {
         box-sizing: border-box;
@@ -24,20 +26,21 @@
         margin: 0;
         background: var(--page);
         color: var(--ink);
-        font-family: "Be Vietnam Pro", sans-serif;
+        font-family: system-ui, sans-serif;
         line-height: 1.75;
       }
       main {
         max-width: 780px;
-        margin: 36px auto;
+        margin: 42px auto;
         padding: 30px;
-        border: 3px solid #000;
-        border-radius: 16px;
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--accent);
+        border-radius: 8px;
         background: var(--paper);
-        box-shadow: 7px 7px 0 #000;
       }
       h1 {
-        font-size: clamp(24px, 5vw, 32px);
+        font: 800 clamp(24px, 5vw, 36px)/1.2 "Be Vietnam Pro", system-ui, sans-serif;
+        letter-spacing: -.045em;
         line-height: 1.35;
       }
       h2 {
@@ -52,8 +55,8 @@
         display: inline-block;
         padding: 5px 12px;
         background: var(--accent);
-        color: #111;
-        border: 2px solid #000;
+        color: var(--accent-ink);
+        border: 1px solid var(--accent);
         border-radius: 6px;
         font-weight: 800;
         text-decoration: none;
@@ -67,20 +70,23 @@
       }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
-          --paper: #2b2045;
-          --page: #160e25;
-          --ink: #f4f0ff;
-          --muted: #cec4df;
+          --paper: #162338;
+          --page: #101a2a;
+          --ink: #e7eef9;
+          --muted: #afbed3;
+          --accent: #9abaff;
+          --accent-ink: #102144;
+          --line: #364b68;
         }
       }
       :root[data-theme="dark"] {
-        --paper: #2b2045; --page: #160e25; --ink: #f4f0ff; --muted: #cec4df;
+        --paper: #162338; --page: #101a2a; --ink: #e7eef9; --muted: #afbed3;
+        --accent: #9abaff; --accent-ink: #102144; --line: #364b68;
       }
       @media (max-width: 600px) {
         main {
           margin: 16px 12px;
           padding: 20px;
-          box-shadow: 4px 4px 0 #000;
         }
       }
     </style>

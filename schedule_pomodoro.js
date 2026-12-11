@@ -164,9 +164,9 @@
   function updateGlobalTickerAndFloatingBadge(closestExam, now) {
     const info = document.getElementById('ticker-exam-info');
     const floatingExam = document.getElementById('floating-exam-mini');
+    document.getElementById('global-exam-ticker').hidden = !closestExam;
     if (!closestExam) {
-      setText(info, '🎉 Tất cả các môn đã hoàn thành kỳ thi! Chúc bạn đạt kết quả xuất sắc!');
-      setText(floatingExam, '✅ Đã thi xong');
+      setText(floatingExam, '');
       return;
     }
     // Keep the nested ticker clock attached when its subject label changes.
@@ -459,7 +459,8 @@
     const isDark = document.body.classList.contains('dark-mode');
     const btn = document.getElementById('btn-toggle-dark-mode');
     if (btn) {
-      btn.innerHTML = isDark ? '☀️ Sáng' : '🌙 Tối';
+      btn.querySelector('.theme-label').textContent = isDark ? 'Sáng' : 'Tối';
+      btn.setAttribute('aria-pressed', String(isDark));
       btn.title = isDark ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối (Dark Mode)';
     }
   }

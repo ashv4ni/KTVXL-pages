@@ -54,7 +54,7 @@ body.dark-mode #study-tools .study-tools-body button { color: #F4F0FF !important
 body.dark-mode #study-tools :is(.planner-trigger-text, .leaderboard-trigger-text, .notes-trigger-text) strong { color: #F4F0FF !important; }
 body.dark-mode #study-tools :is(.planner-trigger-text, .leaderboard-trigger-text, .notes-trigger-text) small { color: #E0D5ED !important; }
 body.dark-mode #study-tools .tool-mobile-title { color: #F4F0FF !important; }
-@media (max-width: 600px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
+@media (max-width: 800px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
   #study-tools {
     top: auto; left: 50%; right: auto; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     width: min(440px, calc(100vw - 24px)); max-height: calc(80dvh - 24px);

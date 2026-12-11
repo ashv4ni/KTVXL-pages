@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="cloud_account.css?v=387064649c5e">
   <link rel="stylesheet" href="study_streak.css?v=eb7eaffa6c5a">
   <link rel="stylesheet" href="leaderboard.css?v=204a7a18fb20">
-  <link rel="stylesheet" href="study_tools.css?v=a53bc3f68add">
+  <link rel="stylesheet" href="study_tools.css?v=ec077f7d88af">
   <script src="vendor/supabase/supabase.js?v=d6a5c4414a5d"></script>
   <script src="cloud_config.js?v=98bf2408c224"></script>
   <script src="cloud_sync_model.js?v=9c1b456db713"></script>
@@ -40,101 +40,81 @@
 <link rel="stylesheet" href="study_activity.css?v=db1d87ca1281">
   <link rel="stylesheet" href="study_garden.css?v=cd7c70438900">
   <link rel="stylesheet" href="study_together.css?v=e8ba2ec8367e">
+  <link rel="stylesheet" href="blueprint.css?v=0ff342c28eda">
 </head>
 <body>
 
-  <!-- Sticky Header -->
+  <a class="skip-link" href="#main-content">Đến nội dung học</a>
   <header class="app-header">
     <div class="header-container">
-      <!-- ROW 1: Brand & Subject Selector & Utilities -->
-      <div class="header-top-row">
-        <div class="header-brand-wrap">
-          <div class="logo-area">
-            <span class="brand-badge" id="app-brand-badge">⚡ KTVXL</span>
-            <span class="brand-credit-badge" title="Được phát triển bởi ashv4ni &amp; henise">by ashv4ni &amp; henise</span>
-          </div>
-
-          <!-- Subject Switcher -->
-          <div class="subject-toggle-group" id="subject-switcher">
-            <button class="subject-toggle-btn active" data-subject="ktvxl" id="btn-subj-ktvxl">
-              ⚡ Vi Xử Lý (1264)
-            </button>
-            <button class="subject-toggle-btn" data-subject="tthcm" id="btn-subj-tthcm">
-              📕 Tư Tưởng HCM (300)
-            </button>
-            <button class="subject-toggle-btn" data-subject="vldc" id="btn-subj-vldc">
-              ⚛️ Vật Lý ĐC (96)
-            </button>
-            <button class="subject-toggle-btn" data-subject="xstk" id="btn-subj-xstk">
-              🎲 XS Thống Kê (139)
-            </button>
-          </div>
-        </div>
-
-        <!-- Global Utilities Cluster (Order from Right to Left: Tài khoản, Sáng/Tối, Cập nhật, Chuỗi) -->
-        <div class="header-utility-group" id="header-utilities">
-          <button id="btn-site-updates" type="button" class="neo-btn neo-btn-sm neo-btn-white site-updates-trigger" aria-haspopup="dialog" aria-controls="site-updates-dialog" aria-expanded="false" title="Tính năng mới">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-            <span>Cập nhật</span> <span id="site-updates-count" class="site-updates-count" hidden>0</span>
-          </button>
-          <button id="btn-toggle-dark-mode" class="neo-btn neo-btn-sm neo-btn-white" title="Chuyển chế độ Sáng / Tối (Dark Mode)">
-            🌙 <span>Tối</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- ROW 2: Navigation Tabs & Study Progress Metric -->
+      <a class="workspace-brand" href="#main-content">
+        <span class="workspace-mark" aria-hidden="true"><span></span></span>
+        <span><strong id="app-brand-badge">KTVXL</strong><small>Ôn luyện KMA</small></span>
+      </a>
       <div class="header-bottom-row">
-        <nav class="nav-tabs" role="tablist">
-          <button class="nav-tab-btn active" data-tab="tab-practice" id="btn-tab-practice">
-            🎯 Luyện Tập Tự Do
-          </button>
-          <button class="nav-tab-btn" data-tab="tab-exam" id="btn-tab-exam">
-            ⏱️ Thi Thử 60 Phút
-          </button>
-          <button class="nav-tab-btn" data-tab="tab-visualize" id="btn-tab-visualize" style="display: none;" hidden>
-            🔬 Mô Phỏng Trực Quan
-          </button>
-          <button class="nav-tab-btn" data-tab="tab-knowledge" id="btn-tab-knowledge">
-            📖 Kiến Thức Trọng Tâm
-          </button>
+        <nav class="nav-tabs" aria-label="Khu vực học">
+          <button type="button" class="nav-tab-btn active" data-tab="tab-practice" id="btn-tab-practice" aria-controls="tab-practice" aria-current="page">Luyện tập</button>
+          <button type="button" class="nav-tab-btn" data-tab="tab-exam" id="btn-tab-exam" aria-controls="tab-exam">Thi thử</button>
+          <button type="button" class="nav-tab-btn" data-tab="tab-knowledge" id="btn-tab-knowledge" aria-controls="tab-knowledge">Kiến thức</button>
+          <button type="button" class="nav-tab-btn" data-tab="tab-download" id="btn-tab-download" aria-controls="tab-download">Tài liệu</button>
+          <button type="button" class="nav-tab-btn" data-tab="tab-schedule" id="btn-tab-schedule" aria-controls="tab-schedule">Lịch thi</button>
+          <button type="button" class="nav-tab-btn" data-tab="tab-visualize" id="btn-tab-visualize" aria-controls="tab-visualize" hidden>Mô phỏng</button>
         </nav>
-
-        <div class="stats-bar">
-          <div class="stat-pill" title="Tổng số câu đã giải">
-            <span>📝 Đã làm:</span>
-            <strong id="stat-answered-count">0</strong>/<span id="stat-total-count">970</span>
-          </div>
-          <div class="stat-pill" title="Tỷ lệ câu làm đúng">
-            <span>🎯 Đúng:</span>
-            <strong id="stat-accuracy">0%</strong>
-          </div>
-        </div>
+      </div>
+      <div class="header-utility-group" id="header-utilities">
+        <button type="button" id="btn-site-updates" class="neo-btn neo-btn-sm neo-btn-white site-updates-trigger" aria-haspopup="dialog" aria-controls="site-updates-dialog" aria-expanded="false" aria-label="Cập nhật" title="Cập nhật">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c-3-2-3-2-3-9M10 21h4"/></svg>
+          <span id="site-updates-count" class="site-updates-count" hidden>0</span>
+        </button>
+        <button type="button" id="btn-toggle-dark-mode" class="neo-btn neo-btn-sm neo-btn-white" title="Chuyển sang giao diện tối">
+          <span class="theme-indicator" aria-hidden="true"></span><span class="theme-label">Tối</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Global Exam Alert Ticker Bar -->
-  <div class="exam-alert-ticker" id="global-exam-ticker">
-    <div class="ticker-content">
-      <span class="ticker-badge">🔥 ĐẾM NGƯỢC THI:</span>
-      <span class="ticker-text" id="ticker-exam-info">Môn gần nhất: <strong>Kỹ thuật vi xử lý</strong> (13h T3 13/10/2026) — Còn: <span class="ticker-countdown" id="ticker-countdown-val">Đang tính toán...</span></span>
-      <button class="neo-btn neo-btn-sm neo-btn-yellow" id="ticker-btn-view" onclick="document.getElementById('btn-tab-schedule').click();">
-        📅 Lịch Thi & Bấm Giờ
-      </button>
+  <main class="main-content" id="main-content" tabindex="-1">
+    <section class="subject-strip" aria-label="Chọn môn học">
+      <div class="subject-toggle-group" id="subject-switcher">
+        <button type="button" class="subject-toggle-btn active" data-subject="ktvxl" id="btn-subj-ktvxl" aria-pressed="true"><span class="subject-code">VXL</span><span class="subject-copy"><strong>Vi xử lý</strong><small class="subject-count">1.264 câu</small></span></button>
+        <button type="button" class="subject-toggle-btn" data-subject="tthcm" id="btn-subj-tthcm" aria-pressed="false"><span class="subject-code">HCM</span><span class="subject-copy"><strong>Tư tưởng HCM</strong><small class="subject-count">300 câu</small></span></button>
+        <button type="button" class="subject-toggle-btn" data-subject="vldc" id="btn-subj-vldc" aria-pressed="false"><span class="subject-code">VLĐC</span><span class="subject-copy"><strong>Vật lý đại cương</strong><small class="subject-count">96 câu</small></span></button>
+        <button type="button" class="subject-toggle-btn" data-subject="xstk" id="btn-subj-xstk" aria-pressed="false"><span class="subject-code">XSTK</span><span class="subject-copy"><strong>Xác suất thống kê</strong><small class="subject-count">139 câu</small></span></button>
+      </div>
+    </section>
+    <div class="exam-alert-ticker" id="global-exam-ticker" hidden>
+      <div class="ticker-content">
+        <span class="ticker-badge">Lịch thi</span>
+        <span class="ticker-text" id="ticker-exam-info"><span class="ticker-countdown" id="ticker-countdown-val"></span></span>
+        <button type="button" class="neo-btn neo-btn-sm neo-btn-white" id="ticker-btn-view" data-open-tab="schedule">Xem lịch</button>
+      </div>
     </div>
-  </div>
 
-  <!-- Main Container -->
-  <main class="main-content">
-
-    <!-- TAB 1: LUYỆN TẬP TỰ DO & TRA CỨU (PRACTICE ARENA) -->
     <section id="tab-practice" class="tab-pane active">
+      <section class="course-sheet" aria-labelledby="course-title">
+        <div class="course-intro">
+          <p class="course-label">Ngân hàng ôn tập</p>
+          <h1 id="course-title">Kỹ thuật Vi xử lý</h1>
+          <p class="course-topics" id="course-topics">ARM, vi điều khiển 8051, hợp ngữ và ngoại vi.</p>
+          <div class="course-actions">
+            <a class="neo-btn course-primary" href="#practice-questions-heading">Vào luyện tập <span aria-hidden="true">↓</span></a>
+            <button type="button" class="neo-btn neo-btn-white" data-open-tab="exam">Chọn đề thi <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <figure class="course-drawing">
+          <div class="drawing-board"><canvas id="course-drawing" width="1120" height="520" aria-hidden="true"></canvas></div>
+          <figcaption><span id="course-drawing-label">Vi điều khiển 8051</span><span id="course-drawing-type">Sơ đồ khối</span></figcaption>
+        </figure>
+      </section>
+      <div class="workspace-heading" id="practice-questions-heading" tabindex="-1">
+        <h2>Luyện tập tự do</h2>
+        <button type="button" class="text-action" id="toggle-practice-filters" aria-controls="practice-advanced-filters" aria-expanded="false">Bộ lọc</button>
+      </div>
       <!-- Filter Toolbar -->
       <div class="filter-toolbar">
         <div class="filter-row filter-row-primary">
           <div class="filter-item-wrapper filter-source-wrapper">
-            <span class="filter-label">Nguồn đề:</span>
+            <label class="filter-label" for="filter-source">Nguồn đề</label>
             <select id="filter-source" class="neo-select">
               <optgroup label="12 Đề Thi Chính Thức KMA (Chuẩn 40 câu)">
                 <option value="ALL_EXAMS">⭐ Tất cả 12 Đề Thi (Đề 001 - 012)</option>
@@ -176,6 +156,12 @@
             </select>
           </div>
 
+          <div class="filter-item-wrapper filter-search-wrapper">
+            <label class="filter-label" for="search-input">Tìm câu hỏi</label>
+            <input type="search" id="search-input" class="neo-input search-input" placeholder="Tìm theo từ khóa…" />
+          </div>
+        </div>
+        <div class="practice-advanced-filters" id="practice-advanced-filters">
           <div class="filter-item-wrapper filter-secondary-wrapper">
             <span class="filter-label" id="filter-secondary-label">Chuẩn đầu ra:</span>
             <div class="filter-btn-group">
@@ -185,25 +171,20 @@
               <button class="neo-filter-btn" data-clo="CLO3">CLO3: Lập trình & Ứng dụng</button>
             </div>
           </div>
-        </div>
-
-        <div class="filter-row filter-row-secondary">
-          <div class="filter-item-wrapper filter-status-wrapper">
+          <div class="filter-row filter-row-secondary">
+            <div class="filter-item-wrapper filter-status-wrapper">
             <span class="filter-label">Trạng thái:</span>
             <div class="filter-btn-group">
               <button class="neo-filter-btn active" data-status="ALL">Tất cả</button>
               <button class="neo-filter-btn" data-status="UNANSWERED">Chưa làm</button>
-              <button class="neo-filter-btn" data-status="CORRECT">Đúng ✅</button>
-              <button class="neo-filter-btn" data-status="WRONG">Sai ❌</button>
-              <button class="neo-filter-btn" data-status="STARRED">Đã gắn sao ⭐</button>
+              <button class="neo-filter-btn" data-status="CORRECT">Đúng</button>
+              <button class="neo-filter-btn" data-status="WRONG">Sai</button>
+              <button class="neo-filter-btn" data-status="STARRED">Đã gắn sao</button>
             </div>
           </div>
 
-          <input type="text" id="search-input" class="neo-input search-input" placeholder="🔍 Tìm kiếm từ khóa (ví dụ: TMOD, Baud, PSW, 74LS373, cờ nhớ...)" />
-          
-          <button id="btn-reset-progress" class="neo-btn neo-btn-white neo-btn-sm" title="Xóa lịch sử làm bài để ôn lại từ đầu">
-            🔄 Làm lại từ đầu
-          </button>
+            <button type="button" id="btn-reset-progress" class="neo-btn neo-btn-white neo-btn-sm" title="Xóa lịch sử làm bài để ôn lại từ đầu">Làm lại từ đầu</button>
+          </div>
         </div>
       </div>
 
@@ -215,28 +196,21 @@
           <!-- Dynamically populated by app.js -->
         </div>
 
-        <!-- Right: Sticky Details Panel (Side Drawer) -->
-        <div class="details-panel-container">
-          <div class="details-panel" id="details-side-panel">
-            <div class="panel-header">
-              <h3 id="panel-q-title">💡 PHƯƠNG PHÁP &amp; MẸO NHỚ</h3>
-              <span class="neo-badge badge-exam" id="panel-q-badge">Đang xem</span>
-            </div>
-            <div class="panel-body" id="panel-content">
-              <div style="text-align: center; padding: 40px 10px; color: #555;">
-                <p style="font-size: 2.5rem; margin-bottom: 12px;">💡</p>
-                <p style="font-weight: 800; font-size: 1.05rem;">Phương pháp &amp; mẹo nhớ</p>
-                <p style="font-size: 0.88rem; margin-top: 6px;">Chọn câu hỏi để xem phương pháp làm bài và mẹo ghi nhớ tại đây.</p>
+        <aside class="details-panel-container practice-rail" aria-label="Điều hướng câu hỏi">
+          <details class="practice-index" id="practice-index" open>
+            <summary>Tiến độ và mục lục câu hỏi</summary>
+            <div class="practice-progress">
+              <h3>Tiến độ môn học</h3>
+              <div class="stats-bar">
+                <div class="stat-pill"><span>Đã làm</span><span class="stat-value"><strong id="stat-answered-count">0</strong><span> / </span><span id="stat-total-count">1264</span></span></div>
+                <div class="stat-pill"><span>Tỷ lệ đúng</span><strong class="stat-value" id="stat-accuracy">0%</strong></div>
               </div>
+              <progress id="course-progress" value="0" max="1264" aria-label="Tiến độ luyện tập"></progress>
             </div>
-          </div>
-
-          <!-- Practice Question Navigator / Mục lục các câu hỏi trong đề -->
           <div class="practice-navigator-card neo-box" id="practice-navigator-card">
             <div class="nav-card-header">
               <div class="nav-card-title-wrap">
-                <span class="nav-card-icon">📋</span>
-                <span class="nav-card-title">MỤC LỤC CÂU HỎI</span>
+                <span class="nav-card-title">Mục lục câu hỏi</span>
               </div>
               <span class="neo-badge badge-exam" id="practice-nav-total-badge">0 câu</span>
             </div>
@@ -244,13 +218,13 @@
             <!-- Summary status chips -->
             <div class="nav-status-summary">
               <span class="nav-summary-pill pill-unanswered" title="Chưa làm">
-                ⚪ <span id="nav-stat-unanswered">0</span> Chưa làm
+                <span id="nav-stat-unanswered">0</span> Chưa làm
               </span>
               <span class="nav-summary-pill pill-correct" title="Làm đúng">
-                ✅ <span id="nav-stat-correct">0</span> Đúng
+                <span id="nav-stat-correct">0</span> Đúng
               </span>
               <span class="nav-summary-pill pill-wrong" title="Làm sai">
-                ❌ <span id="nav-stat-wrong">0</span> Sai
+                <span id="nav-stat-wrong">0</span> Sai
               </span>
             </div>
 
@@ -260,7 +234,15 @@
             </div>
           </div>
           <div id="stress-relief-box" style="display: none;" hidden></div>
-        </div>
+          </details>
+          <div class="details-panel" id="details-side-panel">
+            <div class="panel-header">
+              <h3 id="panel-q-title">Phương pháp và mẹo nhớ</h3>
+              <span class="neo-badge badge-exam" id="panel-q-badge">Đang xem</span>
+            </div>
+            <div class="panel-body" id="panel-content"><p class="panel-placeholder">Chọn một câu để xem phương pháp làm bài.</p></div>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -268,14 +250,11 @@
     <section id="tab-exam" class="tab-pane">
       <!-- Setup Screen -->
       <div id="exam-setup-view" class="exam-setup-box">
-        <span class="neo-badge badge-exam" style="font-size: 0.9rem; margin-bottom: 16px;">⏱️ CHỌN ĐỀ THI THỬ</span>
-        <h2 id="exam-setup-title">PHÒNG THI THỬ</h2>
+        <h2 id="exam-setup-title" tabindex="-1">Thi thử</h2>
         <p id="exam-setup-description" class="exam-setup-description" aria-live="polite"></p>
         <div class="exam-select-grid" id="exam-select-grid" role="group" aria-label="Chọn đề thi"></div>
 
-        <button id="btn-start-exam" class="neo-btn neo-btn-green" style="font-size: 1.1rem; padding: 14px 32px;">
-          🚀 BẮT ĐẦU LÀM BÀI: <strong>ĐỀ 001</strong> (60:00)
-        </button>
+        <button type="button" id="btn-start-exam" class="neo-btn course-primary">Bắt đầu Đề 01</button>
 
         <hr class="exam-history-divider">
 
@@ -283,8 +262,7 @@
         <div id="exam-history-container" class="exam-history-section">
           <div class="exam-history-header">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <span style="font-size: 1.25rem;">📜</span>
-              <h3 style="font-size: 1.2rem; font-weight: 900; margin: 0; text-transform: uppercase;">LỊCH SỬ THI THỬ</h3>
+              <h3 class="exam-history-title">Lịch sử thi thử</h3>
               <span id="exam-history-count-badge" class="neo-badge badge-chap1" style="font-size: 0.8rem;">0 bài đã làm</span>
             </div>
             <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
@@ -352,14 +330,13 @@
             Tổng hợp toàn diện từ giáo trình, 184 slide bài giảng và ma trận đề thi chuẩn Học viện Kỹ thuật Mật mã.
           </p>
         </div>
-        <a href="#tab-download" class="neo-btn neo-btn-white" onclick="document.getElementById('btn-tab-download').click();">
-          📥 Tải File PDF Trọn Bộ
-        </a>
+        <button type="button" class="neo-btn neo-btn-white" data-open-tab="download">Tài liệu PDF <span aria-hidden="true">↗</span></button>
       </div>
 
       <p class="highlight-hint"><strong>Tô màu để nhớ:</strong> bôi đen chữ rồi bấm cây cọ. Phím 1–6 chọn màu, Enter dùng màu gần nhất, Esc đóng.</p>
-      <div class="knowledge-grid" id="knowledge-chapters-container">
-        <!-- Dynamically populated from knowledge_base.json -->
+      <div class="knowledge-layout">
+        <nav class="knowledge-index" id="knowledge-index" aria-label="Mục lục kiến thức"></nav>
+        <div class="knowledge-grid" id="knowledge-chapters-container"></div>
       </div>
     </section>
 
@@ -1618,7 +1595,7 @@
     <footer class="app-footer">
       <div class="footer-container">
         <div class="footer-left">
-          <strong>⚡ KTVXL • ÔN THI HỌC KỲ KMA 2026</strong> — Hệ thống Ôn tập &amp; Luyện thi 4 môn: Vi xử lý • Tư tưởng HCM • Vật lý đại cương 2 • Xác suất thống kê
+          <strong>KTVXL</strong> <a href="privacy.html">Quyền riêng tư</a>
         </div>
         <div class="footer-right">
           <span>Biên soạn &amp; Phát triển: <strong class="credit-highlight">ashv4ni</strong> &amp; <strong class="credit-highlight">henise</strong></span>
@@ -1764,8 +1741,8 @@
     </button>
     <div id="study-tools-body" class="study-tools-body">
   <!-- Persistent Floating Trigger Button for Pomodoro & Schedule -->
-  <button id="btn-floating-planner" class="neo-floating-planner-trigger" title="Mở thanh thời gian học & Lịch thi bên phải">
-    <span class="planner-trigger-icon">🍅</span>
+  <button id="btn-floating-planner" class="neo-floating-planner-trigger" aria-label="Giờ học và lịch thi" title="Mở thanh thời gian học & Lịch thi bên phải">
+    <span class="planner-trigger-icon" aria-hidden="true"></span>
     <span class="planner-trigger-text">
       <span class="tool-mobile-title">Giờ học &amp; Lịch thi</span>
       <strong id="floating-pomo-digits">00:00</strong>
@@ -1775,7 +1752,7 @@
 
   <!-- Persistent Floating Trigger Button for Leaderboard -->
   <button id="leaderboard-trigger" class="neo-floating-leaderboard-trigger" title="Xem Bảng Xếp Hạng Top 10">
-    <span class="leaderboard-trigger-icon">🏆</span>
+    <span class="leaderboard-trigger-icon" aria-hidden="true"></span>
     <span class="leaderboard-trigger-text">
       <strong>Top 10</strong>
     </span>
@@ -1783,7 +1760,7 @@
 
   <!-- Persistent Floating Trigger Button for Quick Notes -->
   <button id="btn-floating-notes" class="neo-floating-notes-trigger" title="Mở Sổ Tay Ghi Chú Kiến Thức">
-    <span class="notes-trigger-icon">📝</span>
+    <span class="notes-trigger-icon" aria-hidden="true"></span>
     <span class="notes-trigger-text">
       <strong>Ghi chú</strong>
       <small id="floating-notes-count-mini">Sổ tay</small>
@@ -2011,16 +1988,17 @@
   <script src="text_highlights.js?v=b46a8faf0527"></script>
   <script src="site_updates_data.js?v=400c7eb56d4d"></script>
   <script src="site_updates.js?v=e9e50420c489"></script>
-  <script src="app.js?v=1e378e631157"></script>
-  <script src="schedule_pomodoro.js?v=de00785cb696"></script>
+  <script src="blueprint.js?v=c38f636af7d5"></script>
+  <script src="app.js?v=2eab6459387e"></script>
+  <script src="schedule_pomodoro.js?v=76cb9ae8c7be"></script>
   <script src="study_activity.js?v=a6e96d0b008b"></script>
   <script src="quick_notes.js?v=bb120e2ab576"></script>
   <script src="music_library.js?v=4fa249c951de"></script>
   <script src="study_music.js?v=1d7ffc3e45c4"></script>
   <script src="stress_dice.js?v=2b1a9037735d"></script>
-  <script src="study_tools.js?v=c5139a650706"></script>
+  <script src="study_tools.js?v=8f050775aacf"></script>
   <script src="study_garden.js?v=98df1e5eba90"></script>
   <script src="study_together_service.js?v=52d8ae875543"></script>
-  <script src="study_together.js?v=a2238333c82f"></script>
+  <script src="study_together.js?v=455e51b1a99a"></script>
 </body>
 </html>

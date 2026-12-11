@@ -7,7 +7,7 @@
   if (!root || !handle || !body) return;
   const STORAGE = 'kma_study_tools_position_v1';
   const MOBILE_STORAGE = 'kma_study_tools_mobile_v1';
-  const mobileQuery = window.matchMedia('(max-width: 600px), (hover: none) and (pointer: coarse) and (max-width: 1024px)');
+  const mobileQuery = window.matchMedia('(max-width: 800px), (hover: none) and (pointer: coarse) and (max-width: 1024px)');
   const MARGIN = 12;
   let position = null;
   let dragging = null;
