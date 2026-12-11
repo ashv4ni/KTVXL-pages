@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KTVXL by ashv4ni &amp; henise</title>
+  <link rel="stylesheet" href="vendor/fonts/be-vietnam-pro.css?v=64620ee3a752">
+  <link rel="stylesheet" href="styles.css?v=ac4e85cab63a">
+  <link rel="stylesheet" href="chapter_diagrams.css?v=b00efd3cfd30">
+  <link rel="stylesheet" href="dark_theme.css?v=37ee6e91fe00">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍀</text></svg>">
+  
+  <link rel="stylesheet" href="study_music.css?v=2f9e07c2fda1">
+  <link rel="stylesheet" href="stress_dice.css?v=d925212b1781">
+  <link rel="stylesheet" href="study_notes_updates.css?v=e4c9468d0b6e">
+  <link rel="stylesheet" href="text_highlights.css?v=64afd86a0164">
+  <!-- KaTeX Math Formula Rendering -->
+  <link rel="stylesheet" href="vendor/katex/katex.min.css?v=505d5f829022">
+  <script defer src="vendor/katex/katex.min.js?v=dc84b296ec3e"></script>
+  <script defer src="vendor/katex/auto-render.min.js?v=9cb8dacfc086"></script>
+  <link rel="stylesheet" href="cloud_account.css?v=387064649c5e">
+  <link rel="stylesheet" href="study_streak.css?v=eb7eaffa6c5a">
+  <link rel="stylesheet" href="leaderboard.css?v=204a7a18fb20">
+  <link rel="stylesheet" href="study_tools.css?v=a53bc3f68add">
+  <script src="vendor/supabase/supabase.js?v=d6a5c4414a5d"></script>
+  <script src="cloud_config.js?v=10494b18539f"></script>
+  <script src="cloud_sync_model.js?v=9c1b456db713"></script>
+  <script src="study_schedule_data.js?v=eab2efc5ffdf"></script>
+  <script src="study_activity_model.js?v=0a4105268194"></script>
+  <link rel="stylesheet" href="avatar_rings.css?v=53c7f439bb79">
+  <script src="avatar_ring_config.js?v=5416b78e5e5f"></script>
+  <script src="study_garden_model.js?v=7c3f08c2df45"></script>
+  <script src="study_streak_model.js?v=9c64833807ff"></script>
+  <script src="study_streak.js?v=e14cbe37d87d"></script>
+  <script src="avatar_rings.js?v=9bdf602ef396"></script>
+  <script src="account_policy.js?v=5aab8608f629"></script>
+  <script src="cloud_account.js?v=1aa28300b896"></script>
+  <script src="leaderboard_model.js?v=575a9a2e8b35"></script>
+  <script src="leaderboard.js?v=52f27749c4d2"></script>
+<link rel="stylesheet" href="study_activity.css?v=db1d87ca1281">
+  <link rel="stylesheet" href="study_garden.css?v=cd7c70438900">
+  <link rel="stylesheet" href="study_together.css?v=e8ba2ec8367e">
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <!-- ROW 1: Brand & Subject Selector & Utilities -->
+      <div class="header-top-row">
+        <div class="header-brand-wrap">
+          <div class="logo-area">
+            <span class="brand-badge" id="app-brand-badge">⚡ KTVXL</span>
+            <span class="brand-credit-badge" title="Được phát triển bởi ashv4ni &amp; henise">by ashv4ni &amp; henise</span>
+          </div>
+
+          <!-- Subject Switcher -->
+          <div class="subject-toggle-group" id="subject-switcher">
+            <button class="subject-toggle-btn active" data-subject="ktvxl" id="btn-subj-ktvxl">
+              ⚡ Vi Xử Lý (1264)
+            </button>
+            <button class="subject-toggle-btn" data-subject="tthcm" id="btn-subj-tthcm">
+              📕 Tư Tưởng HCM (300)
+            </button>
+            <button class="subject-toggle-btn" data-subject="vldc" id="btn-subj-vldc">
+              ⚛️ Vật Lý ĐC (96)
+            </button>
+            <button class="subject-toggle-btn" data-subject="xstk" id="btn-subj-xstk">
+              🎲 XS Thống Kê (139)
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Utilities Cluster (Order from Right to Left: Tài khoản, Sáng/Tối, Cập nhật, Chuỗi) -->
+        <div class="header-utility-group" id="header-utilities">
+          <button id="btn-site-updates" type="button" class="neo-btn neo-btn-sm neo-btn-white site-updates-trigger" aria-haspopup="dialog" aria-controls="site-updates-dialog" aria-expanded="false" title="Tính năng mới">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            <span>Cập nhật</span> <span id="site-updates-count" class="site-updates-count" hidden>0</span>
+          </button>
+          <button id="btn-toggle-dark-mode" class="neo-btn neo-btn-sm neo-btn-white" title="Chuyển chế độ Sáng / Tối (Dark Mode)">
+            🌙 <span>Tối</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ROW 2: Navigation Tabs & Study Progress Metric -->
+      <div class="header-bottom-row">
+        <nav class="nav-tabs" role="tablist">
+          <button class="nav-tab-btn active" data-tab="tab-practice" id="btn-tab-practice">
+            🎯 Luyện Tập Tự Do
+          </button>
+          <button class="nav-tab-btn" data-tab="tab-exam" id="btn-tab-exam">
+            ⏱️ Thi Thử 60 Phút
+          </button>
+          <button class="nav-tab-btn" data-tab="tab-visualize" id="btn-tab-visualize" style="display: none;" hidden>
+            🔬 Mô Phỏng Trực Quan
+          </button>
+          <button class="nav-tab-btn" data-tab="tab-knowledge" id="btn-tab-knowledge">
+            📖 Kiến Thức Trọng Tâm
+          </button>
+        </nav>
+
+        <div class="stats-bar">
+          <div class="stat-pill" title="Tổng số câu đã giải">
+            <span>📝 Đã làm:</span>
+            <strong id="stat-answered-count">0</strong>/<span id="stat-total-count">970</span>
+          </div>
+          <div class="stat-pill" title="Tỷ lệ câu làm đúng">
+            <span>🎯 Đúng:</span>
+            <strong id="stat-accuracy">0%</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Exam Alert Ticker Bar -->
+  <div class="exam-alert-ticker" id="global-exam-ticker">
+    <div class="ticker-content">
+      <span class="ticker-badge">🔥 ĐẾM NGƯỢC THI:</span>
+      <span class="ticker-text" id="ticker-exam-info">Môn gần nhất: <strong>Kỹ thuật vi xử lý</strong> (13h T3 13/10/2026) — Còn: <span class="ticker-countdown" id="ticker-countdown-val">Đang tính toán...</span></span>
+      <button class="neo-btn neo-btn-sm neo-btn-yellow" id="ticker-btn-view" onclick="document.getElementById('btn-tab-schedule').click();">
+        📅 Lịch Thi & Bấm Giờ
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="main-content">
+
+    <!-- TAB 1: LUYỆN TẬP TỰ DO & TRA CỨU (PRACTICE ARENA) -->
+    <section id="tab-practice" class="tab-pane active">
+      <!-- Filter Toolbar -->
+      <div class="filter-toolbar">
+        <div class="filter-row filter-row-primary">
+          <div class="filter-item-wrapper filter-source-wrapper">
+            <span class="filter-label">Nguồn đề:</span>
+            <select id="filter-source" class="neo-select">
+              <optgroup label="12 Đề Thi Chính Thức KMA (Chuẩn 40 câu)">
+                <option value="ALL_EXAMS">⭐ Tất cả 12 Đề Thi (Đề 001 - 012)</option>
+                <option value="DE_001">Đề Kiểm Tra 001 (40 câu)</option>
+                <option value="DE_002">Đề Kiểm Tra 002 (40 câu)</option>
+                <option value="DE_003">Đề Kiểm Tra 003 (40 câu)</option>
+                <option value="DE_004">Đề Kiểm Tra 004 (40 câu)</option>
+                <option value="DE_005">Đề Kiểm Tra 005 (40 câu)</option>
+                <option value="DE_006">Đề Kiểm Tra 006 (40 câu)</option>
+                <option value="DE_007">Đề Kiểm Tra 007 (40 câu)</option>
+                <option value="DE_008">Đề Kiểm Tra 008 (40 câu)</option>
+                <option value="DE_009">Đề Kiểm Tra 009 (40 câu)</option>
+                <option value="DE_010">Đề Kiểm Tra 010 (40 câu)</option>
+                <option value="DE_011">Đề Kiểm Tra 011 (40 câu)</option>
+                <option value="DE_012">Đề Kiểm Tra 012 (40 câu)</option>
+              </optgroup>
+              <optgroup label="Toàn Bộ Ngân Hàng">
+                <option value="ALL">🌟 Toàn Bộ Ngân Hàng (1264 câu)</option>
+              </optgroup>
+              <optgroup label="Chuyên Đề Bài Tập (Part 1 - Part 18)">
+                <option value="PART_01">Part 1: Tổng quan Vi xử lý & ARM</option>
+                <option value="PART_02">Part 2: Kiến trúc CPU, ALU, Bus</option>
+                <option value="PART_03">Part 3: Giải mã lệnh & Bộ nhớ</option>
+                <option value="PART_04">Part 4: Hệ thống Bus vi điều khiển</option>
+                <option value="PART_05">Part 5: Cấu trúc chân & Cổng P0-P3</option>
+                <option value="PART_06">Part 6: Các thanh ghi SFR 89C51</option>
+                <option value="PART_07">Part 7: Không gian bộ nhớ RAM/ROM</option>
+                <option value="PART_09">Part 9: Tập lệnh ASM & Khai báo</option>
+                <option value="PART_10">Part 10: Chức năng lệnh 8051</option>
+                <option value="PART_11">Part 11: Thanh ghi & Cờ trạng thái</option>
+                <option value="PART_12">Part 12: Đọc hiểu đoạn lệnh</option>
+                <option value="PART_13">Part 13: Chương trình con & Tra bảng</option>
+                <option value="PART_14">Part 14: Lập trình Timer & Chức năng</option>
+                <option value="PART_15">Part 15: Chế độ đếm & Định thời TMOD</option>
+                <option value="PART_16">Part 16: Lập trình Timer tạo trễ</option>
+                <option value="PART_17">Part 17: Truyền thông nối tiếp UART</option>
+                <option value="PART_18">Part 18: Tốc độ Baud & SCON</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="filter-item-wrapper filter-secondary-wrapper">
+            <span class="filter-label" id="filter-secondary-label">Chuẩn đầu ra:</span>
+            <div class="filter-btn-group">
+              <button class="neo-filter-btn active" data-clo="ALL">Tất cả</button>
+              <button class="neo-filter-btn" data-clo="CLO1">CLO1: Tổng quan</button>
+              <button class="neo-filter-btn" data-clo="CLO2">CLO2: Phần cứng & Tập lệnh</button>
+              <button class="neo-filter-btn" data-clo="CLO3">CLO3: Lập trình & Ứng dụng</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-row filter-row-secondary">
+          <div class="filter-item-wrapper filter-status-wrapper">
+            <span class="filter-label">Trạng thái:</span>
+            <div class="filter-btn-group">
+              <button class="neo-filter-btn active" data-status="ALL">Tất cả</button>
+              <button class="neo-filter-btn" data-status="UNANSWERED">Chưa làm</button>
+              <button class="neo-filter-btn" data-status="CORRECT">Đúng ✅</button>
+              <button class="neo-filter-btn" data-status="WRONG">Sai ❌</button>
+              <button class="neo-filter-btn" data-status="STARRED">Đã gắn sao ⭐</button>
+            </div>
+          </div>
+
+          <input type="text" id="search-input" class="neo-input search-input" placeholder="🔍 Tìm kiếm từ khóa (ví dụ: TMOD, Baud, PSW, 74LS373, cờ nhớ...)" />
+          
+          <button id="btn-reset-progress" class="neo-btn neo-btn-white neo-btn-sm" title="Xóa lịch sử làm bài để ôn lại từ đầu">
+            🔄 Làm lại từ đầu
+          </button>
+        </div>
+      </div>
+
+      <!-- Practice Arena Split Layout -->
+      <p class="highlight-hint"><strong>Tô màu để nhớ:</strong> bôi đen chữ rồi bấm cây cọ. Phím 1–6 chọn màu, Enter dùng màu gần nhất, Esc đóng.</p>
+      <div class="arena-layout">
+        <!-- Left: Questions Stream -->
+        <div class="questions-stream" id="questions-container">
+          <!-- Dynamically populated by app.js -->
+        </div>
+
+        <!-- Right: Sticky Details Panel (Side Drawer) -->
+        <div class="details-panel-container">
+          <div class="details-panel" id="details-side-panel">
+            <div class="panel-header">
+              <h3 id="panel-q-title">💡 PHƯƠNG PHÁP &amp; MẸO NHỚ</h3>
+              <span class="neo-badge badge-exam" id="panel-q-badge">Đang xem</span>
+            </div>
+            <div class="panel-body" id="panel-content">
+              <div style="text-align: center; padding: 40px 10px; color: #555;">
+                <p style="font-size: 2.5rem; margin-bottom: 12px;">💡</p>
+                <p style="font-weight: 800; font-size: 1.05rem;">Phương pháp &amp; mẹo nhớ</p>
+                <p style="font-size: 0.88rem; margin-top: 6px;">Chọn câu hỏi để xem phương pháp làm bài và mẹo ghi nhớ tại đây.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practice Question Navigator / Mục lục các câu hỏi trong đề -->
+          <div class="practice-navigator-card neo-box" id="practice-navigator-card">
+            <div class="nav-card-header">
+              <div class="nav-card-title-wrap">
+                <span class="nav-card-icon">📋</span>
+                <span class="nav-card-title">MỤC LỤC CÂU HỎI</span>
+              </div>
+              <span class="neo-badge badge-exam" id="practice-nav-total-badge">0 câu</span>
+            </div>
+
+            <!-- Summary status chips -->
+            <div class="nav-status-summary">
+              <span class="nav-summary-pill pill-unanswered" title="Chưa làm">
+                ⚪ <span id="nav-stat-unanswered">0</span> Chưa làm
+              </span>
+              <span class="nav-summary-pill pill-correct" title="Làm đúng">
+                ✅ <span id="nav-stat-correct">0</span> Đúng
+              </span>
+              <span class="nav-summary-pill pill-wrong" title="Làm sai">
+                ❌ <span id="nav-stat-wrong">0</span> Sai
+              </span>
+            </div>
+
+            <!-- Scrollable Question Palette -->
+            <div class="practice-nav-palette" id="practice-nav-grid" role="region" aria-label="Mục lục các câu hỏi trong đề">
+              <!-- Grid will be rendered dynamically by app.js -->
+            </div>
+          </div>
+          <div id="stress-relief-box" style="display: none;" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: THI THỬ 60 PHÚT (EXAM SIMULATOR) -->
+    <section id="tab-exam" class="tab-pane">
+      <!-- Setup Screen -->
+      <div id="exam-setup-view" class="exam-setup-box">
+        <span class="neo-badge badge-exam" style="font-size: 0.9rem; margin-bottom: 16px;">⏱️ CHỌN ĐỀ THI THỬ</span>
+        <h2 id="exam-setup-title">PHÒNG THI THỬ</h2>
+        <p id="exam-setup-description" class="exam-setup-description" aria-live="polite"></p>
+        <div class="exam-select-grid" id="exam-select-grid" role="group" aria-label="Chọn đề thi"></div>
+
+        <button id="btn-start-exam" class="neo-btn neo-btn-green" style="font-size: 1.1rem; padding: 14px 32px;">
+          🚀 BẮT ĐẦU LÀM BÀI: <strong>ĐỀ 001</strong> (60:00)
+        </button>
+
+        <hr class="exam-history-divider">
+
+        <!-- LỊCH SỬ THI THỬ -->
+        <div id="exam-history-container" class="exam-history-section">
+          <div class="exam-history-header">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span style="font-size: 1.25rem;">📜</span>
+              <h3 style="font-size: 1.2rem; font-weight: 900; margin: 0; text-transform: uppercase;">LỊCH SỬ THI THỬ</h3>
+              <span id="exam-history-count-badge" class="neo-badge badge-chap1" style="font-size: 0.8rem;">0 bài đã làm</span>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              <div class="exam-history-filter-tabs" style="display: flex; gap: 4px;">
+                <button type="button" id="btn-hist-filter-subj" class="neo-btn neo-btn-sm is-active" style="padding: 4px 10px; font-size: 0.8rem;">Môn hiện tại</button>
+                <button type="button" id="btn-hist-filter-all" class="neo-btn neo-btn-sm" style="padding: 4px 10px; font-size: 0.8rem; background: #fff; color: #000;">Tất cả môn</button>
+              </div>
+              <button type="button" id="btn-clear-exam-history" class="neo-btn neo-btn-sm" style="background: #FEE2E2; color: #DC2626; border: 2px solid #000; font-size: 0.8rem; padding: 4px 10px; display: none;" title="Xóa toàn bộ lịch sử thi">
+                🗑️ Xóa lịch sử
+              </button>
+            </div>
+          </div>
+          <div id="exam-history-list" class="exam-history-list"></div>
+        </div>
+      </div>
+
+      <!-- In-Exam View -->
+      <div id="exam-active-view" style="display: none;">
+        <div class="exam-top-bar">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <button id="btn-exit-exam" class="neo-btn" style="padding: 6px 12px; font-size: 0.82rem; background: #FFF; color: #000; margin-right: 6px;" title="Thoát bài thi để chọn lại đề">
+              ↩️ Chọn đề khác
+            </button>
+            <span class="neo-badge badge-exam" id="exam-current-name">ĐỀ THI 001</span>
+            <span style="margin-left: 6px; font-weight: 800;">Tiến độ: <span id="exam-progress-text">0/40</span> câu</span>
+          </div>
+          <div class="exam-timer" id="exam-timer-display">60:00</div>
+          <button id="btn-back-exam" class="neo-btn neo-btn-white" hidden>↩️ Chọn đề khác</button>
+          <button id="btn-submit-exam" class="neo-btn neo-btn-red">
+            🏁 NỘP BÀI THI
+          </button>
+        </div>
+
+        <div class="exam-progress-track" aria-hidden="true"><div id="exam-progress-bar"></div></div>
+
+        <div class="exam-active-layout">
+          <!-- Question stream for exam -->
+          <div id="exam-questions-list" class="questions-stream"></div>
+
+          <!-- Question Palette Matrix -->
+          <div class="details-panel-container">
+            <div class="neo-box" style="padding: 18px;">
+              <h4 id="exam-palette-title" style="font-weight: 900; margin-bottom: 12px; text-transform: uppercase;">BẢNG CÂU HỎI</h4>
+              <div id="exam-review-filter-container" style="display: none; margin-bottom: 12px;"></div>
+              <div class="palette-grid" id="exam-palette-grid">
+                <!-- 40 buttons -->
+              </div>
+              <div id="exam-palette-legend" style="margin-top: 16px; font-size: 0.8rem; font-weight: 700; display: flex; gap: 12px; flex-wrap: wrap;">
+                <span>🟩 Đã làm</span>
+                <span>⬜ Chưa làm</span>
+                <span>🟨 Đang xem</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KIẾN THỨC TRỌNG TÂM (KNOWLEDGE HUB) -->
+    <section id="tab-knowledge" class="tab-pane">
+      <div class="knowledge-hero">
+        <div>
+          <h1>HỆ THỐNG KIẾN THỨC TRỌNG TÂM KỸ THUẬT VI XỬ LÝ</h1>
+          <p style="font-size: 1.05rem; font-weight: 600; color: #222;">
+            Tổng hợp toàn diện từ giáo trình, 184 slide bài giảng và ma trận đề thi chuẩn Học viện Kỹ thuật Mật mã.
+          </p>
+        </div>
+        <a href="#tab-download" class="neo-btn neo-btn-white" onclick="document.getElementById('btn-tab-download').click();">
+          📥 Tải File PDF Trọn Bộ
+        </a>
+      </div>
+
+      <p class="highlight-hint"><strong>Tô màu để nhớ:</strong> bôi đen chữ rồi bấm cây cọ. Phím 1–6 chọn màu, Enter dùng màu gần nhất, Esc đóng.</p>
+      <div class="knowledge-grid" id="knowledge-chapters-container">
+        <!-- Dynamically populated from knowledge_base.json -->
+      </div>
+    </section>
+
+    <!-- TAB 4: TRUNG TÂM TẢI FILE PDF (DOWNLOAD HUB) -->
+    <section id="tab-download" class="tab-pane">
+      <div class="knowledge-hero" style="background: var(--neo-purple);">
+        <div>
+          <h1 style="color: #000;">TRUNG TÂM XUẤT BẢN & TẢI TÀI LIỆU PDF</h1>
+          <p style="font-size: 1.05rem; font-weight: 700; color: #111;">
+            Tài liệu PDF của 4 môn để tải về, in và ôn tập offline. Các bản PDF được biên soạn riêng với ngân hàng câu hỏi trên trang.
+          </p>
+        </div>
+      </div>
+
+      <div class="download-grid">
+        <!-- PDF 1 Card: KTVXL Ly thuyet -->
+        <div class="download-card">
+          <div>
+            <div class="download-icon">⚡</div>
+            <span class="neo-badge badge-clo1" style="margin-bottom: 10px;">VI XỬ LÝ • LÝ THUYẾT</span>
+            <h2 class="download-title">Kiến Thức Trọng Tâm Vi Xử Lý</h2>
+            <p class="download-desc">
+              Bao gồm đầy đủ 6 chương lý thuyết cốt lõi (Kiến trúc MPU/MCU & ARM, Phần cứng 89C51 & Mạch mở rộng bộ nhớ, Tập lệnh ASM, Timer/Counter, UART, Ngắt) cùng mẹo Casio fx-580VNX.
+            </p>
+          </div>
+          <a href="KTVXL_Kien_Thuc_Trong_Tam.pdf" download="KTVXL_Kien_Thuc_Trong_Tam.pdf" class="neo-btn neo-btn-yellow" style="width: 100%;">
+            ⬇️ TẢI PDF VI XỬ LÝ LÝ THUYẾT
+          </a>
+        </div>
+
+        <!-- PDF 2 Card: KTVXL Ngan hang cau hoi -->
+        <div class="download-card">
+          <div>
+            <div class="download-icon">📝</div>
+            <span class="neo-badge badge-exam" style="margin-bottom: 10px;">VI XỬ LÝ • 984 CÂU HỎI</span>
+            <h2 class="download-title">Ngân Hàng Câu Hỏi & Lời Giải Vi Xử Lý</h2>
+            <p class="download-desc">
+              Tổng hợp 100% câu hỏi (5 Đề thi 001 - 005 + Toàn bộ chuyên đề Part 1 đến Part 18). Đầy đủ sơ đồ mạch, lời giải chi tiết và mẹo Casio.
+            </p>
+          </div>
+          <a href="KTVXL_Ngan_Hang_Cau_Hoi_Loi_Giai_Meo_Casio.pdf" download="KTVXL_Ngan_Hang_Cau_Hoi_Loi_Giai_Meo_Casio.pdf" class="neo-btn neo-btn-green" style="width: 100%;">
+            ⬇️ TẢI PDF 984 CÂU HỎI VXL
+          </a>
+        </div>
+
+        <!-- PDF 3 Card: TTHCM Ly thuyet -->
+        <div class="download-card">
+          <div>
+            <div class="download-icon">📕</div>
+            <span class="neo-badge badge-chap2" style="margin-bottom: 10px;">TTHCM • LÝ THUYẾT CHUẨN</span>
+            <h2 class="download-title">Kiến Thức Trọng Tâm Tư Tưởng HCM</h2>
+            <p class="download-desc">
+              Hệ thống hóa toàn bộ 6 chương giáo trình chuẩn Bộ GD&ĐT & Học viện KMA, kèm Bảng biên niên sử (1890-1969) và Bảng "Từ khóa vàng" trắc nghiệm.
+            </p>
+          </div>
+          <a href="TTHCM_Kien_Thuc_Trong_Tam.pdf" download="TTHCM_Kien_Thuc_Trong_Tam.pdf" class="neo-btn neo-btn-yellow" style="width: 100%; background: #FED7AA;">
+            ⬇️ TẢI PDF TTHCM LÝ THUYẾT
+          </a>
+        </div>
+
+        <!-- PDF 4 Card: TTHCM Ngan hang cau hoi -->
+        <div class="download-card">
+          <div>
+            <div class="download-icon">🎯</div>
+            <span class="neo-badge badge-chap4" style="margin-bottom: 10px;">TTHCM • 300 CÂU HỎI</span>
+            <h2 class="download-title">Ngân Hàng 300 Câu Hỏi & Lời Giải TTHCM</h2>
+            <p class="download-desc">
+              Trọn bộ ngân hàng 300 câu hỏi cuối kỳ chuẩn hóa (Đã xáo trộn đáp án). 100% có đáp án chuẩn, lời giải học thuật chi tiết và mẹo ghi nhớ nhanh.
+            </p>
+          </div>
+          <a href="TTHCM_Ngan_Hang_Cau_Hoi_Loi_Giai_Meo_Nho.pdf" download="TTHCM_Ngan_Hang_Cau_Hoi_Loi_Giai_Meo_Nho.pdf" class="neo-btn neo-btn-green" style="width: 100%;">
+            ⬇️ TẢI PDF 300 CÂU TTHCM
+          </a>
+        </div>
+
+        <!-- PDF 5 Card: VLDC Ly thuyet -->
+        <div class="download-card">
+          <div>
+            <div class="download-icon">⚛️</div>
+            <span class="neo-badge badge-clo1" style="margin-bottom: 10px; background: #93C5FD; color: #1E3A8A;">VLDC • LÝ THUYẾT TRỌNG TÂM</span>
+            <h2 class="download-title">Kiến Thức Trọng Tâm Vật Lý Đại Cương</h2>
+            <p class="download-desc">
+              Tổng hợp 6 chương lý thuyết cốt lõi (Giao thoa, Nhiễu xạ, Phân cực, Thuyết tương đối, Quang lượng tử, Cơ học lượng tử) + Sổ tay hằng số Casio fx-580VNX.
+            </p>
+          </div>
+          <a href="VLDC_Kien_Thuc_Trong_Tam.pdf" download="VLDC_Kien_Thuc_Trong_Tam.pdf" class="neo-btn neo-btn-yellow" style="width: 100%; background: #BAE6FD;">
+            ⬇️ TẢI PDF VLDC LÝ THUYẾT
+          </a>
+        </div>
+
+        <!-- PDF 6 Card: VLDC Ngan hang cau hoi -->
+        <div class="download-card">
+          <div>
+            <div class="download-icon">🔬</div>
+            <span class="neo-badge badge-exam" style="margin-bottom: 10px; background: #6EE7B7; color: #064E3B;">VLDC • 142 CÂU HỎI & LỜI GIẢI</span>
+            <h2 class="download-title">Ngân Hàng Câu Hỏi & Lời Giải & Casio VLDC</h2>
+            <p class="download-desc">
+              Toàn bộ 142 câu hỏi trắc nghiệm & tự luận điển hình có lời giải từng bước, công thức áp dụng, phương pháp giải chuẩn và phím bấm Casio fx-580VNX.
+            </p>
+          </div>
+          <a href="VLDC_Ngan_Hang_Cau_Hoi_Loi_Giai_Meo_Casio.pdf" download="VLDC_Ngan_Hang_Cau_Hoi_Loi_Giai_Meo_Casio.pdf" class="neo-btn neo-btn-green" style="width: 100%;">
+            ⬇️ TẢI PDF 62 CÂU VLDC + CASIO
+          </a>
+        </div>
+
+        <!-- PDF 7 Card: XSTK Tong Hop Kien Thuc -->
+        <div class="download-card">
+          <div>
+            <div class="download-icon">🎲</div>
+            <span class="neo-badge badge-exam" style="margin-bottom: 10px; background: #A7F3D0; color: #065F46;">XSTK • TỔNG HỢP KIẾN THỨC</span>
+            <h2 class="download-title">Tổng Hợp Kiến Thức Xác Suất Thống Kê KMA</h2>
+            <p class="download-desc">
+              Hệ thống hóa toàn diện 8 chương lý thuyết cốt lõi, công thức tính toán kinh điển (Bayes, Bernoulli, Chuẩn, Student, Kiểm định) và ví dụ minh họa chuẩn KMA.
+            </p>
+          </div>
+          <a href="XSTK_Tong_Hop_Kien_Thuc.pdf" download="XSTK_Tong_Hop_Kien_Thuc.pdf" class="neo-btn neo-btn-yellow" style="width: 100%; background: #6EE7B7;">
+            ⬇️ TẢI PDF XSTK LÝ THUYẾT 8 CHƯƠNG
+          </a>
+        </div>
+
+        <!-- PDF 8 Card: XSTK Giai De Kiem Tra -->
+        <div class="download-card">
+          <div>
+            <div class="download-icon">📝</div>
+            <span class="neo-badge badge-exam" style="margin-bottom: 10px; background: #FED7AA; color: #9A3412;">XSTK • GIẢI CHI TIẾT 5 ĐỀ THI</span>
+            <h2 class="download-title">Giải Chi Tiết 5 Đề Kiểm Tra Giữa Kỳ KMA</h2>
+            <p class="download-desc">
+              Trọn bộ 5 đề thi giữa kỳ chính thức kèm đáp án chi tiết, bảng tra giá trị tới hạn chuẩn và phân phối Student phục vụ thi học phần.
+            </p>
+          </div>
+          <a href="XSTK_Giai_De_Kiem_Tra.pdf" download="XSTK_Giai_De_Kiem_Tra.pdf" class="neo-btn neo-btn-green" style="width: 100%;">
+            ⬇️ TẢI PDF GIẢI 5 ĐỀ THI GIỮA KỲ
+          </a>
+        </div>
+
+        <!-- PDF 9 Card: XSTK Giai Bai Tap ATTT -->
+        <div class="download-card">
+          <div>
+            <div class="download-icon">🛡️</div>
+            <span class="neo-badge badge-exam" style="margin-bottom: 10px; background: #BFDBFE; color: #1E40AF;">XSTK • CHUYÊN ĐỀ ATTT</span>
+            <h2 class="download-title">Giải Trọng Tâm Bài Tập Xác Suất ATTT</h2>
+            <p class="download-desc">
+              Tuyển tập bài tập chuyên sâu hệ An Toàn Thông Tin 2026 kèm phương pháp giải bài toán mật mã, phân phối ngẫu nhiên và kiểm định giả thuyết.
+            </p>
+          </div>
+          <a href="XSTK_Giai_Trong_Tam_ATTT.pdf" download="XSTK_Giai_Trong_Tam_ATTT.pdf" class="neo-btn neo-btn-yellow" style="width: 100%; background: #93C5FD;">
+            ⬇️ TẢI PDF CHUYÊN ĐỀ ATTT 2026
+          </a>
+        </div>
+
+        <!-- PDF 10 Card: XSTK Meo Thi & Casio -->
+        <div class="download-card">
+          <div>
+            <div class="download-icon">📟</div>
+            <span class="neo-badge badge-exam" style="margin-bottom: 10px; background: #FDE68A; color: #78350F;">XSTK • SỔ TAY CASIO & MẸO THI</span>
+            <h2 class="download-title">Note Trọng Tâm & Mẹo Thi Casio fx-580VNX</h2>
+            <p class="download-desc">
+              Hướng dẫn toàn diện phím bấm Casio: Bảng Menu 6 (Thống kê 1 biến x̄, s*, s*²), Menu 7 (Normal CD, Binomial, Poisson) và mẹo nhớ không thể quên.
+            </p>
+          </div>
+          <a href="XSTK_Meo_Va_Casio.pdf" download="XSTK_Meo_Va_Casio.pdf" class="neo-btn neo-btn-green" style="width: 100%;">
+            ⬇️ TẢI PDF SỔ TAY CASIO & MẸO THI
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MÔ PHỎNG TRỰC QUAN (INTERACTIVE LAB) -->
+    <section id="tab-visualize" class="tab-pane">
+      <!-- VLDC PHYSICS LAB -->
+      <div id="lab-container-vldc">
+        <div class="knowledge-hero" style="background: #93C5FD;">
+        <div>
+          <span class="neo-badge badge-exam" style="background: #1D4ED8; color: #FFF; font-size: 0.85rem; margin-bottom: 8px;">🔬 INTERACTIVE PHYSICS LAB (60 FPS)</span>
+          <h1 style="color: #000;">PHÒNG THÍ NGHIỆM MÔ PHỎNG VẬT LÝ TRỰC QUAN</h1>
+          <p style="font-size: 1.05rem; font-weight: 700; color: #1E293B;">
+            Trực quan hóa bản chất các hiện tượng Quang học sóng & Vật lý lượng tử bằng đồ họa chuyển động thời gian thực 60 FPS.
+          </p>
+        </div>
+      </div>
+
+      <!-- Module Selector Bar -->
+      <div class="sim-nav-bar">
+        <button class="sim-nav-btn active" data-sim="young">1. Giao Thoa Khe Young & Bản Mỏng</button>
+        <button class="sim-nav-btn" data-sim="diffraction">2. Nhiễu Xạ Khe Hẹp & Cách Tử</button>
+        <button class="sim-nav-btn" data-sim="photoelectric">3. Hiệu Ứng Quang Điện Ngoài</button>
+        <button class="sim-nav-btn" data-sim="compton">4. Tán Xạ Compton (Đo bước sóng)</button>
+        <button class="sim-nav-btn" data-sim="quantum">5. Hạt Trong Giếng Thế 1D</button>
+        <button class="sim-nav-btn" data-sim="polarization">6. Phân Cực Ánh Sáng & Malus</button>
+      </div>
+
+      <!-- Module 1: Young -->
+      <div id="sim-pane-young" class="sim-view-pane active">
+        <div class="sim-grid">
+          <div class="sim-canvas-card">
+            <div class="sim-card-header">
+              <span class="sim-card-title">🔬 Mô Phỏng Giao Thoa 2 Khe Young & Bản Mỏng Chắn Khe</span>
+              <span class="neo-badge badge-clo1">Quang Học Sóng</span>
+            </div>
+            <div class="sim-canvas-wrapper">
+              <canvas id="cv-young" class="sim-canvas" width="680" height="380"></canvas>
+            </div>
+          </div>
+          <div class="sim-controls-card">
+            <div>
+              <div class="sim-section-title">⚙️ Thông Số Thí Nghiệm</div>
+              <div class="sim-slider-row">
+                <div class="sim-slider-label-row">
+                  <span>Bước sóng ánh sáng (λ):</span>
+                  <span id="val-young-lambda" class="sim-val-badge">550 nm</span>
+                </div>
+                <input type="range" id="sl-young-lambda" class="sim-slider" min="380" max="750" value="550" step="5">
+              </div>
+              <div class="sim-slider-row">
+                <div class="sim-slider-label-row">
+                  <span>Khoảng cách 2 khe (a):</span>
+                  <span id="val-young-a" class="sim-val-badge">0.8 mm</span>
+                </div>
+                <input type="range" id="sl-young-a" class="sim-slider" min="0.2" max="3.0" value="0.8" step="0.1">
+              </div>
+              <div class="sim-slider-row">
+                <div class="sim-slider-label-row">
+                  <span>Khoảng cách đến màn (D):</span>
+                  <span id="val-young-d" class="sim-val-badge">2.0 m</span>
+                </div>
+                <input type="range" id="sl-young-d" class="sim-slider" min="0.5" max="4.0" value="2.0" step="0.1">
+              </div>
+              <div style="margin: 12px 0 8px 0;">
+                <label style="font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                  <input type="checkbox" id="chk-young-plate" style="width: 18px; height: 18px;">
+                  <span>Đặt bản mỏng (chiết suất n, dày e) chắn khe S₁</span>
+                </label>
+              </div>
+              <div id="young-plate-controls" style="display: none; background: #F8FAFC; padding: 10px; border: 1.5px solid #000; border-radius: 6px; margin-bottom: 10px;">
+                <div class="sim-slider-row">
+                  <div class="sim-slider-label-row">
+                    <span>Bề dày bản mỏng (e):</span>
+                    <span id="val-young-e" class="sim-val-badge">4.0 µm</span>
+                  </div>
+                  <input type="range" id="sl-young-e" class="sim-slider" min="1.0" max="15.0" value="4.0" step="0.5">
+                </div>
+                <div class="sim-slider-row">
+                  <div class="sim-slider-label-row">
+                    <span>Chiết suất bản mỏng (n):</span>
+                    <span id="val-young-n" class="sim-val-badge">1.50</span>
+                  </div>
+                  <input type="range" id="sl-young-n" class="sim-slider" min="1.10" max="1.80" value="1.50" step="0.05">
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="sim-section-title">📊 Kết Quả Đo Lường</div>
+              <div class="sim-readout-grid">
+                <div class="sim-readout-card">
+                  <div class="sim-readout-label">Khoảng vân i = λD/a</div>
+                  <div id="out-young-i" class="sim-readout-val">1.375 mm</div>
+                </div>
+                <div class="sim-readout-card">
+                  <div class="sim-readout-label">Độ dịch vân x₀ = D/a·(n-1)e</div>
+                  <div id="out-young-shift" class="sim-readout-val">0.000 mm</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-explain-card">
+              <strong>💡 Bản chất vật lý:</strong> Hiệu quang lộ giữa 2 chùm sóng kết hợp là ΔL = ax/D. Khi chắn khe S₁ bằng bản mỏng chiết suất n, quang lộ tia 1 tăng thêm (n - 1)e. Điểm chính giữa O không còn thỏa mãn hiệu quang lộ = 0, toàn bộ hệ vân giao thoa <em>bị dịch chuyển về phía khe có bản mỏng</em> một khoảng x₀ = (D/a)(n - 1)e.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 2: Diffraction -->
+      <div id="sim-pane-diffraction" class="sim-view-pane">
+        <div class="sim-grid">
+          <div class="sim-canvas-card">
+            <div class="sim-card-header">
+              <span class="sim-card-title">🔬 Mô Phỏng Nhiễu Xạ Fraunhofer Qua Khe Hẹp & Cách Tử</span>
+              <span class="neo-badge badge-clo2">Nhiễu Xạ Sóng</span>
+            </div>
+            <div class="sim-canvas-wrapper">
+              <canvas id="cv-diffraction" class="sim-canvas" width="680" height="380"></canvas>
+            </div>
+          </div>
+          <div class="sim-controls-card">
+            <div>
+              <div class="sim-section-title">⚙️ Chế Độ & Thông Số</div>
+              <div style="display: flex; gap: 16px; margin-bottom: 12px; font-weight: 800;">
+                <label style="cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                  <input type="radio" name="diff-mode" value="single" checked> 1 Khe hẹp (Single Slit)
+                </label>
+                <label style="cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                  <input type="radio" name="diff-mode" value="grating"> Cách tử (Grating)
+                </label>
+              </div>
+
+              <div class="sim-slider-row">
+                <div class="sim-slider-label-row">
+                  <span>Bước sóng (λ):</span>
+                  <span id="val-diff-lambda" class="sim-val-badge">500 nm</span>
+                </div>
+                <input type="range" id="sl-diff-lambda" class="sim-slider" min="380" max="750" value="500" step="10">
+              </div>
+
+              <div id="diff-single-ctrl">
+                <div class="sim-slider-row">
+                  <div class="sim-slider-label-row">
+                    <span>Bề rộng khe hẹp (b):</span>
+                    <span id="val-diff-b" class="sim-val-badge">0.08 mm</span>
+                  </div>
+                  <input type="range" id="sl-diff-b" class="sim-slider" min="0.02" max="0.30" value="0.08" step="0.01">
+                </div>
+              </div>
+
+              <div id="diff-grating-ctrl" style="display: none;">
+                <div class="sim-slider-row">
+                  <div class="sim-slider-label-row">
+                    <span>Chu kỳ cách tử (d):</span>
+                    <span id="val-diff-d" class="sim-val-badge">2.5 µm</span>
+                  </div>
+                  <input type="range" id="sl-diff-d" class="sim-slider" min="1.0" max="10.0" value="2.5" step="0.2">
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="sim-section-title">📊 Kết Quả Đo Lường</div>
+              <div class="sim-readout-grid">
+                <div class="sim-readout-card">
+                  <div class="sim-readout-label">Bề rộng cực đại giữa Δx₀</div>
+                  <div id="out-diff-w0" class="sim-readout-val">18.75 mm</div>
+                </div>
+                <div class="sim-readout-card">
+                  <div class="sim-readout-label">Góc cực tiểu 1 / Bậc k_max</div>
+                  <div id="out-diff-phi" class="sim-readout-val">0.358°</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-explain-card">
+              <strong>💡 Bản chất vật lý:</strong> Theo nguyên lý Huygens-Fresnel, mỗi điểm trên khe hẹp trở thành một nguồn sóng thứ cấp kết hợp. Cực tiểu nhiễu xạ xảy ra khi b·sinφ = kλ (k = ±1, ±2,...). Bề rộng của cực đại trung tâm gấp đôi bề rộng các cực đại phụ: Δx₀ = 2λD/b.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 3: Photoelectric -->
+      <div id="sim-pane-photoelectric" class="sim-view-pane">
+        <div class="sim-grid">
+          <div class="sim-canvas-card">
+            <div class="sim-card-header">
+              <span class="sim-card-title">🔬 Mô Phỏng Hiện Tượng Quang Điện Ngoài (Thí Nghiệm Hertz-Hallwachs)</span>
+              <span class="neo-badge badge-clo3">Quang Lượng Tử</span>
+            </div>
+            <div class="sim-canvas-wrapper">
+              <canvas id="cv-photoelectric" class="sim-canvas" width="680" height="380"></canvas>
+            </div>
+          </div>
+          <div class="sim-controls-card">
+            <div>
+              <div class="sim-section-title">⚙️ Thông Số Thí Nghiệm</div>
+              <div class="sim-slider-row">
+                <div class="sim-slider-label-row">
+                  <span>Vật liệu Katốt:</span>
+                </div>
+                <select id="sel-photo-mat" class="neo-select" style="width: 100%; margin-top: 4px;">
+                  <option value="Cs">Xesi (Cs) • A = 1.90 eV • λ₀ = 653 nm</option>
+                  <option value="Na" selected>Natri (Na) • A = 2.48 eV • λ₀ = 500 nm</option>
+                  <option value="Zn">Kẽm (Zn) • A = 4.30 eV • λ₀ = 289 nm</option>
+                  <option value="Cu">Đồng (Cu) • A = 4.70 eV • λ₀ = 264 nm</option>
+                </select>
+              </div>
+
+              <div class="sim-slider-row">
+                <div class="sim-slider-label-row">
+                  <span>Bước sóng chùm sáng (λ):</span>
+                  <span id="val-photo-lambda" class="sim-val-badge">280 nm</span>
+                </div>
+                <input type="range" id="sl-photo-lambda" class="sim-slider" min="150" max="700" value="280" step="5">
+              </div>
+
+              <div class="sim-slider-row">
+                <div class="sim-slider-label-row">
+                  <span>Cường độ chùm sáng (Số photon):</span>
+                  <span id="val-photo-int" class="sim-val-badge">80%</span>
+                </div>
+                <input type="range" id="sl-photo-int" class="sim-slider" min="10" max="100" value="80" step="5">
+              </div>
+
+              <div class="sim-slider-row">
+                <div class="sim-slider-label-row">
+                  <span>Hiệu điện thế U_AK (Anốt - Katốt):</span>
+                  <span id="val-photo-u" class="sim-val-badge">+0.5 V</span>
+                </div>
+                <input type="range" id="sl-photo-u" class="sim-slider" min="-5.0" max="5.0" value="0.5" step="0.1">
+              </div>
+            </div>
+
+            <div>
+              <div class="sim-section-title">📊 Năng Lượng & Trạng Thái</div>
+              <div class="sim-readout-grid">
+                <div class="sim-readout-card">
+                  <div class="sim-readout-label">Năng lượng Photon (ε = hc/λ)</div>
+                  <div id="out-photo-e" class="sim-readout-val">4.44 eV</div>
+                </div>
+                <div class="sim-readout-card">
+                  <div class="sim-readout-label">Giới hạn quang điện (λ₀)</div>
+                  <div id="out-photo-l0" class="sim-readout-val">500 nm (2.48 eV)</div>
+                </div>
+                <div class="sim-readout-card">
+                  <div class="sim-readout-label">Hiệu điện thế hãm |U_h|</div>
+                  <div id="out-photo-uh" class="sim-readout-val">1.96 V</div>
+                </div>
+                <div class="sim-readout-card" style="grid-column: span 2;">
+                  <div class="sim-readout-label">Trạng thái dòng quang điện:</div>
+                  <div id="out-photo-status" class="sim-readout-val" style="font-size: 0.85rem;">✅ Đang có dòng quang điện</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-explain-card">
+              <strong>💡 Phương trình Einstein:</strong> $\varepsilon = hf = A + \frac{1}{2}mv_{0max}^2$. Hiện tượng quang điện xảy ra khi $\lambda \le \lambda_0$ (tức $\varepsilon \ge A$). Khi đặt điện áp âm $U_{AK} \le -U_h$, công của điện trường hãm $e|U_h| = \frac{1}{2}mv_{0max}^2$ giữ toàn bộ electron lại, làm dòng quang điện triệt tiêu hoàn toàn.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 4: Compton -->
+      <div id="sim-pane-compton" class="sim-view-pane">
+        <div class="sim-grid">
+          <div class="sim-canvas-card">
+            <div class="sim-card-header">
+              <span class="sim-card-title">🔬 Mô Phỏng Tán Xạ Compton (Va Chạm Đàn Hồi Lượng Tử)</span>
+              <span class="neo-badge badge-clo3">Quang Lượng Tử</span>
+            </div>
+            <div class="sim-canvas-wrapper">
+              <canvas id="cv-compton" class="sim-canvas" width="680" height="380"></canvas>
+            </div>
+          </div>
+          <div class="sim-controls-card">
+            <div>
+              <div class="sim-section-title">⚙️ Góc Tán Xạ & Thao Tác</div>
+              <div class="sim-slider-row">
+                <div class="sim-slider-label-row">
+                  <span>Góc tán xạ photon (θ):</span>
+                  <span id="val-compton-theta" class="sim-val-badge">90°</span>
+                </div>
+                <input type="range" id="sl-compton-theta" class="sim-slider" min="0" max="180" value="90" step="5">
+              </div>
+
+              <div style="margin-top: 12px;">
+                <button id="btn-compton-fire" class="neo-btn neo-btn-green" style="width: 100%; padding: 10px;">
+                  🚀 Bắn Photon Tia X (Tái Hiện Va Chạm)
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="sim-section-title">📊 Độ Dịch Sóng & Động Năng Electron</div>
+              <div class="sim-readout-grid">
+                <div class="sim-readout-card">
+                  <div class="sim-readout-label">Độ dịch bước sóng Δλ</div>
+                  <div id="out-compton-deltal" class="sim-readout-val">0.02426 Å</div>
+                </div>
+                <div class="sim-readout-card">
+                  <div class="sim-readout-label">Bước sóng tán xạ λ'</div>
+                  <div id="out-compton-prime" class="sim-readout-val">0.04426 Å</div>
+                </div>
+                <div class="sim-readout-card" style="grid-column: span 2;">
+                  <div class="sim-readout-label">Động năng truyền cho electron (K_e = E - E')</div>
+                  <div id="out-compton-ke" class="sim-readout-val">340.45 keV</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-explain-card">
+              <strong>💡 Công thức Compton:</strong> $\Delta \lambda = \lambda' - \lambda = \Lambda_c (1 - \cos\theta)$ với $\Lambda_c = \frac{h}{m_0 c} \approx 0.02426\ \text{Å}$. Tán xạ Compton chứng minh tính chất <em>hạt</em> rõ nét của ánh sáng: photon mang động lượng $p = \frac{h}{\lambda}$, va chạm đàn hồi với electron tự do như 2 quả cầu bida.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 5: Quantum Box -->
+      <div id="sim-pane-quantum" class="sim-view-pane">
+        <div class="sim-grid">
+          <div class="sim-canvas-card">
+            <div class="sim-card-header">
+              <span class="sim-card-title">🔬 Mô Phỏng Sóng De Broglie Của Hạt Trong Giếng Thế 1D Sâu Vô Hạn</span>
+              <span class="neo-badge badge-clo3">Cơ Học Lượng Tử</span>
+            </div>
+            <div class="sim-canvas-wrapper">
+              <canvas id="cv-quantum" class="sim-canvas" width="680" height="380"></canvas>
+            </div>
+          </div>
+          <div class="sim-controls-card">
+            <div>
+              <div class="sim-section-title">⚙️ Trạng Thái Lượng Tử & Bề Rộng Giếng</div>
+              <div class="sim-slider-row">
+                <div class="sim-slider-label-row">
+                  <span>Số lượng tử chính (n):</span>
+                  <span id="val-quantum-n" class="sim-val-badge">n = 2</span>
+                </div>
+                <input type="range" id="sl-quantum-n" class="sim-slider" min="1" max="5" value="2" step="1">
+              </div>
+
+              <div class="sim-slider-row">
+                <div class="sim-slider-label-row">
+                  <span>Bề rộng giếng thế (a):</span>
+                  <span id="val-quantum-a" class="sim-val-badge">1.0 nm</span>
+                </div>
+                <input type="range" id="sl-quantum-a" class="sim-slider" min="0.5" max="3.0" value="1.0" step="0.1">
+              </div>
+            </div>
+
+            <div>
+              <div class="sim-section-title">📊 Mức Năng Lượng & Mật Độ Xác Suất</div>
+              <div class="sim-readout-grid">
+                <div class="sim-readout-card">
+                  <div class="sim-readout-label">Năng lượng E_n (electron)</div>
+                  <div id="out-quantum-en" class="sim-readout-val">1.504 eV</div>
+                </div>
+                <div class="sim-readout-card">
+                  <div class="sim-readout-label">Bước sóng de Broglie λ</div>
+                  <div id="out-quantum-db" class="sim-readout-val">1.000 nm</div>
+                </div>
+                <div class="sim-readout-card" style="grid-column: span 2;">
+                  <div class="sim-readout-label">Số điểm nút xác suất bằng 0:</div>
+                  <div id="out-quantum-nodes" class="sim-readout-val">1 nút xác suất = 0 bên trong</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-explain-card">
+              <strong>💡 Ý nghĩa hàm sóng:</strong> Sóng de Broglie của hạt bị giam cầm trong giếng thế tạo thành hệ <em>sóng dừng</em>. Hàm sóng trạng thái $\psi_n(x) = \sqrt{\frac{2}{a}}\sin\left(\frac{n\pi x}{a}\right)$. Mật độ xác suất tìm hạt $|\psi_n(x)|^2$ biến thiên dạng hình sin bình phương, chứng minh hạt không chuyển động theo quỹ đạo cổ điển mà mang tính chất xác suất lượng tử.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 6: Polarization -->
+      <div id="sim-pane-polarization" class="sim-view-pane">
+        <div class="sim-grid">
+          <div class="sim-canvas-card">
+            <div class="sim-card-header">
+              <span class="sim-card-title">🔬 Mô Phỏng Hiện Tượng Phân Cực & Định Luật Malus</span>
+              <span class="neo-badge badge-clo1">Quang Học Sóng</span>
+            </div>
+            <div class="sim-canvas-wrapper">
+              <canvas id="cv-polarization" class="sim-canvas" width="680" height="380"></canvas>
+            </div>
+          </div>
+          <div class="sim-controls-card">
+            <div>
+              <div class="sim-section-title">⚙️ Góc Phân Cực Của Kính P₂</div>
+              <div class="sim-slider-row">
+                <div class="sim-slider-label-row">
+                  <span>Góc xoay kính phân tích (α):</span>
+                  <span id="val-polar-alpha" class="sim-val-badge">45°</span>
+                </div>
+                <input type="range" id="sl-polar-alpha" class="sim-slider" min="0" max="90" value="45" step="5">
+              </div>
+
+              <div style="margin: 12px 0 8px 0;">
+                <label style="font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                  <input type="checkbox" id="chk-polar-mid" style="width: 18px; height: 18px;">
+                  <span>Chèn thêm kính phân cực giữa ở góc 45°</span>
+                </label>
+              </div>
+              <p id="polar-mid-box" style="display: none; font-size: 0.85rem;">Kính giữa đặt ở góc 45° so với kính P₁.</p>
+            </div>
+
+            <div>
+              <div class="sim-section-title">📊 Cường Độ Sáng Sau Kính Phân Tích</div>
+              <div class="sim-readout-grid">
+                <div class="sim-readout-card" style="grid-column: span 2;">
+                  <div class="sim-readout-label">Cường độ truyền qua I (Định luật Malus: I = I₁·cos²α)</div>
+                  <div id="out-polar-ratio" class="sim-readout-val">25.0% I₀</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-explain-card">
+              <strong>💡 Định luật Malus:</strong> Ánh sáng tự nhiên qua kính phân cực $P_1$ trở thành ánh sáng phân cực thẳng với $I_1 = \frac{1}{2}I_0$. Khi qua kính phân tích $P_2$ có trục quang học lệch góc $\alpha$, cường độ ánh sáng còn lại là $I = I_1 \cos^2\alpha$. Khi $\alpha = 90^\circ$ (hai kính vuông góc), ánh sáng bị triệt tiêu hoàn toàn ($I = 0$).
+            </div>
+          </div>
+        </div>
+      </div>
+      </div> <!-- end #lab-container-vldc -->
+
+      <!-- XSTK PROBABILITY & STATISTICS LAB -->
+      <div id="lab-container-xstk" style="display: none;">
+        <div class="knowledge-hero" style="background: #A7F3D0;">
+          <div>
+            <span class="neo-badge badge-exam" style="background: #059669; color: #FFF; font-size: 0.85rem; margin-bottom: 8px;">🎲 INTERACTIVE PROBABILITY & STATISTICS LAB (60 FPS)</span>
+            <h1 style="color: #000;">PHÒNG THÍ NGHIỆM MÔ PHỎNG XÁC SUẤT & THỐNG KÊ TRỰC QUAN</h1>
+            <p style="font-size: 1.05rem; font-weight: 700; color: #064E3B;">
+              Trực quan hóa bản chất các quy luật xác suất, hội tụ tần suất, định lý giới hạn trung tâm, phân phối chuẩn Gauss và khoảng tin cậy 95% bằng đồ họa chuyển động thời gian thực 60 FPS.
+            </p>
+          </div>
+        </div>
+
+        <!-- Module Selector Bar -->
+        <div class="sim-nav-bar">
+          <button class="xstk-sim-nav-btn sim-nav-btn active" data-sim="lln">1. Luật Số Lớn & Tung Đồng Xu (LLN)</button>
+          <button class="xstk-sim-nav-btn sim-nav-btn" data-sim="galton">2. Bảng Galton & Định Lý Giới Hạn Trung Tâm (CLT)</button>
+          <button class="xstk-sim-nav-btn sim-nav-btn" data-sim="normal">3. Phân Phối Chuẩn Gauss & Diện Tích Xác Suất</button>
+          <button class="xstk-sim-nav-btn sim-nav-btn" data-sim="ci">4. Mô Phỏng Khoảng Tin Cậy 95% Cho Kỳ Vọng</button>
+        </div>
+
+        <!-- Module 1: LLN -->
+        <div id="xstk-pane-lln" class="xstk-sim-view-pane sim-view-pane active">
+          <div class="sim-grid">
+            <div class="sim-canvas-card">
+              <div class="sim-card-header">
+                <span class="sim-card-title">🎲 Mô Phỏng Luật Số Lớn & Sự Hội Tụ Tần Suất Thực Nghiệm f_n → p</span>
+                <span class="neo-badge" style="background: #059669; color: #FFF;">Biến Cố & XS</span>
+              </div>
+              <div class="sim-canvas-wrapper">
+                <canvas id="cv-xstk-lln" class="sim-canvas" width="680" height="380"></canvas>
+              </div>
+            </div>
+            <div class="sim-controls-card">
+              <div>
+                <div class="sim-section-title">⚙️ Thiết Lập Phép Thử Ngẫu Nhiên</div>
+                <div class="sim-slider-row">
+                  <div class="sim-slider-label-row">
+                    <span>Mô hình phép thử:</span>
+                  </div>
+                  <select id="sel-lln-mode" class="neo-select" style="width: 100%; padding: 8px; font-weight: 800; border: 2px solid #000; border-radius: 6px; background: #FFF;">
+                    <option value="coin">Tung đồng xu cân đối (p = 0.50)</option>
+                    <option value="dice">Gieo xúc sắc 6 mặt - Ra mặt 6 (p = 1/6 ≈ 0.167)</option>
+                    <option value="custom">Tùy chỉnh xác suất lý thuyết p</option>
+                  </select>
+                </div>
+                <div class="sim-slider-row" id="row-lln-p" style="display: none;">
+                  <div class="sim-slider-label-row">
+                    <span>Xác suất lý thuyết (p):</span>
+                    <span id="val-lln-p" class="sim-val-badge">0.50</span>
+                  </div>
+                  <input type="range" id="sl-lln-p" class="sim-slider" min="0.05" max="0.95" value="0.50" step="0.05">
+                </div>
+                <div class="sim-slider-row">
+                  <div class="sim-slider-label-row">
+                    <span>Tốc độ mô phỏng:</span>
+                    <span id="val-lln-speed" class="sim-val-badge">1x</span>
+                  </div>
+                  <input type="range" id="sl-lln-speed" class="sim-slider" min="1" max="25" value="1" step="1">
+                </div>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px;">
+                  <button id="btn-lln-play" class="neo-btn neo-btn-green" style="flex: 1;">▶️ Bắt Đầu</button>
+                  <button id="btn-lln-step1" class="neo-btn neo-btn-white" style="flex: 1;">+1 Lần</button>
+                  <button id="btn-lln-step100" class="neo-btn neo-btn-white" style="flex: 1;">+100 Lần</button>
+                  <button id="btn-lln-step1000" class="neo-btn neo-btn-yellow" style="flex: 1;">+1.000 Lần</button>
+                  <button id="btn-lln-reset" class="neo-btn neo-btn-rose">🔄 Làm Lại</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="sim-section-title">📊 Kết Quả Thực Nghiệm Thời Gian Thực</div>
+                <div class="sim-readout-grid">
+                  <div class="sim-readout-card">
+                    <div class="sim-readout-label">Tổng số phép thử (n)</div>
+                    <div id="val-lln-trials" class="sim-readout-val">0</div>
+                  </div>
+                  <div class="sim-readout-card">
+                    <div class="sim-readout-label">Số lần xuất hiện (m)</div>
+                    <div id="val-lln-successes" class="sim-readout-val">0</div>
+                  </div>
+                  <div class="sim-readout-card">
+                    <div class="sim-readout-label">Tần suất f_n = m/n</div>
+                    <div id="val-lln-fn" class="sim-readout-val">0.0000</div>
+                  </div>
+                  <div class="sim-readout-card">
+                    <div class="sim-readout-label">Sai số tuyệt đối |f_n - p|</div>
+                    <div id="val-lln-error" class="sim-readout-val">0.0000</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-explain-card">
+                <strong>💡 Định lý Bernoulli (Luật số lớn):</strong> Khi số phép thử độc lập $n \to \infty$, tần suất xuất hiện $f_n = \frac{m}{n}$ sẽ hội tụ theo xác suất về xác suất lý thuyết $p$: $\lim_{n \to \infty} P(|f_n - p| < \varepsilon) = 1$. Dải màu xanh nhạt minh họa biên sai số tin cậy 95% có độ rộng tỉ lệ nghịch với $1/\sqrt{n}$.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 2: Galton Board -->
+        <div id="xstk-pane-galton" class="xstk-sim-view-pane sim-view-pane">
+          <div class="sim-grid">
+            <div class="sim-canvas-card">
+              <div class="sim-card-header">
+                <span class="sim-card-title">🔬 Bảng Galton (Bean Machine) & Định Lý Giới Hạn Trung Tâm CLT</span>
+                <span class="neo-badge" style="background: #2563EB; color: #FFF;">Phân Phối Chuẩn</span>
+              </div>
+              <div class="sim-canvas-wrapper">
+                <canvas id="cv-xstk-galton" class="sim-canvas" width="680" height="420"></canvas>
+              </div>
+            </div>
+            <div class="sim-controls-card">
+              <div>
+                <div class="sim-section-title">⚙️ Thông Số Bảng Galton</div>
+                <div class="sim-slider-row">
+                  <div class="sim-slider-label-row">
+                    <span>Số hàng đinh (k):</span>
+                    <span id="val-galton-rows" class="sim-val-badge">8 hàng</span>
+                  </div>
+                  <input type="range" id="sl-galton-rows" class="sim-slider" min="6" max="12" value="8" step="1">
+                </div>
+                <div class="sim-slider-row">
+                  <div class="sim-slider-label-row">
+                    <span>Tốc độ rơi hạt:</span>
+                    <span id="val-galton-rate" class="sim-val-badge">2 hạt/nhịp</span>
+                  </div>
+                  <input type="range" id="sl-galton-rate" class="sim-slider" min="1" max="10" value="2" step="1">
+                </div>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px;">
+                  <button id="btn-galton-play" class="neo-btn neo-btn-green" style="flex: 1;">▶️ Thả Hạt</button>
+                  <button id="btn-galton-drop1" class="neo-btn neo-btn-white" style="flex: 1;">+1 Hạt</button>
+                  <button id="btn-galton-drop100" class="neo-btn neo-btn-white" style="flex: 1;">+100 Hạt</button>
+                  <button id="btn-galton-drop1000" class="neo-btn neo-btn-yellow" style="flex: 1;">⚡ Thả Nhanh 1.000 Hạt</button>
+                  <button id="btn-galton-reset" class="neo-btn neo-btn-rose">🔄 Làm Lại</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="sim-section-title">📊 Đặc Trưng Thống Kê</div>
+                <div class="sim-readout-grid">
+                  <div class="sim-readout-card">
+                    <div class="sim-readout-label">Tổng số hạt tích lũy</div>
+                    <div id="val-galton-total" class="sim-readout-val">0</div>
+                  </div>
+                  <div class="sim-readout-card">
+                    <div class="sim-readout-label">Kỳ vọng lý thuyết E(X)</div>
+                    <div id="val-galton-mean" class="sim-readout-val">E(X) = 4.0</div>
+                  </div>
+                  <div class="sim-readout-card" style="grid-column: span 2;">
+                    <div class="sim-readout-label">Độ lệch chuẩn lý thuyết σ(X)</div>
+                    <div id="val-galton-std" class="sim-readout-val">σ(X) = 1.414</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-explain-card">
+                <strong>💡 Định lý Moivre - Laplace:</strong> Mỗi hạt va vào một đinh sẽ có xác suất 50% nảy sang trái và 50% sang phải (phép thử Bernoulli). Vị trí rơi cuối cùng là tổng của $k$ biến cố độc lập mang phân phối Nhị thức $B(k, 0.5)$. Khi $k$ lớn, phân phối này xấp xỉ hoàn hảo đường cong chuông Gauss chuẩn $N\left(\frac{k}{2}, \frac{k}{4}\right)$.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 3: Normal Distribution Bell Curve -->
+        <div id="xstk-pane-normal" class="xstk-sim-view-pane sim-view-pane">
+          <div class="sim-grid">
+            <div class="sim-canvas-card">
+              <div class="sim-card-header">
+                <span class="sim-card-title">📐 Đường Cong Chuông Gauss N(μ, σ²) & Diện Tích Xác Suất P(a ≤ X ≤ b)</span>
+                <span class="neo-badge" style="background: #F59E0B; color: #000;">Tích Phân XS</span>
+              </div>
+              <div class="sim-canvas-wrapper">
+                <canvas id="cv-xstk-normal" class="sim-canvas" width="680" height="380"></canvas>
+              </div>
+            </div>
+            <div class="sim-controls-card">
+              <div>
+                <div class="sim-section-title">⚙️ Tham Số Phân Phối & Khoảng Tích Phân</div>
+                <div class="sim-slider-row">
+                  <div class="sim-slider-label-row">
+                    <span>Kỳ vọng (μ):</span>
+                    <span id="val-norm-mu" class="sim-val-badge">0.0</span>
+                  </div>
+                  <input type="range" id="sl-norm-mu" class="sim-slider" min="-3.0" max="3.0" value="0.0" step="0.2">
+                </div>
+                <div class="sim-slider-row">
+                  <div class="sim-slider-label-row">
+                    <span>Độ lệch chuẩn (σ):</span>
+                    <span id="val-norm-sigma" class="sim-val-badge">1.0</span>
+                  </div>
+                  <input type="range" id="sl-norm-sigma" class="sim-slider" min="0.5" max="2.5" value="1.0" step="0.1">
+                </div>
+                <div class="sim-slider-row">
+                  <div class="sim-slider-label-row">
+                    <span>Cận dưới (a):</span>
+                    <span id="val-norm-a" class="sim-val-badge">-1.0</span>
+                  </div>
+                  <input type="range" id="sl-norm-a" class="sim-slider" min="-5.0" max="5.0" value="-1.0" step="0.1">
+                </div>
+                <div class="sim-slider-row">
+                  <div class="sim-slider-label-row">
+                    <span>Cận trên (b):</span>
+                    <span id="val-norm-b" class="sim-val-badge">1.0</span>
+                  </div>
+                  <input type="range" id="sl-norm-b" class="sim-slider" min="-5.0" max="5.0" value="1.0" step="0.1">
+                </div>
+                <div style="margin-top: 10px;">
+                  <div style="font-weight: 800; font-size: 0.8rem; margin-bottom: 6px; text-transform: uppercase;">⚡ Chọn Nhanh Khoảng Đặc Biệt:</div>
+                  <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                    <button class="btn-norm-preset neo-btn neo-btn-white" data-preset="1sigma" style="padding: 4px 8px; font-size: 0.78rem;">μ ± 1σ (68.3%)</button>
+                    <button class="btn-norm-preset neo-btn neo-btn-white" data-preset="2sigma" style="padding: 4px 8px; font-size: 0.78rem;">μ ± 2σ (95.4%)</button>
+                    <button class="btn-norm-preset neo-btn neo-btn-yellow" data-preset="3sigma" style="padding: 4px 8px; font-size: 0.78rem;">Quy tắc 3σ (99.7%)</button>
+                    <button class="btn-norm-preset neo-btn neo-btn-white" data-preset="left50" style="padding: 4px 8px; font-size: 0.78rem;">X ≤ μ (50%)</button>
+                    <button class="btn-norm-preset neo-btn neo-btn-white" data-preset="right25" style="padding: 4px 8px; font-size: 0.78rem;">Đuôi phải 2.5%</button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="sim-section-title">📊 Giá Trị Chuẩn Hóa & Xác Suất</div>
+                <div class="sim-readout-grid">
+                  <div class="sim-readout-card">
+                    <div class="sim-readout-label">Z_a = (a - μ)/σ</div>
+                    <div id="val-norm-za" class="sim-readout-val">-1.00</div>
+                  </div>
+                  <div class="sim-readout-card">
+                    <div class="sim-readout-label">Z_b = (b - μ)/σ</div>
+                    <div id="val-norm-zb" class="sim-readout-val">1.00</div>
+                  </div>
+                  <div class="sim-readout-card">
+                    <div class="sim-readout-label">Xác suất P(a ≤ X ≤ b)</div>
+                    <div id="val-norm-prob" class="sim-readout-val">0.6827</div>
+                  </div>
+                  <div class="sim-readout-card">
+                    <div class="sim-readout-label">Tỷ lệ diện tích (%)</div>
+                    <div id="val-norm-pct" class="sim-readout-val">68.27%</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-explain-card">
+                <strong>💡 Công thức tích phân Laplace:</strong> $P(a \le X \le b) = \Phi\left(\frac{b - \mu}{\sigma}\right) - \Phi\left(\frac{a - \mu}{\sigma}\right)$. Vùng màu vàng có gạch chéo là phần diện tích dưới đường cong chuông, biểu diễn xác suất để biến ngẫu nhiên liên tục nhận giá trị trong đoạn $[a, b]$.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 4: Confidence Interval Simulation -->
+        <div id="xstk-pane-ci" class="xstk-sim-view-pane sim-view-pane">
+          <div class="sim-grid">
+            <div class="sim-canvas-card">
+              <div class="sim-card-header">
+                <span class="sim-card-title">🎯 Mô Phỏng Bản Chất Khoảng Tin Cậy 95% (Mẫu Lặp Lại)</span>
+                <span class="neo-badge" style="background: #10B981; color: #FFF;">Ước Lượng Tham Số</span>
+              </div>
+              <div class="sim-canvas-wrapper">
+                <canvas id="cv-xstk-ci" class="sim-canvas" width="680" height="380"></canvas>
+              </div>
+            </div>
+            <div class="sim-controls-card">
+              <div>
+                <div class="sim-section-title">⚙️ Thiết Lập Mẫu Ngẫu Nhiên</div>
+                <div class="sim-slider-row">
+                  <div class="sim-slider-label-row">
+                    <span>Độ tin cậy danh định (1 - α):</span>
+                  </div>
+                  <select id="sel-ci-conf" class="neo-select" style="width: 100%; padding: 8px; font-weight: 800; border: 2px solid #000; border-radius: 6px; background: #FFF;">
+                    <option value="0.95" selected>95% (u_α/2 = 1.960)</option>
+                    <option value="0.90">90% (u_α/2 = 1.645)</option>
+                    <option value="0.99">99% (u_α/2 = 2.576)</option>
+                  </select>
+                </div>
+                <div class="sim-slider-row">
+                  <div class="sim-slider-label-row">
+                    <span>Kích thước mỗi mẫu (n):</span>
+                    <span id="val-ci-n" class="sim-val-badge">n = 30</span>
+                  </div>
+                  <input type="range" id="sl-ci-n" class="sim-slider" min="10" max="100" value="30" step="5">
+                </div>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px;">
+                  <button id="btn-ci-play" class="neo-btn neo-btn-green" style="flex: 1;">▶️ Chạy Liên Tục</button>
+                  <button id="btn-ci-sample20" class="neo-btn neo-btn-white" style="flex: 1;">+20 Mẫu</button>
+                  <button id="btn-ci-sample100" class="neo-btn neo-btn-yellow" style="flex: 1;">+100 Mẫu</button>
+                  <button id="btn-ci-reset" class="neo-btn neo-btn-rose">🔄 Làm Lại</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="sim-section-title">📊 Đếm Tỷ Lệ Bao Phủ Thực Nghiệm</div>
+                <div class="sim-readout-grid">
+                  <div class="sim-readout-card">
+                    <div class="sim-readout-label">Tổng số mẫu rút ra (M)</div>
+                    <div id="val-ci-total" class="sim-readout-val">0</div>
+                  </div>
+                  <div class="sim-readout-card">
+                    <div class="sim-readout-label">Số khoảng trúng μ₀ (Xanh)</div>
+                    <div id="val-ci-covered" class="sim-readout-val" style="color: #059669;">0</div>
+                  </div>
+                  <div class="sim-readout-card">
+                    <div class="sim-readout-label">Số khoảng trượt μ₀ (Đỏ)</div>
+                    <div id="val-ci-missed" class="sim-readout-val" style="color: #DC2626;">0</div>
+                  </div>
+                  <div class="sim-readout-card">
+                    <div class="sim-readout-label">Tỷ lệ bao phủ thực tế</div>
+                    <div id="val-ci-pct" class="sim-readout-val" style="color: #2563EB;">0.0%</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-explain-card">
+                <strong>💡 Ý nghĩa độ tin cậy 95%:</strong> Tham số tổng thể $\mu_0$ là một hằng số cố định (đường màu xanh lam ở giữa). Khoảng tin cậy $[\bar{X} - \varepsilon, \bar{X} + \varepsilon]$ là biến động ngẫu nhiên theo từng mẫu. "Độ tin cậy 95%" có nghĩa là nếu ta lặp lại việc lấy mẫu vô số lần, thì có đúng 95% số khoảng tính được sẽ chứa $\mu_0$ (đoạn xanh lục) và khoảng 5% sẽ trượt ra ngoài (đoạn đỏ).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> <!-- end #lab-container-xstk -->
+
+    </section>
+
+    <!-- TAB 6: LỊCH THI, POMODORO & THỐNG KÊ THỜI GIAN HỌC (SCHEDULE & FOCUS) -->
+    <section id="tab-schedule" class="tab-pane">
+      <!-- Hero Banner -->
+      <div class="schedule-hero">
+        <div>
+          <span class="neo-badge badge-exam" style="background: #000; color: #FFE600; font-size: 0.85rem; margin-bottom: 8px;">
+            🎓 HỌC VIỆN KỸ THUẬT MẬT MÃ • HỌC KỲ I (2026)
+          </span>
+          <h1>LỊCH THI CÁC MÔN & THỜI GIAN HỌC</h1>
+          <p>
+            Đếm ngược thời gian thực từng giây đến ngày thi chính thức. Thời gian tự ghi nhận khi học bài; xem phân bổ từng môn, lịch thi và nhạc chill tại đây.
+          </p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="#pomodoro-main-box" class="neo-btn neo-btn-green" onclick="document.getElementById('pomodoro-main-box').scrollIntoView({behavior: 'smooth', block: 'center'});">
+            ⏱️ Xem Thời Gian Học
+          </a>
+          <a href="#study-tracker-box" class="neo-btn neo-btn-white" onclick="document.getElementById('study-tracker-box').scrollIntoView({behavior: 'smooth', block: 'center'});">
+            📊 Xem Thời Gian Đã Học
+          </a>
+        </div>
+      </div>
+
+      <!-- Section Title -->
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
+        <h2 style="font-size: 1.35rem; font-weight: 900; color: #000; display: flex; align-items: center; gap: 8px;">
+          <span>📅</span> LỊCH THI 5 MÔN CHÍNH THỨC & ĐẾM NGƯỢC THỜI GIAN THỰC
+        </h2>
+        <span style="font-size: 0.88rem; font-weight: 700; color: #4B5563;">
+          🕒 Tự động cập nhật 1 giây/lần theo đồng hồ thời gian thực
+        </span>
+      </div>
+
+      <!-- Exam Cards Grid (5 Môn) -->
+      <div class="exam-grid-container">
+
+        <!-- 1. Kỹ thuật vi xử lý -->
+        <div class="exam-schedule-card" id="exam-card-ktvxl" style="border-top: 6px solid #F59E0B;">
+          <div>
+            <div class="exam-card-top">
+              <div class="exam-card-identity">
+                <div class="exam-card-icon" style="background: #FEF08A;">⚡</div>
+                <div>
+                  <h3 class="exam-card-title">Kỹ Thuật Vi Xử Lý</h3>
+                  <div class="exam-card-sub">Khoa An Toàn Thông Tin & CNTT</div>
+                </div>
+              </div>
+              <span class="neo-badge badge-exam-urgent" id="exam-badge-ktvxl">🔥 KHẨN CẤP</span>
+            </div>
+
+            <div class="exam-time-box">
+              <div class="exam-time-row">
+                <span>🗓️</span> <span><strong>Thứ Ba, 13/10/2026</strong></span>
+              </div>
+              <div class="exam-time-row">
+                <span>⏰</span> <span>Ca thi: <strong>13h00, 14h00</strong> (60 phút / ca)</span>
+              </div>
+              <div class="exam-time-row">
+                <span>📝</span> <span>Hình thức: <strong>Trắc nghiệm 40 câu</strong> máy tính</span>
+              </div>
+              <div class="exam-notes-text">
+                💡 <strong>Trọng tâm:</strong> 8051 SFR, Timer Mode 1/2, UART SCON/SBUF, Chu kỳ lệnh & Bảng chân trị 74LS138.
+              </div>
+            </div>
+
+            <!-- Countdown Box -->
+            <div class="countdown-container" id="exam-cd-ktvxl">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="exam-card-bar-track">
+              <div class="exam-card-bar-fill" id="exam-bar-ktvxl" style="background: #F59E0B;"></div>
+            </div>
+          </div>
+
+          <div class="exam-card-actions">
+            <button class="neo-btn neo-btn-yellow btn-jump-subject-practice" data-subject="ktvxl">
+              🎯 Ôn Tập KTVXL
+            </button>
+            <button class="neo-btn neo-btn-white btn-jump-subject-pomo" data-subject="ktvxl">
+              🍅 Bấm Giờ
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Tư tưởng Hồ Chí Minh -->
+        <div class="exam-schedule-card" id="exam-card-tthcm" style="border-top: 6px solid #EF4444;">
+          <div>
+            <div class="exam-card-top">
+              <div class="exam-card-identity">
+                <div class="exam-card-icon" style="background: #FEE2E2;">📕</div>
+                <div>
+                  <h3 class="exam-card-title">Tư Tưởng Hồ Chí Minh</h3>
+                  <div class="exam-card-sub">Khoa Lý Luận Chính Trị</div>
+                </div>
+              </div>
+              <span class="neo-badge badge-exam-warning" id="exam-badge-tthcm">⚡ SẮP ĐẾN</span>
+            </div>
+
+            <div class="exam-time-box">
+              <div class="exam-time-row">
+                <span>🗓️</span> <span><strong>Thứ Hai, 19/10/2026</strong></span>
+              </div>
+              <div class="exam-time-row">
+                <span>⏰</span> <span>Ca thi: <strong>13h00, 15h00</strong></span>
+              </div>
+              <div class="exam-time-row">
+                <span>📝</span> <span>Hình thức: <strong>Trắc nghiệm 50 câu / 45 phút</strong></span>
+              </div>
+              <div class="exam-notes-text">
+                💡 <strong>Trọng tâm:</strong> 6 chương giáo trình, các mốc sự kiện lịch sử Đảng, tác phẩm kinh điển của Bác.
+              </div>
+            </div>
+
+            <div class="countdown-container" id="exam-cd-tthcm">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div class="exam-card-bar-track">
+              <div class="exam-card-bar-fill" id="exam-bar-tthcm" style="background: #EF4444;"></div>
+            </div>
+          </div>
+
+          <div class="exam-card-actions">
+            <button class="neo-btn neo-btn-yellow btn-jump-subject-practice" data-subject="tthcm">
+              🎯 Ôn Tập TTHCM
+            </button>
+            <button class="neo-btn neo-btn-white btn-jump-subject-pomo" data-subject="tthcm">
+              🍅 Bấm Giờ
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Vật lý đại cương 2 -->
+        <div class="exam-schedule-card" id="exam-card-vldc" style="border-top: 6px solid #3B82F6;">
+          <div>
+            <div class="exam-card-top">
+              <div class="exam-card-identity">
+                <div class="exam-card-icon" style="background: #DBEAFE;">⚛️</div>
+                <div>
+                  <h3 class="exam-card-title">Vật Lý Đại Cương 2</h3>
+                  <div class="exam-card-sub">Khoa Khoa Học Cơ Bản</div>
+                </div>
+              </div>
+              <span class="neo-badge badge-exam-info" id="exam-badge-vldc">⏳ ĐANG ĐẾM NGƯỢC</span>
+            </div>
+
+            <div class="exam-time-box">
+              <div class="exam-time-row">
+                <span>🗓️</span> <span><strong>Thứ Tư, 21/10/2026</strong></span>
+              </div>
+              <div class="exam-time-row">
+                <span>⏰</span> <span>Ca thi: <strong>7h00, 8h00, 9h00</strong> (Các ca)</span>
+              </div>
+              <div class="exam-time-row">
+                <span>📝</span> <span>Hình thức: <strong>Trắc nghiệm 40 câu / 60 phút</strong></span>
+              </div>
+              <div class="exam-notes-text">
+                💡 <strong>Trọng tâm:</strong> Giao thoa Young / bản mỏng, Nhiễu xạ cách tử, Quang điện ngoài, Compton, Giếng thế 1D, Malus.
+              </div>
+            </div>
+
+            <div class="countdown-container" id="exam-cd-vldc">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div class="exam-card-bar-track">
+              <div class="exam-card-bar-fill" id="exam-bar-vldc" style="background: #3B82F6;"></div>
+            </div>
+          </div>
+
+          <div class="exam-card-actions">
+            <button class="neo-btn neo-btn-yellow btn-jump-subject-practice" data-subject="vldc">
+              🎯 Ôn Tập VLDC
+            </button>
+            <button class="neo-btn neo-btn-white btn-jump-subject-pomo" data-subject="vldc">
+              🍅 Bấm Giờ
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Giáo dục thể chất 3 -->
+        <div class="exam-schedule-card" id="exam-card-gdtc" style="border-top: 6px solid #10B981;">
+          <div>
+            <div class="exam-card-top">
+              <div class="exam-card-identity">
+                <div class="exam-card-icon" style="background: #D1FAE5;">🏃</div>
+                <div>
+                  <h3 class="exam-card-title">Giáo Dục Thể Chất 3</h3>
+                  <div class="exam-card-sub">Bộ Môn Giáo Dục Thể Chất</div>
+                </div>
+              </div>
+              <span class="neo-badge badge-exam-info" id="exam-badge-gdtc">⏳ ĐANG ĐẾM NGƯỢC</span>
+            </div>
+
+            <div class="exam-time-box">
+              <div class="exam-time-row">
+                <span>🗓️</span> <span><strong>Thứ Năm, 22/10/2026</strong></span>
+              </div>
+              <div class="exam-time-row">
+                <span>⏰</span> <span>Ca thi: <strong>7h00 sáng</strong></span>
+              </div>
+              <div class="exam-time-row">
+                <span>📝</span> <span>Hình thức: <strong>Kiểm tra thể lực & kỹ thuật</strong></span>
+              </div>
+              <div class="exam-notes-text">
+                💡 <strong>Lưu ý:</strong> Mặc đúng trang phục thể thao quy định, mang theo thẻ sinh viên, khởi động kỹ 15 phút.
+              </div>
+            </div>
+
+            <div class="countdown-container" id="exam-cd-gdtc">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div class="exam-card-bar-track">
+              <div class="exam-card-bar-fill" id="exam-bar-gdtc" style="background: #10B981;"></div>
+            </div>
+          </div>
+
+          <div class="exam-card-actions">
+            <button class="neo-btn neo-btn-green btn-jump-subject-pomo" data-subject="gdtc" style="width: 100%;">
+              🍅 Bấm Giờ Tập Luyện
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. Toán xác suất thống kê -->
+        <div class="exam-schedule-card" id="exam-card-xstk" style="border-top: 6px solid #059669;">
+          <div>
+            <div class="exam-card-top">
+              <div class="exam-card-identity">
+                <div class="exam-card-icon" style="background: #A7F3D0;">🎲</div>
+                <div>
+                  <h3 class="exam-card-title">Toán Xác Suất Thống Kê</h3>
+                  <div class="exam-card-sub">Khoa Khoa Học Cơ Bản</div>
+                </div>
+              </div>
+              <span class="neo-badge badge-exam-info" id="exam-badge-xstk">⏳ ĐANG ĐẾM NGƯỢC</span>
+            </div>
+
+            <div class="exam-time-box">
+              <div class="exam-time-row">
+                <span>🗓️</span> <span><strong>Thứ Sáu, 23/10/2026</strong></span>
+              </div>
+              <div class="exam-time-row">
+                <span>⏰</span> <span>Ca thi: <strong>13h00, 15h00</strong></span>
+              </div>
+              <div class="exam-time-row">
+                <span>📝</span> <span>Hình thức: <strong style="color: #DC2626;">TỰ LUẬN (90 phút làm bài trên giấy)</strong></span>
+              </div>
+              <div class="exam-notes-text">
+                💡 <strong>Trọng tâm:</strong> Bayes, Bernoulli, Chuẩn N(μ, σ²), Ước lượng khoảng tin cậy, Bài toán kiểm định, Bảng tra thống kê, Casio fx-580VNX.
+              </div>
+            </div>
+
+            <div class="countdown-container" id="exam-cd-xstk">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div class="exam-card-bar-track">
+              <div class="exam-card-bar-fill" id="exam-bar-xstk" style="background: #059669;"></div>
+            </div>
+          </div>
+
+          <div class="exam-card-actions">
+            <button class="neo-btn neo-btn-yellow btn-jump-subject-practice" data-subject="xstk">
+              🎯 Ôn Tập XSTK
+            </button>
+            <button class="neo-btn neo-btn-white btn-jump-subject-pomo" data-subject="xstk">
+              🍅 Bấm Giờ
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SECTION B & C: POMODORO & STUDY TRACKER TWO-COLUMN LAYOUT -->
+      <div class="planner-two-col">
+
+        <!-- CỘT TRÁI: ĐỒNG HỒ BẤM GIỜ POMODORO (FOCUS TIMER) -->
+        <div class="pomodoro-card" id="pomodoro-main-box">
+          <div class="pomo-display-box auto-study-display">
+            <span class="auto-study-status" data-study-activity-status data-active="false" tabindex="0">Nghỉ ngơi</span>
+            <div class="pomo-timer-digits" id="pomodoro-time-display" aria-label="Thời gian lượt học">00:00</div>
+            <div class="auto-study-subject" id="pomodoro-current-subject-label"></div>
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI: BẢNG THỐNG KÊ THỜI GIAN ĐÃ HỌC / MÔN / NGÀY -->
+        <div class="tracker-card" id="study-tracker-box">
+          <div class="pomo-header">
+            <h2><span>📊</span> THỜI GIAN ĐÃ HỌC / MÔN / NGÀY</h2>
+          </div>
+
+          <!-- Thẻ tổng quan Metric -->
+          <div class="tracker-metrics-grid">
+            <div class="metric-pill-card" style="background: #F0FDF4; border-color: #16A34A;">
+              <div class="metric-pill-label">⏱️ Hôm Nay Đã Học</div>
+              <div class="metric-pill-value" id="stat-today-total-time" style="color: #166534;">0 phút</div>
+            </div>
+
+            <div class="metric-pill-card" style="background: #FEF2F2; border-color: #EF4444;">
+              <div class="metric-pill-label">⏱️ Ghi nhận thời gian</div>
+              <div class="metric-pill-value" id="stat-today-sessions" style="color: #DC2626;">0 phiên</div>
+            </div>
+
+            <div class="metric-pill-card" style="background: #EFF6FF; border-color: #3B82F6;">
+              <div class="metric-pill-label">🏆 Học Nhiều Nhất</div>
+              <div class="metric-pill-value" id="stat-today-top-subject" style="font-size: 0.95rem; color: #1E40AF;">Chưa có</div>
+            </div>
+          </div>
+
+          <!-- Danh sách phân bổ từng môn hôm nay -->
+          <div style="font-weight: 800; font-size: 0.9rem; color: #1F2937; margin-bottom: 8px;">
+            📈 Phân bổ thời gian học tập từng môn hôm nay:
+          </div>
+          <div class="study-breakdown-list" id="study-subject-breakdown-list">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Bảng lịch sử 7 ngày qua -->
+          <div class="study-history-section">
+            <h3>
+              <span>🗓️ Nhật Ký Học Tập 7 Ngày Qua</span>
+              <span id="study-storage-caption" style="font-size: 0.75rem; font-weight: 700; color: #6B7280;">Lưu tự động trong máy</span>
+            </h3>
+            <div class="study-table-wrap">
+              <table class="study-table">
+                <thead>
+                  <tr>
+                    <th>Ngày</th>
+                    <th>Tổng Giờ</th>
+                    <th>Chi Tiết Môn Học</th>
+                  </tr>
+                </thead>
+                <tbody id="study-history-tbody">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Footer Credits -->
+    <footer class="app-footer">
+      <div class="footer-container">
+        <div class="footer-left">
+          <strong>⚡ KTVXL • ÔN THI HỌC KỲ KMA 2026</strong> — Hệ thống Ôn tập &amp; Luyện thi 4 môn: Vi xử lý • Tư tưởng HCM • Vật lý đại cương 2 • Xác suất thống kê
+        </div>
+        <div class="footer-right">
+          <span>Biên soạn &amp; Phát triển: <strong class="credit-highlight">ashv4ni</strong> &amp; <strong class="credit-highlight">henise</strong></span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Chapter knowledge diagram -->
+  <dialog id="chapter-diagram-dialog" class="chapter-diagram-dialog" aria-labelledby="chapter-diagram-title" aria-describedby="chapter-diagram-help">
+    <div class="diagram-shell">
+      <header class="diagram-heading">
+        <div>
+          <span class="neo-badge diagram-heading-badge">⚡ SƠ ĐỒ KIẾN THỨC • VI XỬ LÝ</span>
+          <h2 id="chapter-diagram-title"></h2>
+        </div>
+        <button type="button" class="neo-btn neo-btn-white neo-btn-sm" data-diagram-action="close" autofocus>✕ Đóng</button>
+      </header>
+      <div class="diagram-toolbar">
+        <p id="chapter-diagram-help">Bấm vào một khối để xem chức năng và các đường kết nối.</p>
+        <div class="diagram-zoom-controls" role="group" aria-label="Điều chỉnh sơ đồ">
+          <button type="button" class="neo-btn neo-btn-white neo-btn-sm" data-diagram-action="out" aria-label="Thu nhỏ sơ đồ">−</button>
+          <output class="diagram-zoom-value" aria-label="Mức phóng đại">100%</output>
+          <button type="button" class="neo-btn neo-btn-white neo-btn-sm" data-diagram-action="in" aria-label="Phóng to sơ đồ">+</button>
+          <button type="button" class="neo-btn neo-btn-sm" data-diagram-action="fit">Toàn sơ đồ</button>
+          <button type="button" class="neo-btn neo-btn-white neo-btn-sm" data-diagram-action="overview">Bỏ chọn</button>
+          <button type="button" class="neo-btn neo-btn-white neo-btn-sm diagram-fullscreen-button" data-diagram-action="fullscreen" aria-pressed="false" aria-label="Mở sơ đồ toàn màn hình">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="diagram-expand-icon" d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/><path class="diagram-contract-icon" d="M3 8h5V3M21 8h-5V3M8 21v-5H3M16 21v-5h5"/></svg>
+            <span>Toàn màn hình</span>
+          </button>
+          <button type="button" class="neo-btn neo-btn-white neo-btn-sm diagram-details-button" data-diagram-action="details" aria-controls="diagram-detail-panel" aria-expanded="false" aria-label="Mở kiến thức đang chọn" title="Mở kiến thức đang chọn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2Zm0 0v15"/></svg><span class="diagram-details-label">Kiến thức</span></button>
+        </div>
+      </div>
+      <div class="diagram-view-tabs" role="tablist" aria-label="Các sơ đồ liên kết trong chương"></div>
+      <div class="diagram-workspace">
+        <div class="diagram-map-panel">
+          <div class="diagram-map-caption">
+            <span class="diagram-map-count"></span>
+            <div class="diagram-wire-legend"><span class="legend-data">Dữ liệu</span><span class="legend-address">Địa chỉ</span><span class="legend-control">Điều khiển</span></div>
+          </div>
+          <div class="diagram-viewport" tabindex="0" role="region" aria-label="Sơ đồ chương; cuộn để xem các nhánh">
+            <div class="diagram-surface"></div>
+          </div>
+          <p class="diagram-scroll-hint">Cuộn hoặc vuốt để di chuyển • + / − để phóng to • Toàn sơ đồ để xem tổng thể</p>
+        </div>
+        <aside id="diagram-detail-panel" class="diagram-detail" aria-label="Chi tiết kiến thức đang chọn">
+          <div class="diagram-detail-controls">
+            <button type="button" class="diagram-sheet-toggle" data-diagram-action="sheet" aria-expanded="false" aria-label="Mở rộng bảng kiến thức"><span class="diagram-sheet-grip" aria-hidden="true"></span><span class="diagram-sheet-toggle-label">Mở rộng</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15L12 9L18 15"/></svg></button>
+            <button type="button" class="neo-btn neo-btn-white neo-btn-sm" data-diagram-action="chapter">Cả chương</button>
+            <button type="button" class="neo-btn neo-btn-white neo-btn-sm" data-diagram-action="dismiss-details" aria-label="Thu gọn bảng kiến thức">✕ Thu gọn</button>
+          </div>
+          <div class="diagram-detail-heading" aria-live="polite" aria-atomic="true">
+            <p class="diagram-detail-context"></p>
+            <h3 class="diagram-detail-title"></h3>
+          </div>
+          <div class="diagram-detail-text"></div>
+        </aside>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Exam Result Modal -->
+  <div class="modal-overlay" id="exam-result-modal">
+    <div class="result-card neo-box">
+      <span class="neo-badge badge-exam" style="font-size: 0.9rem; margin-bottom: 8px;">KẾT QUẢ THI THỬ</span>
+      <h2 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 12px;">BÁO CÁO ĐIỂM SỐ & CHUẨN ĐẦU RA</h2>
+
+      <div class="result-score-circle">
+        <span class="score-num" id="modal-score-val">0.0</span>
+        <span class="score-max">/ 10 ĐIỂM</span>
+      </div>
+
+      <p style="font-size: 1.1rem; font-weight: 800; margin-bottom: 18px;" id="modal-score-detail">
+        Đúng 0 / 40 câu • Thời gian làm bài: 00:00
+      </p>
+
+      <!-- CLO Breakdown -->
+      <div class="clo-stat-bar">
+        <div class="clo-stat-item">
+          <div class="clo-stat-header">
+            <span>CLO1: Tổng quan vi xử lý & kiến trúc</span>
+            <strong id="clo1-result-stat">0/4 câu</strong>
+          </div>
+          <div class="clo-progress-bg">
+            <div class="clo-progress-fill" id="clo1-progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="clo-stat-item">
+          <div class="clo-stat-header">
+            <span>CLO2: Phần cứng & Tập lệnh 89C51</span>
+            <strong id="clo2-result-stat">0/11 câu</strong>
+          </div>
+          <div class="clo-progress-bg">
+            <div class="clo-progress-fill" id="clo2-progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="clo-stat-item">
+          <div class="clo-stat-header">
+            <span>CLO3: Lập trình, Timer, UART & Ngắt</span>
+            <strong id="clo3-result-stat">0/25 câu</strong>
+          </div>
+          <div class="clo-progress-bg">
+            <div class="clo-progress-fill" id="clo3-progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 14px;">
+        <span id="modal-save-notice" class="neo-badge" style="background: #D1FAE5; color: #065F46; border: 1.5px solid #059669; font-size: 0.82rem; font-weight: 800; padding: 5px 12px;">
+          💾 Bài làm đã được tự động lưu vào Lịch sử thi thử
+        </span>
+      </div>
+
+      <div style="display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap;">
+        <button id="btn-review-wrong-exam" class="neo-btn neo-btn-red" style="font-weight: 900;">
+          ❌ XEM CÂU LÀM SAI (<span id="modal-wrong-count">0</span>)
+        </button>
+        <button id="btn-review-exam" class="neo-btn neo-btn-yellow" style="font-weight: 900;">
+          🔍 XEM TOÀN BỘ BÀI THI
+        </button>
+        <button id="btn-close-modal" class="neo-btn neo-btn-white">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div class="modal-overlay" id="image-lightbox-modal" style="display: none; z-index: 10000; align-items: center; justify-content: center; background: rgba(0,0,0,0.85); backdrop-filter: blur(4px);">
+    <div class="neo-box" style="position: relative; max-width: 90vw; max-height: 90vh; padding: 16px; background: #fff; display: flex; flex-direction: column; align-items: center;">
+      <button id="btn-close-lightbox" class="neo-btn neo-btn-rose" style="position: absolute; top: -16px; right: -16px; padding: 6px 14px; font-weight: 900; z-index: 10;">✕ Đóng</button>
+      <img id="lightbox-img" src="" alt="Sơ đồ phóng to" style="max-width: 85vw; max-height: 80vh; object-fit: contain; border: 2px solid #000; border-radius: 4px;">
+    </div>
+  </div>
+
+  <!-- Draggable frame retains the original three tool buttons. -->
+  <section id="study-tools" class="study-tools-frame" aria-label="Công cụ học tập có thể di chuyển">
+    <button type="button" id="study-tools-toggle" class="study-tools-grip" aria-expanded="true" aria-controls="study-tools-body" aria-label="Tay cầm công cụ: bấm để thu gọn, kéo để di chuyển" title="Bấm để thu gọn hoặc mở lại. Kéo để di chuyển; phím mũi tên cũng dùng được.">
+      <svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path class="grip-top" d="M5 6h18"/><path class="grip-bottom" d="M5 14h18"/></svg>
+    </button>
+    <div id="study-tools-body" class="study-tools-body">
+  <!-- Persistent Floating Trigger Button for Pomodoro & Schedule -->
+  <button id="btn-floating-planner" class="neo-floating-planner-trigger" title="Mở thanh thời gian học & Lịch thi bên phải">
+    <span class="planner-trigger-icon">🍅</span>
+    <span class="planner-trigger-text">
+      <span class="tool-mobile-title">Giờ học &amp; Lịch thi</span>
+      <strong id="floating-pomo-digits">00:00</strong>
+      <small id="floating-exam-mini">⚡ 5d 16h</small>
+    </span>
+  </button>
+
+  <!-- Persistent Floating Trigger Button for Leaderboard -->
+  <button id="leaderboard-trigger" class="neo-floating-leaderboard-trigger" title="Xem Bảng Xếp Hạng Top 10">
+    <span class="leaderboard-trigger-icon">🏆</span>
+    <span class="leaderboard-trigger-text">
+      <strong>Top 10</strong>
+    </span>
+  </button>
+
+  <!-- Persistent Floating Trigger Button for Quick Notes -->
+  <button id="btn-floating-notes" class="neo-floating-notes-trigger" title="Mở Sổ Tay Ghi Chú Kiến Thức">
+    <span class="notes-trigger-icon">📝</span>
+    <span class="notes-trigger-text">
+      <strong>Ghi chú</strong>
+      <small id="floating-notes-count-mini">Sổ tay</small>
+    </span>
+  </button>
+
+    </div>
+  </section>
+
+  <!-- Persistent Fixed Right Side Drawer -->
+  <aside id="side-planner-drawer" class="side-planner-drawer" aria-label="Thanh công cụ thời gian học và Lịch thi">
+    <!-- Header -->
+    <div class="side-drawer-header">
+      <div class="side-drawer-title">
+        <span>⏱️</span> <strong>GIỜ HỌC & LỊCH THI</strong>
+      </div>
+      <div class="side-drawer-actions">
+        <button id="btn-pin-side-drawer" class="neo-btn neo-btn-sm neo-btn-white" title="Ghim cố định bên phải (chia đôi màn hình)">
+          📌 Ghim
+        </button>
+        <button id="btn-close-side-drawer" class="neo-btn neo-btn-sm neo-btn-rose" title="Đóng thanh bên">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Segment Switcher -->
+    <div class="side-drawer-nav">
+      <button class="side-nav-btn active" data-drawer-tab="side-tab-pomo">⏱️ Đang học</button>
+      <button class="side-nav-btn" data-drawer-tab="side-tab-schedule">📅 Lịch Thi</button>
+      <button class="side-nav-btn" data-drawer-tab="side-tab-tracker">📊 Đã Học</button>
+      <button class="side-nav-btn" data-drawer-tab="side-tab-music">🎧 Nhạc chill</button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="side-drawer-body">
+      <!-- 1. Pomodoro Section -->
+      <div id="side-tab-pomo" class="side-tab-content active">
+        <div class="pomo-display-box auto-study-display">
+          <span class="auto-study-status" data-study-activity-status data-active="false" tabindex="0">Nghỉ ngơi</span>
+          <div class="pomo-timer-digits" id="drawer-pomo-digits" aria-label="Thời gian lượt học">00:00</div>
+          <div class="auto-study-subject" id="drawer-pomodoro-current-subject-label"></div>
+        </div>
+      </div>
+
+      <!-- 2. Exam Schedule Section -->
+      <div id="side-tab-schedule" class="side-tab-content">
+        <div style="font-size: 0.82rem; font-weight: 800; color: #4B5563; margin-bottom: 10px;">
+          🕒 Đếm ngược thời gian thực đến từng môn thi:
+        </div>
+        <div id="drawer-schedule-list-container">
+          <!-- Populated by JS with 5 compact exam cards -->
+        </div>
+      </div>
+
+      <!-- 3. Study Tracker Section -->
+      <div id="side-tab-tracker" class="side-tab-content">
+        <div class="metric-pill-card" style="background: #F0FDF4; border-color: #16A34A; margin-bottom: 12px;">
+          <div class="metric-pill-label">⏱️ Hôm Nay Đã Học</div>
+          <div class="metric-pill-value" id="drawer-stat-today-total" style="color: #166534; font-size: 1.3rem;">0 phút</div>
+        </div>
+
+        <div style="font-size: 0.82rem; font-weight: 800; color: #4B5563; margin-bottom: 8px;">
+          📈 Thời gian đã học theo môn:
+        </div>
+        <div id="drawer-study-breakdown-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+      <section id="side-tab-music" class="side-tab-content music-panel" aria-labelledby="music-heading">
+        <div class="music-heading">
+          <div class="music-art" aria-hidden="true">🎃</div>
+          <div><h3 id="music-heading">Nhạc cho góc học đêm</h3><p>Danh sách của bạn · lưu riêng trên máy này</p></div>
+        </div>
+        <div class="music-player">
+          <div id="music-now" class="music-now">Chọn một bài để bắt đầu</div>
+          <a id="music-source" class="music-source" target="_blank" rel="noopener noreferrer" hidden>Mở nguồn nhạc ↗</a>
+          <p id="music-status" class="music-status" role="status" aria-live="polite">Thêm link YouTube hoặc tệp âm thanh bên dưới.</p>
+          <div class="music-transport">
+            <button type="button" id="music-prev" class="neo-btn neo-btn-white" aria-label="Bài trước" disabled>⏮</button>
+            <button type="button" id="music-play" class="neo-btn music-play" aria-label="Phát nhạc" disabled>▶ Phát</button>
+            <button type="button" id="music-next" class="neo-btn neo-btn-white" aria-label="Bài tiếp theo" disabled>⏭</button>
+          </div>
+          <input type="range" id="music-seek" class="music-range" min="0" max="1000" value="0" aria-label="Tua bài nhạc" disabled>
+          <div class="music-time"><span id="music-elapsed">0:00</span><span id="music-duration">0:00</span></div>
+          <div class="music-volume"><label for="music-volume">Âm lượng</label><input type="range" id="music-volume" class="music-range" min="0" max="100" value="35"><output id="music-volume-value" for="music-volume">35%</output></div>
+          <div class="music-modes">
+            <button type="button" id="music-shuffle" class="neo-btn neo-btn-white" aria-pressed="false">⤨ Ngẫu nhiên</button>
+            <button type="button" id="music-repeat" class="neo-btn neo-btn-white" aria-pressed="false">↻ Không lặp</button>
+          </div>
+        </div>
+        <form id="music-add-form" class="music-form">
+          <label for="music-url">Link bài nhạc</label>
+          <input id="music-url" class="music-input" type="url" required maxlength="3000" placeholder="https://youtube.com/watch?v=…" autocomplete="off">
+          <label for="music-title">Tên bài <span class="music-note">(không bắt buộc)</span></label>
+          <input id="music-title" class="music-input" type="text" maxlength="120" placeholder="Ví dụ: Lofi đêm mưa" autocomplete="off">
+          <div class="music-form-actions"><button id="music-add" type="submit" class="neo-btn neo-btn-sm">＋ Thêm bài</button><button id="music-cancel-edit" type="button" class="neo-btn neo-btn-white neo-btn-sm" hidden>Hủy sửa</button></div>
+          <p class="music-note">Nhận link video YouTube hoặc link trực tiếp MP3, M4A, OGG, WAV, AAC, FLAC, WEBM.</p>
+        </form>
+        <div class="music-library-heading"><strong>Danh sách của bạn</strong><span id="music-count" class="music-count">0 bài</span></div>
+        <label for="music-search" class="music-note">Tìm trong danh sách</label>
+        <input id="music-search" type="search" class="music-input" placeholder="Tên bài hoặc nguồn nhạc…" autocomplete="off">
+        <ul id="music-list" class="music-list"></ul>
+        <button type="button" id="music-undo" class="neo-btn neo-btn-white neo-btn-sm" hidden>↶ Hoàn tác xóa bài</button>
+        <div class="music-tools"><button id="music-export" type="button" class="neo-btn neo-btn-white neo-btn-sm">Xuất danh sách</button><button id="music-import" type="button" class="neo-btn neo-btn-white neo-btn-sm">Nhập danh sách</button><input id="music-import-file" type="file" accept=".json,application/json" hidden></div>
+        <p class="music-sources">Tìm cảm hứng: <a href="https://www.youtube.com/results?search_query=lofi+chill+study+music" target="_blank" rel="noopener noreferrer">lofi trên YouTube ↗</a> · <a href="https://pixabay.com/music/search/chill/" target="_blank" rel="noopener noreferrer">nhạc chill trên Pixabay ↗</a><br>Với Pixabay, cần link tệp âm thanh; link trang bài nhạc sẽ không phát trực tiếp.</p>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Persistent Fixed Right Side Drawer for Quick Notes -->
+  <aside id="side-notes-drawer" class="side-notes-drawer" aria-label="Sổ tay ghi chú kiến thức">
+    <!-- Header -->
+    <div class="side-drawer-header">
+      <div class="side-drawer-title">
+        <span>📝</span> <strong>GHI CHÚ KIẾN THỨC</strong>
+      </div>
+      <div class="side-drawer-actions">
+        <button id="btn-pin-notes-drawer" class="neo-btn neo-btn-sm neo-btn-white" title="Ghim cố định bên phải (chia đôi màn hình)">
+          📌 Ghim
+        </button>
+        <button id="btn-close-notes-drawer" class="neo-btn neo-btn-sm neo-btn-rose" title="Đóng sổ tay ghi chú">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Subject Filters for Notes -->
+    <div class="notes-filter-tabs" role="tablist" aria-label="Bộ lọc môn ghi chú">
+      <button type="button" class="notes-tab-btn active" data-subject="all">🌐 Tất Cả</button>
+      <button type="button" class="notes-tab-btn" data-subject="general">📌 Chung</button>
+      <button type="button" class="notes-tab-btn" data-subject="ktvxl">⚡ Vi Xử Lý</button>
+      <button type="button" class="notes-tab-btn" data-subject="tthcm">📕 TT HCM</button>
+      <button type="button" class="notes-tab-btn" data-subject="vldc">⚛️ Vật Lý ĐC</button>
+      <button type="button" class="notes-tab-btn" data-subject="xstk">🎲 XS Thống Kê</button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="notes-drawer-body">
+      <!-- Create Note Section -->
+      <div class="notes-create-card">
+        <div class="notes-create-header">
+          <span class="notes-create-title">✏️ Thêm ghi chú mới</span>
+          <select id="quick-note-subject-select" class="neo-select notes-subject-select" aria-label="Chọn môn học cho ghi chú">
+            <option value="general">📌 Ghi chú chung</option>
+            <option value="ktvxl">⚡ Kỹ thuật vi xử lý</option>
+            <option value="tthcm">📕 Tư tưởng Hồ Chí Minh</option>
+            <option value="vldc">⚛️ Vật lý đại cương</option>
+            <option value="xstk">🎲 Xác suất thống kê</option>
+          </select>
+        </div>
+        <input type="text" id="quick-note-title-input" class="notes-input" placeholder="Tiêu đề (ví dụ: Công thức chu kỳ T, Mẹo Casio...)" maxlength="120">
+        <div class="notes-editor-tabs" role="tablist" aria-label="Chế độ soạn thảo ghi chú">
+          <button type="button" class="notes-tab-toggle active" id="btn-note-write-tab" data-tab="write">
+            ✏️ Soạn thảo (Markdown)
+          </button>
+          <button type="button" class="notes-tab-toggle" id="btn-note-preview-tab" data-tab="preview">
+            👁️ Xem trước (Preview)
+          </button>
+        </div>
+        <textarea id="quick-note-content-input" class="notes-textarea" placeholder="Nội dung ghi nhớ, hỗ trợ Markdown (**in đậm**, *nghiêng*, `code`, - danh sách, $công thức toán$...)" rows="3" maxlength="2000"></textarea>
+        <div id="quick-note-preview-pane" class="notes-preview-pane" style="display: none;" aria-live="polite"></div>
+        <div class="notes-create-footer">
+          <div class="notes-color-picker" title="Chọn màu thẻ ghi chú">
+            <button type="button" class="notes-color-dot color-yellow active" data-color="yellow" title="Vàng chanh"></button>
+            <button type="button" class="notes-color-dot color-blue" data-color="blue" title="Xanh dương"></button>
+            <button type="button" class="notes-color-dot color-green" data-color="green" title="Xanh lá"></button>
+            <button type="button" class="notes-color-dot color-purple" data-color="purple" title="Tím"></button>
+            <button type="button" class="notes-color-dot color-pink" data-color="pink" title="Hồng"></button>
+            <button type="button" class="notes-color-dot color-orange" data-color="orange" title="Cam"></button>
+          </div>
+          <button id="btn-save-quick-note" type="button" class="neo-btn neo-btn-sm neo-btn-yellow">
+            ➕ Lưu Note
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Meta Count Bar -->
+      <div class="notes-search-bar">
+        <input type="search" id="quick-notes-search-input" class="notes-search-input" placeholder="🔍 Tìm kiếm trong ghi chú..." autocomplete="off">
+        <span id="quick-notes-count" class="notes-count-badge">0 ghi chú</span>
+      </div>
+
+      <!-- Notes List Container -->
+      <div id="quick-notes-container" class="quick-notes-container">
+        <!-- Rendered items or empty state -->
+      </div>
+    </div>
+  </aside>
+
+  <audio id="study-music-audio" preload="none"></audio>
+  <section id="music-video-dock" class="music-video-dock" aria-label="Trình phát âm thanh ngầm" aria-hidden="true" style="position:fixed;left:-9999px;top:-9999px;width:200px;height:200px;opacity:0.001;pointer-events:none;overflow:hidden;clip:rect(0,0,0,0);z-index:-9999;">
+    <div class="music-video-heading"><span id="music-video-title">YouTube</span><button type="button" id="music-video-close" aria-label="Tạm dừng và đóng video">✕</button></div>
+    <div id="music-youtube-host" class="music-youtube-host"><div id="music-youtube-player"></div></div>
+  </section>
+
+  <dialog id="site-updates-dialog" class="site-updates-dialog" aria-labelledby="site-updates-title">
+    <div class="site-updates-heading">
+      <div><h2 id="site-updates-title">Có gì mới?</h2><p>Khám phá các tính năng mới giúp bạn ôn tập.</p></div>
+      <button type="button" id="site-updates-close" class="neo-btn neo-btn-white neo-btn-sm" aria-label="Đóng thông báo cập nhật">✕ Đóng</button>
+    </div>
+    <div id="site-updates-list" class="site-updates-list"></div>
+    <div class="site-updates-footer"><button type="button" id="site-updates-read" class="neo-btn neo-btn-sm">Đánh dấu tất cả đã đọc</button><p id="site-updates-status" role="status" aria-live="polite"></p></div>
+  </dialog>
+
+  <!-- Scripts -->
+  <script src="data.js?v=3886b358b125"></script>
+  <script src="tthcm_data.js?v=6591eee61de3"></script>
+  <script src="tthcm_knowledge_data.js?v=cc49c9613640"></script>
+  <script src="vldc_data.js?v=4ed9af06f82d"></script>
+  <script src="vldc_knowledge_data.js?v=1aa70d2ca5a4"></script>
+  <script src="vldc_simulations.js?v=581cb4af261d"></script>
+  <script src="xstk_data.js?v=da718afd0652"></script>
+  <script src="xstk_knowledge_data.js?v=e1ae9e5b3de0"></script>
+  <script src="xstk_simulations.js?v=caa7fe353931"></script>
+  <script src="exam_config.js?v=feb3f81d5181"></script>
+  <script src="chapter_diagram_data.js?v=e88e18e56c1e"></script>
+  <script src="subject_diagram_data.js?v=f058cb1ef353"></script>
+  <script src="diagram_knowledge.js?v=543309e08f0a"></script>
+  <script src="diagram_geometry.js?v=739672278b1f"></script>
+  <script src="chapter_diagrams.js?v=5eabb7ab0c73"></script>
+  <script src="question_notes_store.js?v=9024f9cbe03e"></script>
+  <script src="question_notes.js?v=f89ffb09ba14"></script>
+  <script src="text_highlights_store.js?v=f396ef55b61e"></script>
+  <script src="text_highlights.js?v=b46a8faf0527"></script>
+  <script src="site_updates_data.js?v=400c7eb56d4d"></script>
+  <script src="site_updates.js?v=e9e50420c489"></script>
+  <script src="app.js?v=663ad1c8ec68"></script>
+  <script src="schedule_pomodoro.js?v=de00785cb696"></script>
+  <script src="study_activity.js?v=a6e96d0b008b"></script>
+  <script src="quick_notes.js?v=bb120e2ab576"></script>
+  <script src="music_library.js?v=4fa249c951de"></script>
+  <script src="study_music.js?v=1d7ffc3e45c4"></script>
+  <script src="stress_dice.js?v=2b1a9037735d"></script>
+  <script src="study_tools.js?v=c5139a650706"></script>
+  <script src="study_garden.js?v=5fe2495704cc"></script>
+  <script src="study_together_service.js?v=52d8ae875543"></script>
+  <script src="study_together.js?v=a2238333c82f"></script>
+</body>
+</html>
