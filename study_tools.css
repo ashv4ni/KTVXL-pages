@@ -56,11 +56,13 @@ body.dark-mode #study-tools :is(.planner-trigger-text, .leaderboard-trigger-text
 body.dark-mode #study-tools .tool-mobile-title { color: #F4F0FF !important; }
 @media (max-width: 800px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
   #study-tools {
-    top: auto; left: 50%; right: auto; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    top: auto !important; left: 50% !important; right: auto !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
     width: min(440px, calc(100vw - 24px)); max-height: calc(80dvh - 24px);
     border-radius: 22px 22px 14px 14px; background: var(--tools-frame-bg);
     box-shadow: 0 4px 0 #000;
-    transform: translate(-50%, var(--sheet-offset, calc(100% - 50px)));
+    translate: -50% 0;
+    transform: translateY(var(--sheet-offset, calc(100% - 50px)));
     transition: transform .24s cubic-bezier(.4, 0, .2, 1);
   }
   #study-tools .study-tools-grip { width: 100%; height: 44px; cursor: pointer; }
