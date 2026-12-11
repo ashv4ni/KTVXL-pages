@@ -43,7 +43,7 @@
     getRankingSnapshot: () => ({
       remote: true, localOnly: true, rows: [], me: null,
     }),
-    openAccount: () => location.assign("https://taanhitaland-ai.github.io/KTVXL/"),
+    openAccount: () => location.assign("https://ashv4ni.github.io/KTVXL-pages/"),
   };
   const api = () => window.KMA_ACCOUNT || window.KMA_SYNC_PREVIEW || localPreview;
   function current() {

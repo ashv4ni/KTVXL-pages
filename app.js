@@ -1071,8 +1071,8 @@
     if (window.KMA_ACCOUNT?.requireLearningAccount)
       return window.KMA_ACCOUNT.requireLearningAccount();
     // Authoring previews stay local. The public site fails closed if auth cannot load.
-    const publicSite = location.protocol === 'https:' && location.hostname === 'taanhitaland-ai.github.io' &&
-      (location.pathname === '/KTVXL' || location.pathname.startsWith('/KTVXL/'));
+    const publicSite = location.protocol === 'https:' && location.hostname === 'ashv4ni.github.io' &&
+      (location.pathname === '/KTVXL-pages' || location.pathname.startsWith('/KTVXL-pages/'));
     if (!publicSite && !window.KMA_CLOUD_CONFIG) return true;
     alert('Chưa tải được đăng nhập. Hãy tải lại trang để đăng nhập và bảo vệ tiến trình.');
     return false;

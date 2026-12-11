@@ -2,8 +2,8 @@
 (function () {
   const production =
     location.protocol === "https:" &&
-    location.hostname === "taanhitaland-ai.github.io" &&
-    (location.pathname === "/KTVXL" || location.pathname.startsWith("/KTVXL/"));
+    location.hostname === "ashv4ni.github.io" &&
+    (location.pathname === "/KTVXL-pages" || location.pathname.startsWith("/KTVXL-pages/"));
   // Local previews never create a client for the production database.
   window.KMA_CLOUD_CONFIG = production
     ? Object.freeze({

@@ -4,8 +4,8 @@
   const preview = window.KMA_GARDEN_PREVIEW === true && config?.url === 'https://fixture.invalid' &&
     ['localhost', '127.0.0.1'].includes(location.hostname);
   const production = config?.gardenEnabled === true && config.url === 'https://htcnflcncbihhlqoeqsy.supabase.co' &&
-    location.protocol === 'https:' && location.hostname === 'taanhitaland-ai.github.io' &&
-    (location.pathname === '/KTVXL' || location.pathname.startsWith('/KTVXL/'));
+    location.protocol === 'https:' && location.hostname === 'ashv4ni.github.io' &&
+    (location.pathname === '/KTVXL-pages' || location.pathname.startsWith('/KTVXL-pages/'));
   if (!preview && !production) return;
   const M = window.KMA_GARDEN_MODEL;
   if (!M) return;
