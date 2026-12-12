@@ -7,9 +7,10 @@
   <meta name="description" content="Luyện tập theo đề KMA và ôn kiến thức Vi xử lý, Tư tưởng Hồ Chí Minh, Vật lý đại cương và Xác suất thống kê.">
   <link rel="stylesheet" href="vendor/fonts/be-vietnam-pro.css?v=64620ee3a752">
 
+  <link rel="stylesheet" href="vendor/fonts/study-type.css?v=1d5913ac97c5">
   <link rel="stylesheet" href="chapter_diagrams.css?v=b00efd3cfd30">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍀</text></svg>">
+  <link rel="icon" href="assets/book.svg" type="image/svg+xml">
   
   <link rel="stylesheet" href="study_music.css?v=2f9e07c2fda1">
   <link rel="stylesheet" href="stress_dice.css?v=d925212b1781">
@@ -22,7 +23,7 @@
   <link rel="stylesheet" href="cloud_account.css?v=387064649c5e">
   <link rel="stylesheet" href="study_streak.css?v=eb7eaffa6c5a">
   <link rel="stylesheet" href="leaderboard.css?v=204a7a18fb20">
-  <link rel="stylesheet" href="study_tools.css?v=bf6c79c3e2a8">
+  <link rel="stylesheet" href="study_tools.css?v=a245f0d9cc97">
   <script src="vendor/supabase/supabase.js?v=d6a5c4414a5d"></script>
   <script src="cloud_config.js?v=98bf2408c224"></script>
   <script src="cloud_sync_model.js?v=9c1b456db713"></script>
@@ -35,56 +36,43 @@
   <script src="study_streak.js?v=e14cbe37d87d"></script>
   <script src="avatar_rings.js?v=9bdf602ef396"></script>
   <script src="account_policy.js?v=5aab8608f629"></script>
-  <script src="cloud_account.js?v=c10592b852fe"></script>
+  <script src="cloud_account.js?v=ad07309fc00a"></script>
   <script src="leaderboard_model.js?v=575a9a2e8b35"></script>
-  <script src="leaderboard.js?v=4ec686ac9173"></script>
+  <script src="leaderboard.js?v=d784725b4e5a"></script>
 <link rel="stylesheet" href="study_activity.css?v=db1d87ca1281">
   <link rel="stylesheet" href="study_garden.css?v=cd7c70438900">
   <link rel="stylesheet" href="study_together.css?v=e8ba2ec8367e">
 
-  <link rel="stylesheet" href="workspace.css?v=7a214159b7a3">
+  <link rel="stylesheet" href="workspace.css?v=065cd2889973">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Đến nội dung học</a>
   <header class="app-header">
     <div class="header-container">
       <a class="workspace-brand" href="#main-content">
-        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#book-open-text-fill"/></svg></span>
         <span class="brand-name"><strong id="app-brand-badge">KTVXL</strong><small>Ôn luyện KMA</small></span>
       </a>
+      <nav class="nav-tabs" aria-label="Khu vực học">
+          <button type="button" class="nav-tab-btn active" id="btn-tab-practice" data-tab="tab-practice" aria-controls="tab-practice" aria-current="page">Luyện tập</button>
+          <button type="button" class="nav-tab-btn" id="btn-tab-exam" data-tab="tab-exam" aria-controls="tab-exam">Thi thử</button>
+          <button type="button" class="nav-tab-btn" id="btn-tab-knowledge" data-tab="tab-knowledge" aria-controls="tab-knowledge">Kiến thức</button>
+          <button type="button" class="nav-tab-btn" id="btn-tab-download" data-tab="tab-download" aria-controls="tab-download">Tài liệu</button>
+          <button type="button" class="nav-tab-btn" id="btn-tab-schedule" data-tab="tab-schedule" aria-controls="tab-schedule">Lịch thi</button>
+          <button type="button" class="nav-tab-btn" id="btn-tab-visualize" data-tab="tab-visualize" aria-controls="tab-visualize" hidden>Mô phỏng</button>
+      </nav>
       <div class="header-utility-group" id="header-utilities">
         <button type="button" id="btn-site-updates" class="neo-btn neo-btn-sm neo-btn-white site-updates-trigger" aria-haspopup="dialog" aria-controls="site-updates-dialog" aria-expanded="false" aria-label="Cập nhật" title="Cập nhật">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c-3-2-3-2-3-9M10 21h4"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#bell"/></svg>
           <span id="site-updates-count" class="site-updates-count" hidden>0</span>
         </button>
         <button type="button" id="btn-toggle-dark-mode" class="neo-btn neo-btn-sm neo-btn-white" title="Chuyển sang giao diện tối">
-          <span class="theme-indicator" aria-hidden="true"></span><span class="theme-label">Tối</span>
+          <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#sun"/></svg><span class="theme-label">Tối</span>
         </button>
       </div>
     </div>
   </header>
   <div class="workspace-frame">
-    <aside class="workspace-sidebar" aria-label="Điều hướng học tập">
-      <div class="sidebar-content">
-        <nav class="nav-tabs" aria-label="Khu vực học">
-          <button type="button" class="nav-tab-btn active" id="btn-tab-practice" data-tab="tab-practice" aria-controls="tab-practice" aria-current="page"><span class="nav-icon icon-practice" aria-hidden="true"></span>Luyện tập</button>
-          <button type="button" class="nav-tab-btn" id="btn-tab-exam" data-tab="tab-exam" aria-controls="tab-exam"><span class="nav-icon icon-exam" aria-hidden="true"></span>Thi thử</button>
-          <button type="button" class="nav-tab-btn" id="btn-tab-knowledge" data-tab="tab-knowledge" aria-controls="tab-knowledge"><span class="nav-icon icon-knowledge" aria-hidden="true"></span>Kiến thức</button>
-          <button type="button" class="nav-tab-btn" id="btn-tab-download" data-tab="tab-download" aria-controls="tab-download"><span class="nav-icon icon-download" aria-hidden="true"></span>Tài liệu</button>
-          <button type="button" class="nav-tab-btn" id="btn-tab-schedule" data-tab="tab-schedule" aria-controls="tab-schedule"><span class="nav-icon icon-schedule" aria-hidden="true"></span>Lịch thi</button>
-          <button type="button" class="nav-tab-btn" id="btn-tab-visualize" data-tab="tab-visualize" aria-controls="tab-visualize" hidden>Mô phỏng</button>
-        </nav>
-        <section class="sidebar-subjects" aria-labelledby="subjects-title">
-          <h2 id="subjects-title">Môn học</h2>
-      <div class="subject-toggle-group" id="subject-switcher">
-        <button type="button" class="subject-toggle-btn active" data-subject="ktvxl" id="btn-subj-ktvxl" aria-pressed="true"><span class="subject-copy"><strong>Vi xử lý</strong><small class="subject-count">1.264 câu</small></span></button>
-        <button type="button" class="subject-toggle-btn" data-subject="tthcm" id="btn-subj-tthcm" aria-pressed="false"><span class="subject-copy"><strong>Tư tưởng HCM</strong><small class="subject-count">300 câu</small></span></button>
-        <button type="button" class="subject-toggle-btn" data-subject="vldc" id="btn-subj-vldc" aria-pressed="false"><span class="subject-copy"><strong>Vật lý đại cương</strong><small class="subject-count">96 câu</small></span></button>
-        <button type="button" class="subject-toggle-btn" data-subject="xstk" id="btn-subj-xstk" aria-pressed="false"><span class="subject-copy"><strong>Xác suất thống kê</strong><small class="subject-count">139 câu</small></span></button>
-      </div>
-        </section>
-      </div>
-    </aside>
     <main class="main-content" id="main-content" tabindex="-1">
     <div class="exam-alert-ticker" id="global-exam-ticker" hidden>
       <div class="ticker-content">
@@ -94,33 +82,54 @@
       </div>
     </div>
 
-    <section id="tab-practice" class="tab-pane active" aria-label="Luyện tập">
-      <section class="course-cover" aria-labelledby="course-title">
-        <div class="course-copy">
-          <p class="course-catalog"><span id="course-question-count">1.264 câu</span><span id="course-exam-time">Thi thử 60 phút</span></p>
-          <h1 id="course-title">Kỹ thuật<br>Vi xử lý</h1>
-          <p id="course-topics" class="course-topics">ARM, vi điều khiển 8051, hợp ngữ và ngoại vi.</p>
-          <div class="course-actions">
-            <a class="neo-btn cover-primary" href="#practice-questions-heading">Vào luyện tập <span aria-hidden="true">↓</span></a>
-            <button type="button" class="neo-btn cover-secondary" data-open-tab="exam">Chọn đề thi <span aria-hidden="true">↗</span></button>
-          </div>
-        </div>
-        <div class="course-photograph" id="course-photograph" aria-hidden="true">
-          <img class="course-image" src="assets/workspace-processor.webp" alt="" width="1120" height="747" fetchpriority="high" decoding="async">
-        </div>
-      </section>
-      <div id="practice-account-notice"></div>
-      <div class="workspace-heading" id="practice-questions-heading" tabindex="-1">
-        <h2>Luyện tập</h2>
-        <button type="button" class="text-action" id="toggle-practice-filters" aria-controls="practice-advanced-filters" aria-expanded="false"><span class="filter-icon" aria-hidden="true"></span>Bộ lọc</button>
+    <div class="course-band">
+      <div class="course-inner">
+        <canvas id="course-grid" aria-hidden="true"></canvas>
+        <div class="subject-toggle-group" id="subject-switcher" role="group" aria-label="Chọn môn học">
+        <button type="button" class="subject-toggle-btn active" data-subject="ktvxl" id="btn-subj-ktvxl" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#cpu"/></svg><span class="subject-copy"><strong>Vi xử lý</strong><small class="subject-count">1.264 câu</small></span></button>
+        <button type="button" class="subject-toggle-btn" data-subject="tthcm" id="btn-subj-tthcm" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#bank"/></svg><span class="subject-copy"><strong>Tư tưởng HCM</strong><small class="subject-count">300 câu</small></span></button>
+        <button type="button" class="subject-toggle-btn" data-subject="vldc" id="btn-subj-vldc" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#atom"/></svg><span class="subject-copy"><strong>Vật lý đại cương</strong><small class="subject-count">96 câu</small></span></button>
+        <button type="button" class="subject-toggle-btn" data-subject="xstk" id="btn-subj-xstk" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#chart-line-up"/></svg><span class="subject-copy"><strong>Xác suất thống kê</strong><small class="subject-count">139 câu</small></span></button>
       </div>
+        <section class="course-cover" aria-labelledby="course-title">
+          <div class="course-copy">
+            <h1 id="course-title">Kỹ thuật Vi xử lý</h1>
+            <div class="course-catalog">
+              <span><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#cards"/></svg><span id="course-question-count">1.264 câu hỏi</span></span>
+              <span><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#clock-countdown"/></svg><span id="course-exam-time">Thi thử 60 phút</span></span>
+            </div>
+            <div class="course-actions">
+              <button type="button" class="neo-btn action-primary cover-primary" id="start-focus"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrows-out"/></svg>Luyện từng câu</button>
+              <button type="button" class="neo-btn cover-secondary" data-open-tab="exam">Chọn đề thi <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-up-right"/></svg></button>
+            </div>
+          </div>
+          <div class="course-photograph" id="course-photograph" aria-hidden="true">
+            <img class="course-image" src="assets/plate-processor.webp" alt="" width="1774" height="887" fetchpriority="high" decoding="async">
+          </div>
+        </section>
+      </div>
+    </div>
+    <section id="tab-practice" class="tab-pane active" aria-label="Luyện tập">
       <div class="arena-layout">
         <div class="practice-console">
-          <div class="filter-toolbar">
-            <div class="filter-row-primary">
-              <label class="filter-field"><span class="filter-label">Nguồn đề</span><select id="filter-source" class="neo-select"></select></label>
-              <label class="filter-field"><span class="filter-label">Tìm câu hỏi</span><input type="search" id="search-input" class="neo-input search-input" placeholder="Tìm theo từ khóa…" autocomplete="off"></label>
+          <div class="workspace-heading" id="practice-questions-heading" tabindex="-1">
+            <div class="practice-heading">
+              <h2>Luyện tập</h2>
+              <span class="practice-result-count" id="practice-result-count" aria-live="polite"></span>
             </div>
+            <div class="filter-row-primary">
+              <label class="filter-field source-field">
+                <span class="visually-hidden">Nguồn đề</span><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#exam"/></svg>
+                <select id="filter-source" class="neo-select"></select><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#caret-down"/></svg>
+              </label>
+              <label class="filter-field search-field">
+                <span class="visually-hidden">Tìm câu hỏi</span><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#magnifying-glass"/></svg>
+                <input type="search" id="search-input" class="neo-input search-input" placeholder="Tìm câu hỏi…" autocomplete="off">
+              </label>
+              <button type="button" class="text-action" id="toggle-practice-filters" aria-label="Bộ lọc" aria-controls="practice-advanced-filters" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#sliders-horizontal"/></svg><span>Bộ lọc</span></button>
+            </div>
+          </div>
+          <div class="filter-toolbar">
             <div class="practice-advanced-filters" id="practice-advanced-filters" hidden>
               <div class="filter-secondary-wrapper"><span class="filter-label" id="filter-secondary-label">Chuẩn đầu ra</span><div class="filter-btn-group"></div></div>
               <div class="filter-status-wrapper"><span class="filter-label">Trạng thái</span><div class="filter-btn-group">
@@ -129,14 +138,24 @@
               <button type="button" id="btn-reset-progress" class="text-action reset-action" title="Xóa lịch sử làm bài để ôn lại từ đầu">Làm lại từ đầu</button>
             </div>
           </div>
-          <p class="highlight-hint"><strong>Tô màu:</strong> chọn đoạn văn rồi bấm cây cọ. Phím 1–6 chọn màu, Enter dùng màu gần nhất.</p>
+          <div class="focus-bar" hidden>
+            <button class="text-action" id="exit-focus"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrows-in"/></svg> Danh sách</button>
+            <strong id="focus-position" role="status"></strong>
+            <div class="focus-buttons">
+              <button class="text-action" id="focus-prev" aria-label="Câu trước" title="Câu trước (←)"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-left"/></svg></button>
+              <button class="text-action" id="focus-next" aria-label="Câu sau" title="Câu sau (→)"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-right"/></svg></button>
+            </div>
+          </div>
+          <div id="practice-account-notice"></div>
           <div class="questions-stream" id="questions-container"></div>
+          <div class="focus-hint" hidden><kbd>←</kbd> <kbd>→</kbd> Chuyển câu <kbd>A</kbd> – <kbd>D</kbd> Chọn đáp án <kbd>Esc</kbd> Về danh sách</div>
         </div>
         <aside class="details-panel-container practice-rail" aria-label="Tiến độ và câu hỏi">
           <details class="practice-index" id="practice-index" open>
-            <summary>Tiến độ và mục lục</summary>
+            <summary><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#squares-four"/></svg> Tiến độ và mục lục <span id="mobile-progress"></span><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#caret-down"/></svg></summary>
             <div class="practice-progress">
               <h3>Tiến độ của bạn</h3>
+              <div class="progress-ring" aria-hidden="true"><span id="progress-percent">0%</span></div>
               <div class="stats-bar">
                 <div class="stat-pill"><span>Đã làm</span><span class="stat-value"><strong id="stat-answered-count">0</strong><span class="stat-total"> / <span id="stat-total-count">1264</span></span></span></div>
                 <div class="stat-pill"><span>Tỷ lệ đúng</span><strong id="stat-accuracy" class="stat-value">0%</strong></div>
@@ -154,10 +173,11 @@
             </div>
             <div id="stress-relief-box" hidden></div>
           </details>
-          <div class="details-panel" id="details-side-panel">
+          <div class="details-panel" id="details-side-panel" hidden>
             <div class="panel-header"><h3 id="panel-q-title">Phương pháp và mẹo nhớ</h3><span class="neo-badge" id="panel-q-badge">Đang xem</span></div>
             <div class="panel-body" id="panel-content"><p class="panel-placeholder">Chọn một câu để xem phương pháp làm bài.</p></div>
           </div>
+          <p class="highlight-hint"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#highlighter"/></svg><span>Chọn đoạn văn rồi bấm cọ để tô màu. Dùng phím 1–6 để đổi màu.</span></p>
         </aside>
       </div>
     </section>
@@ -188,7 +208,7 @@
                 <button type="button" id="btn-hist-filter-all" class="neo-btn neo-btn-sm" style="padding: 4px 10px; font-size: 0.8rem; background: #fff; color: #000;">Tất cả môn</button>
               </div>
               <button type="button" id="btn-clear-exam-history" class="neo-btn neo-btn-sm" style="background: #FEE2E2; color: #DC2626; border: 2px solid #000; font-size: 0.8rem; padding: 4px 10px; display: none;" title="Xóa toàn bộ lịch sử thi">
-                🗑️ Xóa lịch sử
+                Xóa lịch sử
               </button>
             </div>
           </div>
@@ -200,8 +220,8 @@
       <div id="exam-active-view" style="display: none;">
         <div class="exam-top-bar">
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-            <button id="btn-exit-exam" class="neo-btn" style="padding: 6px 12px; font-size: 0.82rem; background: #FFF; color: #000; margin-right: 6px;" title="Thoát bài thi để chọn lại đề">
-              ↩️ Chọn đề khác
+            <button id="btn-exit-exam" class="neo-btn" title="Thoát bài thi để chọn lại đề">
+              Chọn đề khác
             </button>
             <span class="neo-badge badge-exam" id="exam-current-name">ĐỀ THI 001</span>
             <span style="margin-left: 6px; font-weight: 800;">Tiến độ: <span id="exam-progress-text">0/40</span> câu</span>
@@ -222,15 +242,12 @@
           <!-- Question Palette Matrix -->
           <div class="details-panel-container">
             <div class="neo-box" style="padding: 18px;">
-              <h4 id="exam-palette-title" style="font-weight: 900; margin-bottom: 12px; text-transform: uppercase;">BẢNG CÂU HỎI</h4>
+              <h4 id="exam-palette-title">Mục lục câu hỏi</h4>
               <div id="exam-review-filter-container" style="display: none; margin-bottom: 12px;"></div>
               <div class="palette-grid" id="exam-palette-grid">
                 <!-- 40 buttons -->
               </div>
               <div id="exam-palette-legend" style="margin-top: 16px; font-size: 0.8rem; font-weight: 700; display: flex; gap: 12px; flex-wrap: wrap;">
-                <span>🟩 Đã làm</span>
-                <span>⬜ Chưa làm</span>
-                <span>🟨 Đang xem</span>
               </div>
             </div>
           </div>
@@ -263,7 +280,7 @@
         <div>
           <h1 style="color: #000;">Tài liệu ôn tập</h1>
           <p style="font-size: 1.05rem; font-weight: 700; color: #111;">
-            Tài liệu PDF của 4 môn để tải về, in và ôn tập offline. Các bản PDF được biên soạn riêng với ngân hàng câu hỏi trên trang.
+            Tải bản PDF để in hoặc học ngoại tuyến. Nội dung được biên soạn riêng cho từng môn.
           </p>
         </div>
       </div>
@@ -279,7 +296,7 @@
             </p>
           </div>
           <a href="KTVXL_Kien_Thuc_Trong_Tam.pdf" download="KTVXL_Kien_Thuc_Trong_Tam.pdf" class="neo-btn neo-btn-yellow" style="width: 100%;">
-            Tải PDF </a>
+            <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-down"/></svg> Tải PDF</a>
         </div>
 
         <!-- PDF 2 Card: KTVXL Ngan hang cau hoi -->
@@ -292,7 +309,7 @@
             </p>
           </div>
           <a href="KTVXL_Ngan_Hang_Cau_Hoi_Loi_Giai_Meo_Casio.pdf" download="KTVXL_Ngan_Hang_Cau_Hoi_Loi_Giai_Meo_Casio.pdf" class="neo-btn neo-btn-green" style="width: 100%;">
-            Tải PDF </a>
+            <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-down"/></svg> Tải PDF</a>
         </div>
 
         <!-- PDF 3 Card: TTHCM Ly thuyet -->
@@ -305,7 +322,7 @@
             </p>
           </div>
           <a href="TTHCM_Kien_Thuc_Trong_Tam.pdf" download="TTHCM_Kien_Thuc_Trong_Tam.pdf" class="neo-btn neo-btn-yellow" style="width: 100%; background: #FED7AA;">
-            Tải PDF </a>
+            <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-down"/></svg> Tải PDF</a>
         </div>
 
         <!-- PDF 4 Card: TTHCM Ngan hang cau hoi -->
@@ -318,7 +335,7 @@
             </p>
           </div>
           <a href="TTHCM_Ngan_Hang_Cau_Hoi_Loi_Giai_Meo_Nho.pdf" download="TTHCM_Ngan_Hang_Cau_Hoi_Loi_Giai_Meo_Nho.pdf" class="neo-btn neo-btn-green" style="width: 100%;">
-            Tải PDF </a>
+            <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-down"/></svg> Tải PDF</a>
         </div>
 
         <!-- PDF 5 Card: VLDC Ly thuyet -->
@@ -331,7 +348,7 @@
             </p>
           </div>
           <a href="VLDC_Kien_Thuc_Trong_Tam.pdf" download="VLDC_Kien_Thuc_Trong_Tam.pdf" class="neo-btn neo-btn-yellow" style="width: 100%; background: #BAE6FD;">
-            Tải PDF </a>
+            <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-down"/></svg> Tải PDF</a>
         </div>
 
         <!-- PDF 6 Card: VLDC Ngan hang cau hoi -->
@@ -344,7 +361,7 @@
             </p>
           </div>
           <a href="VLDC_Ngan_Hang_Cau_Hoi_Loi_Giai_Meo_Casio.pdf" download="VLDC_Ngan_Hang_Cau_Hoi_Loi_Giai_Meo_Casio.pdf" class="neo-btn neo-btn-green" style="width: 100%;">
-            Tải PDF </a>
+            <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-down"/></svg> Tải PDF</a>
         </div>
 
         <!-- PDF 7 Card: XSTK Tong Hop Kien Thuc -->
@@ -357,7 +374,7 @@
             </p>
           </div>
           <a href="XSTK_Tong_Hop_Kien_Thuc.pdf" download="XSTK_Tong_Hop_Kien_Thuc.pdf" class="neo-btn neo-btn-yellow" style="width: 100%; background: #6EE7B7;">
-            Tải PDF </a>
+            <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-down"/></svg> Tải PDF</a>
         </div>
 
         <!-- PDF 8 Card: XSTK Giai De Kiem Tra -->
@@ -370,7 +387,7 @@
             </p>
           </div>
           <a href="XSTK_Giai_De_Kiem_Tra.pdf" download="XSTK_Giai_De_Kiem_Tra.pdf" class="neo-btn neo-btn-green" style="width: 100%;">
-            Tải PDF </a>
+            <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-down"/></svg> Tải PDF</a>
         </div>
 
         <!-- PDF 9 Card: XSTK Giai Bai Tap ATTT -->
@@ -383,7 +400,7 @@
             </p>
           </div>
           <a href="XSTK_Giai_Trong_Tam_ATTT.pdf" download="XSTK_Giai_Trong_Tam_ATTT.pdf" class="neo-btn neo-btn-yellow" style="width: 100%; background: #93C5FD;">
-            Tải PDF </a>
+            <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-down"/></svg> Tải PDF</a>
         </div>
 
         <!-- PDF 10 Card: XSTK Meo Thi & Casio -->
@@ -396,7 +413,7 @@
             </p>
           </div>
           <a href="XSTK_Meo_Va_Casio.pdf" download="XSTK_Meo_Va_Casio.pdf" class="neo-btn neo-btn-green" style="width: 100%;">
-            Tải PDF </a>
+            <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-down"/></svg> Tải PDF</a>
         </div>
       </div>
     </section>
@@ -1141,66 +1158,46 @@
 
     <!-- TAB 6: LỊCH THI, POMODORO & THỐNG KÊ THỜI GIAN HỌC (SCHEDULE & FOCUS) -->
     <section id="tab-schedule" class="tab-pane">
-      <!-- Hero Banner -->
       <div class="schedule-hero">
         <div>
-          <span class="neo-badge badge-exam" style="background: #000; color: #FFE600; font-size: 0.85rem; margin-bottom: 8px;">
-            🎓 HỌC VIỆN KỸ THUẬT MẬT MÃ • HỌC KỲ I (2026)
-          </span>
-          <h1>LỊCH THI CÁC MÔN & THỜI GIAN HỌC</h1>
-          <p>
-            Đếm ngược thời gian thực từng giây đến ngày thi chính thức. Thời gian tự ghi nhận khi học bài; xem phân bổ từng môn, lịch thi và nhạc chill tại đây.
-          </p>
+          <h1>Lịch thi và giờ học</h1>
+          <p>Học viện Kỹ thuật Mật mã · Học kỳ I năm 2026</p>
         </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <a href="#pomodoro-main-box" class="neo-btn neo-btn-green" onclick="document.getElementById('pomodoro-main-box').scrollIntoView({behavior: 'smooth', block: 'center'});">
-            ⏱️ Xem Thời Gian Học
-          </a>
-          <a href="#study-tracker-box" class="neo-btn neo-btn-white" onclick="document.getElementById('study-tracker-box').scrollIntoView({behavior: 'smooth', block: 'center'});">
-            📊 Xem Thời Gian Đã Học
-          </a>
+        <div class="schedule-actions">
+          <a href="#pomodoro-main-box" class="neo-btn action-primary"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#timer"/></svg> Giờ học</a>
+          <a href="#study-tracker-box" class="neo-btn"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#chart-line-up"/></svg> Thống kê</a>
         </div>
       </div>
 
-      <!-- Section Title -->
-      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
-        <h2 style="font-size: 1.35rem; font-weight: 900; color: #000; display: flex; align-items: center; gap: 8px;">
-          <span>📅</span> LỊCH THI 5 MÔN CHÍNH THỨC & ĐẾM NGƯỢC THỜI GIAN THỰC
-        </h2>
-        <span style="font-size: 0.88rem; font-weight: 700; color: #4B5563;">
-          🕒 Tự động cập nhật 1 giây/lần theo đồng hồ thời gian thực
-        </span>
-      </div>
-
+      <h2 class="schedule-title">Lịch thi 5 môn</h2>
       <!-- Exam Cards Grid (5 Môn) -->
       <div class="exam-grid-container">
 
         <!-- 1. Kỹ thuật vi xử lý -->
-        <div class="exam-schedule-card" id="exam-card-ktvxl" style="border-top: 6px solid #F59E0B;">
+        <div class="exam-schedule-card" id="exam-card-ktvxl">
           <div>
             <div class="exam-card-top">
               <div class="exam-card-identity">
-                <div class="exam-card-icon" style="background: #FEF08A;">⚡</div>
-                <div>
-                  <h3 class="exam-card-title">Kỹ Thuật Vi Xử Lý</h3>
+                                <div>
+                  <h3 class="exam-card-title">Kỹ thuật Vi xử lý</h3>
                   <div class="exam-card-sub">Khoa An Toàn Thông Tin & CNTT</div>
                 </div>
               </div>
-              <span class="neo-badge badge-exam-urgent" id="exam-badge-ktvxl">🔥 KHẨN CẤP</span>
+              <span class="neo-badge badge-exam-urgent" id="exam-badge-ktvxl"></span>
             </div>
 
             <div class="exam-time-box">
               <div class="exam-time-row">
-                <span>🗓️</span> <span><strong>Thứ Ba, 13/10/2026</strong></span>
+                <span><strong>Thứ Ba, 13/10/2026</strong></span>
               </div>
               <div class="exam-time-row">
-                <span>⏰</span> <span>Ca thi: <strong>13h00, 14h00</strong> (60 phút / ca)</span>
+                <span>Ca thi: <strong>13h00, 14h00</strong> (60 phút / ca)</span>
               </div>
               <div class="exam-time-row">
-                <span>📝</span> <span>Hình thức: <strong>Trắc nghiệm 40 câu</strong> máy tính</span>
+                <span>Hình thức: <strong>Trắc nghiệm 40 câu</strong> máy tính</span>
               </div>
               <div class="exam-notes-text">
-                💡 <strong>Trọng tâm:</strong> 8051 SFR, Timer Mode 1/2, UART SCON/SBUF, Chu kỳ lệnh & Bảng chân trị 74LS138.
+                <strong>Trọng tâm:</strong> 8051 SFR, Timer Mode 1/2, UART SCON/SBUF, Chu kỳ lệnh & Bảng chân trị 74LS138.
               </div>
             </div>
 
@@ -1217,40 +1214,39 @@
 
           <div class="exam-card-actions">
             <button class="neo-btn neo-btn-yellow btn-jump-subject-practice" data-subject="ktvxl">
-              🎯 Ôn Tập KTVXL
+              Luyện tập <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-up-right"/></svg>
             </button>
             <button class="neo-btn neo-btn-white btn-jump-subject-pomo" data-subject="ktvxl">
-              🍅 Bấm Giờ
+              Giờ học
             </button>
           </div>
         </div>
 
         <!-- 2. Tư tưởng Hồ Chí Minh -->
-        <div class="exam-schedule-card" id="exam-card-tthcm" style="border-top: 6px solid #EF4444;">
+        <div class="exam-schedule-card" id="exam-card-tthcm">
           <div>
             <div class="exam-card-top">
               <div class="exam-card-identity">
-                <div class="exam-card-icon" style="background: #FEE2E2;">📕</div>
-                <div>
-                  <h3 class="exam-card-title">Tư Tưởng Hồ Chí Minh</h3>
+                                <div>
+                  <h3 class="exam-card-title">Tư tưởng Hồ Chí Minh</h3>
                   <div class="exam-card-sub">Khoa Lý Luận Chính Trị</div>
                 </div>
               </div>
-              <span class="neo-badge badge-exam-warning" id="exam-badge-tthcm">⚡ SẮP ĐẾN</span>
+              <span class="neo-badge badge-exam-warning" id="exam-badge-tthcm"></span>
             </div>
 
             <div class="exam-time-box">
               <div class="exam-time-row">
-                <span>🗓️</span> <span><strong>Thứ Hai, 19/10/2026</strong></span>
+                <span><strong>Thứ Hai, 19/10/2026</strong></span>
               </div>
               <div class="exam-time-row">
-                <span>⏰</span> <span>Ca thi: <strong>13h00, 15h00</strong></span>
+                <span>Ca thi: <strong>13h00, 15h00</strong></span>
               </div>
               <div class="exam-time-row">
-                <span>📝</span> <span>Hình thức: <strong>Trắc nghiệm 50 câu / 45 phút</strong></span>
+                <span>Hình thức: <strong>Trắc nghiệm 50 câu / 45 phút</strong></span>
               </div>
               <div class="exam-notes-text">
-                💡 <strong>Trọng tâm:</strong> 6 chương giáo trình, các mốc sự kiện lịch sử Đảng, tác phẩm kinh điển của Bác.
+                <strong>Trọng tâm:</strong> 6 chương giáo trình, các mốc sự kiện lịch sử Đảng, tác phẩm kinh điển của Bác.
               </div>
             </div>
 
@@ -1265,40 +1261,39 @@
 
           <div class="exam-card-actions">
             <button class="neo-btn neo-btn-yellow btn-jump-subject-practice" data-subject="tthcm">
-              🎯 Ôn Tập TTHCM
+              Luyện tập <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-up-right"/></svg>
             </button>
             <button class="neo-btn neo-btn-white btn-jump-subject-pomo" data-subject="tthcm">
-              🍅 Bấm Giờ
+              Giờ học
             </button>
           </div>
         </div>
 
         <!-- 3. Vật lý đại cương 2 -->
-        <div class="exam-schedule-card" id="exam-card-vldc" style="border-top: 6px solid #3B82F6;">
+        <div class="exam-schedule-card" id="exam-card-vldc">
           <div>
             <div class="exam-card-top">
               <div class="exam-card-identity">
-                <div class="exam-card-icon" style="background: #DBEAFE;">⚛️</div>
-                <div>
-                  <h3 class="exam-card-title">Vật Lý Đại Cương 2</h3>
+                                <div>
+                  <h3 class="exam-card-title">Vật lý đại cương 2</h3>
                   <div class="exam-card-sub">Khoa Khoa Học Cơ Bản</div>
                 </div>
               </div>
-              <span class="neo-badge badge-exam-info" id="exam-badge-vldc">⏳ ĐANG ĐẾM NGƯỢC</span>
+              <span class="neo-badge badge-exam-info" id="exam-badge-vldc"></span>
             </div>
 
             <div class="exam-time-box">
               <div class="exam-time-row">
-                <span>🗓️</span> <span><strong>Thứ Tư, 21/10/2026</strong></span>
+                <span><strong>Thứ Tư, 21/10/2026</strong></span>
               </div>
               <div class="exam-time-row">
-                <span>⏰</span> <span>Ca thi: <strong>7h00, 8h00, 9h00</strong> (Các ca)</span>
+                <span>Ca thi: <strong>7h00, 8h00, 9h00</strong> (Các ca)</span>
               </div>
               <div class="exam-time-row">
-                <span>📝</span> <span>Hình thức: <strong>Trắc nghiệm 40 câu / 60 phút</strong></span>
+                <span>Hình thức: <strong>Trắc nghiệm 40 câu / 60 phút</strong></span>
               </div>
               <div class="exam-notes-text">
-                💡 <strong>Trọng tâm:</strong> Giao thoa Young / bản mỏng, Nhiễu xạ cách tử, Quang điện ngoài, Compton, Giếng thế 1D, Malus.
+                <strong>Trọng tâm:</strong> Giao thoa Young / bản mỏng, Nhiễu xạ cách tử, Quang điện ngoài, Compton, Giếng thế 1D, Malus.
               </div>
             </div>
 
@@ -1313,40 +1308,39 @@
 
           <div class="exam-card-actions">
             <button class="neo-btn neo-btn-yellow btn-jump-subject-practice" data-subject="vldc">
-              🎯 Ôn Tập VLDC
+              Luyện tập <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-up-right"/></svg>
             </button>
             <button class="neo-btn neo-btn-white btn-jump-subject-pomo" data-subject="vldc">
-              🍅 Bấm Giờ
+              Giờ học
             </button>
           </div>
         </div>
 
         <!-- 4. Giáo dục thể chất 3 -->
-        <div class="exam-schedule-card" id="exam-card-gdtc" style="border-top: 6px solid #10B981;">
+        <div class="exam-schedule-card" id="exam-card-gdtc">
           <div>
             <div class="exam-card-top">
               <div class="exam-card-identity">
-                <div class="exam-card-icon" style="background: #D1FAE5;">🏃</div>
-                <div>
-                  <h3 class="exam-card-title">Giáo Dục Thể Chất 3</h3>
+                                <div>
+                  <h3 class="exam-card-title">Giáo dục thể chất 3</h3>
                   <div class="exam-card-sub">Bộ Môn Giáo Dục Thể Chất</div>
                 </div>
               </div>
-              <span class="neo-badge badge-exam-info" id="exam-badge-gdtc">⏳ ĐANG ĐẾM NGƯỢC</span>
+              <span class="neo-badge badge-exam-info" id="exam-badge-gdtc"></span>
             </div>
 
             <div class="exam-time-box">
               <div class="exam-time-row">
-                <span>🗓️</span> <span><strong>Thứ Năm, 22/10/2026</strong></span>
+                <span><strong>Thứ Năm, 22/10/2026</strong></span>
               </div>
               <div class="exam-time-row">
-                <span>⏰</span> <span>Ca thi: <strong>7h00 sáng</strong></span>
+                <span>Ca thi: <strong>7h00 sáng</strong></span>
               </div>
               <div class="exam-time-row">
-                <span>📝</span> <span>Hình thức: <strong>Kiểm tra thể lực & kỹ thuật</strong></span>
+                <span>Hình thức: <strong>Kiểm tra thể lực & kỹ thuật</strong></span>
               </div>
               <div class="exam-notes-text">
-                💡 <strong>Lưu ý:</strong> Mặc đúng trang phục thể thao quy định, mang theo thẻ sinh viên, khởi động kỹ 15 phút.
+                <strong>Lưu ý:</strong> Mặc đúng trang phục thể thao quy định, mang theo thẻ sinh viên, khởi động kỹ 15 phút.
               </div>
             </div>
 
@@ -1361,37 +1355,36 @@
 
           <div class="exam-card-actions">
             <button class="neo-btn neo-btn-green btn-jump-subject-pomo" data-subject="gdtc" style="width: 100%;">
-              🍅 Bấm Giờ Tập Luyện
+              Giờ luyện tập
             </button>
           </div>
         </div>
 
         <!-- 5. Toán xác suất thống kê -->
-        <div class="exam-schedule-card" id="exam-card-xstk" style="border-top: 6px solid #059669;">
+        <div class="exam-schedule-card" id="exam-card-xstk">
           <div>
             <div class="exam-card-top">
               <div class="exam-card-identity">
-                <div class="exam-card-icon" style="background: #A7F3D0;">🎲</div>
-                <div>
-                  <h3 class="exam-card-title">Toán Xác Suất Thống Kê</h3>
+                                <div>
+                  <h3 class="exam-card-title">Xác suất thống kê</h3>
                   <div class="exam-card-sub">Khoa Khoa Học Cơ Bản</div>
                 </div>
               </div>
-              <span class="neo-badge badge-exam-info" id="exam-badge-xstk">⏳ ĐANG ĐẾM NGƯỢC</span>
+              <span class="neo-badge badge-exam-info" id="exam-badge-xstk"></span>
             </div>
 
             <div class="exam-time-box">
               <div class="exam-time-row">
-                <span>🗓️</span> <span><strong>Thứ Sáu, 23/10/2026</strong></span>
+                <span><strong>Thứ Sáu, 23/10/2026</strong></span>
               </div>
               <div class="exam-time-row">
-                <span>⏰</span> <span>Ca thi: <strong>13h00, 15h00</strong></span>
+                <span>Ca thi: <strong>13h00, 15h00</strong></span>
               </div>
               <div class="exam-time-row">
-                <span>📝</span> <span>Hình thức: <strong style="color: #DC2626;">TỰ LUẬN (90 phút làm bài trên giấy)</strong></span>
+                <span>Hình thức: <strong style="color: #DC2626;">TỰ LUẬN (90 phút làm bài trên giấy)</strong></span>
               </div>
               <div class="exam-notes-text">
-                💡 <strong>Trọng tâm:</strong> Bayes, Bernoulli, Chuẩn N(μ, σ²), Ước lượng khoảng tin cậy, Bài toán kiểm định, Bảng tra thống kê, Casio fx-580VNX.
+                <strong>Trọng tâm:</strong> Bayes, Bernoulli, Chuẩn N(μ, σ²), Ước lượng khoảng tin cậy, Bài toán kiểm định, Bảng tra thống kê, Casio fx-580VNX.
               </div>
             </div>
 
@@ -1406,10 +1399,10 @@
 
           <div class="exam-card-actions">
             <button class="neo-btn neo-btn-yellow btn-jump-subject-practice" data-subject="xstk">
-              🎯 Ôn Tập XSTK
+              Luyện tập <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-up-right"/></svg>
             </button>
             <button class="neo-btn neo-btn-white btn-jump-subject-pomo" data-subject="xstk">
-              🍅 Bấm Giờ
+              Giờ học
             </button>
           </div>
         </div>
@@ -1431,23 +1424,23 @@
         <!-- CỘT PHẢI: BẢNG THỐNG KÊ THỜI GIAN ĐÃ HỌC / MÔN / NGÀY -->
         <div class="tracker-card" id="study-tracker-box">
           <div class="pomo-header">
-            <h2><span>📊</span> THỜI GIAN ĐÃ HỌC / MÔN / NGÀY</h2>
+            <h2>Thời gian học theo môn</h2>
           </div>
 
           <!-- Thẻ tổng quan Metric -->
           <div class="tracker-metrics-grid">
             <div class="metric-pill-card" style="background: #F0FDF4; border-color: #16A34A;">
-              <div class="metric-pill-label">⏱️ Hôm Nay Đã Học</div>
+              <div class="metric-pill-label">Hôm nay</div>
               <div class="metric-pill-value" id="stat-today-total-time" style="color: #166534;">0 phút</div>
             </div>
 
             <div class="metric-pill-card" style="background: #FEF2F2; border-color: #EF4444;">
-              <div class="metric-pill-label">⏱️ Ghi nhận thời gian</div>
+              <div class="metric-pill-label">Ghi nhận</div>
               <div class="metric-pill-value" id="stat-today-sessions" style="color: #DC2626;">0 phiên</div>
             </div>
 
             <div class="metric-pill-card" style="background: #EFF6FF; border-color: #3B82F6;">
-              <div class="metric-pill-label">🏆 Học Nhiều Nhất</div>
+              <div class="metric-pill-label">Học nhiều nhất</div>
               <div class="metric-pill-value" id="stat-today-top-subject" style="font-size: 0.95rem; color: #1E40AF;">Chưa có</div>
             </div>
           </div>
@@ -1557,20 +1550,14 @@
   </dialog>
 
   <!-- Exam Result Modal -->
-  <div class="modal-overlay" id="exam-result-modal">
+  <div class="modal-overlay" id="exam-result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
     <div class="result-card neo-box">
-      <span class="neo-badge badge-exam" style="font-size: 0.9rem; margin-bottom: 8px;">Điểm bài thi</span>
-      <h2 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 12px;">Kết quả thi thử</h2>
-
+      <h2 id="result-title">Kết quả thi thử</h2>
       <div class="result-score-circle">
         <span class="score-num" id="modal-score-val">0.0</span>
-        <span class="score-max">/ 10 ĐIỂM</span>
+        <span class="score-max">trên 10 điểm</span>
       </div>
-
-      <p style="font-size: 1.1rem; font-weight: 800; margin-bottom: 18px;" id="modal-score-detail">
-        Đúng 0 / 40 câu • Thời gian làm bài: 00:00
-      </p>
-
+      <p id="modal-score-detail"></p>
       <!-- CLO Breakdown -->
       <div class="clo-stat-bar">
         <div class="clo-stat-item">
@@ -1604,22 +1591,11 @@
         </div>
       </div>
 
-      <div style="text-align: center; margin-top: 14px;">
-        <span id="modal-save-notice" class="neo-badge" style="background: #D1FAE5; color: #065F46; border: 1.5px solid #059669; font-size: 0.82rem; font-weight: 800; padding: 5px 12px;">
-          💾 Bài làm đã được tự động lưu vào Lịch sử thi thử
-        </span>
-      </div>
-
-      <div style="display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap;">
-        <button id="btn-review-wrong-exam" class="neo-btn neo-btn-red" style="font-weight: 900;">
-          ❌ XEM CÂU LÀM SAI (<span id="modal-wrong-count">0</span>)
-        </button>
-        <button id="btn-review-exam" class="neo-btn neo-btn-yellow" style="font-weight: 900;">
-          🔍 XEM TOÀN BỘ BÀI THI
-        </button>
-        <button id="btn-close-modal" class="neo-btn neo-btn-white">
-          Đóng
-        </button>
+      <p id="modal-save-notice">Đã lưu vào lịch sử thi thử</p>
+      <div class="result-actions">
+        <button id="btn-review-wrong-exam" class="neo-btn neo-btn-red">Xem câu sai (<span id="modal-wrong-count">0</span>)</button>
+        <button id="btn-review-exam" class="neo-btn action-primary">Xem toàn bộ bài thi</button>
+        <button id="btn-close-modal" class="neo-btn neo-btn-white">Đóng</button>
       </div>
     </div>
   </div>
@@ -1635,12 +1611,13 @@
   <!-- Draggable frame retains the original three tool buttons. -->
   <section id="study-tools" class="study-tools-frame" aria-label="Công cụ học tập có thể di chuyển">
     <button type="button" id="study-tools-toggle" class="study-tools-grip" aria-expanded="true" aria-controls="study-tools-body" aria-label="Tay cầm công cụ: bấm để thu gọn, kéo để di chuyển" title="Bấm để thu gọn hoặc mở lại. Kéo để di chuyển; phím mũi tên cũng dùng được.">
+      <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#squares-four"/></svg>
       <svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path class="grip-top" d="M5 6h18"/><path class="grip-bottom" d="M5 14h18"/></svg>
     </button>
     <div id="study-tools-body" class="study-tools-body">
   <!-- Persistent Floating Trigger Button for Pomodoro & Schedule -->
   <button type="button" id="btn-floating-planner" class="neo-floating-planner-trigger" aria-label="Giờ học và lịch thi" title="Mở thanh thời gian học & Lịch thi bên phải">
-    <span class="planner-trigger-icon" aria-hidden="true"></span>
+    <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#timer"/></svg>
     <span class="planner-trigger-text">
       <span class="tool-title">Giờ học</span>
       <strong id="floating-pomo-digits">00:00</strong>
@@ -1650,7 +1627,7 @@
 
   <!-- Persistent Floating Trigger Button for Leaderboard -->
   <button type="button" id="leaderboard-trigger" class="neo-floating-leaderboard-trigger" title="Xem Bảng Xếp Hạng Top 10">
-    <span class="leaderboard-trigger-icon" aria-hidden="true"></span>
+    <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#trophy"/></svg>
     <span class="leaderboard-trigger-text">
       <strong>Xếp hạng</strong>
     </span>
@@ -1658,7 +1635,7 @@
 
   <!-- Persistent Floating Trigger Button for Quick Notes -->
   <button type="button" id="btn-floating-notes" class="neo-floating-notes-trigger" title="Mở Sổ Tay Ghi Chú Kiến Thức">
-    <span class="notes-trigger-icon" aria-hidden="true"></span>
+    <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#note-pencil"/></svg>
     <span class="notes-trigger-text">
       <strong>Ghi chú</strong>
       <small id="floating-notes-count-mini">Sổ tay</small>
@@ -1881,14 +1858,14 @@
   <script src="diagram_geometry.js?v=739672278b1f"></script>
   <script src="chapter_diagrams.js?v=5eabb7ab0c73"></script>
   <script src="question_notes_store.js?v=9024f9cbe03e"></script>
-  <script src="question_notes.js?v=f89ffb09ba14"></script>
+  <script src="question_notes.js?v=a9c7e0dc53b5"></script>
   <script src="text_highlights_store.js?v=f396ef55b61e"></script>
   <script src="text_highlights.js?v=b46a8faf0527"></script>
   <script src="site_updates_data.js?v=400c7eb56d4d"></script>
   <script src="site_updates.js?v=e9e50420c489"></script>
-  <script src="workspace.js?v=ea58a0016c2f"></script>
-  <script src="app.js?v=eadf82d09ab1"></script>
-  <script src="schedule_pomodoro.js?v=76cb9ae8c7be"></script>
+  <script src="workspace.js?v=831abff062a0"></script>
+  <script src="app.js?v=97261c1cf035"></script>
+  <script src="schedule_pomodoro.js?v=63fe9b5726fe"></script>
   <script src="study_activity.js?v=a6e96d0b008b"></script>
   <script src="quick_notes.js?v=975bc06bb1a9"></script>
   <script src="music_library.js?v=4fa249c951de"></script>

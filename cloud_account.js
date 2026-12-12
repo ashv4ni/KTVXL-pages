@@ -895,7 +895,8 @@
             });
           rankingTimes.set(key, Date.now());
           window.dispatchEvent(new CustomEvent("kma:ranking-updated"));
-          notify("Chưa tải được bảng xếp hạng. Thử mở lại khi kết nối ổn định.");
+          if (document.getElementById("leaderboard-dialog")?.open)
+            notify("Chưa tải được bảng xếp hạng. Thử mở lại khi kết nối ổn định.");
         })
         .finally(() => {
           rankingRequests.delete(key);
@@ -1224,27 +1225,14 @@
     guestNotice = el("aside", "sync-guest-notice");
     guestNotice.id = "sync-guest-notice";
     const copy = el("div", "sync-guest-copy");
-    copy.append(
-      el("strong", "", "Đăng nhập để bảo vệ tiến trình"),
-      el("p", "", "Chọn đáp án sau khi đăng nhập. Tiến trình được lưu theo tài khoản trên mọi thiết bị."),
-    );
-    const login = button(
-      "Đăng nhập Google",
-      "sync-btn sync-primary",
-      openAccount,
-    );
-    login.prepend(googleIcon());
+    const login = button("Đăng nhập", "guest-login", openAccount);
+    copy.append(login, " để chọn đáp án và lưu tiến độ học.");
     const dismiss = button("✕", "sync-guest-dismiss", () => {
       set(ns + "guest-notice-dismissed", "true");
       renderStatus();
     });
     dismiss.setAttribute("aria-label", "Ẩn lời nhắc đăng nhập");
-    guestNotice.append(
-      el("span", "sync-guest-symbol", "↗"),
-      copy,
-      login,
-      dismiss,
-    );
+    guestNotice.append(googleIcon(), copy, dismiss);
     document.getElementById("practice-account-notice").append(guestNotice);
     ready = true;
     renderStatus();

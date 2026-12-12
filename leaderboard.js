@@ -429,7 +429,7 @@
     const promo = el("section", "lb-promo");
     promo.setAttribute("aria-label", "Bảng xếp hạng thời gian học");
     const copy = el("div", "lb-promo-copy");
-    copy.append(el("strong", "", "🏆 Cùng nhau giữ nhịp học"));
+    copy.append(el("strong", "", "Thời gian học hôm nay"));
     teaser = el("p", "");
     copy.append(teaser);
     promo.append(

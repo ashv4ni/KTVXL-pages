@@ -8,7 +8,7 @@
  * - Floating Quick Action Badge
  * - Automatic study time with a 15-minute inactivity limit
  * - Daily Study Tracker per subject/day
- * - Neo-brutalism Dark Mode Toggle
+ * - Light and dark themes
  */
 
 (function () {
@@ -145,7 +145,7 @@
         const mins = Math.floor(diffMs / 60000) % 60, secs = Math.floor(diffMs / 1000) % 60;
         calendarCountdown(cdEl, [days, hours, mins, secs]);
         setText(drawerCdEl, `${days}d ${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`);
-        const badge = days <= 5 ? `🔥 CÒN ${days} NGÀY (GẤP)` : days <= 10 ? `⚡ CÒN ${days} NGÀY` : `⏳ CÒN ${days} NGÀY`;
+        const badge = days ? `Còn ${days} ngày` : `Còn ${hours} giờ`;
         const cls = 'neo-badge ' + (days <= 5 ? 'badge-exam-urgent' : days <= 10 ? 'badge-exam-warning' : 'badge-exam-info');
         for (const node of [badgeEl, drawerBadgeEl]) { setClass(node, cls); setText(node, badge); }
         if (barEl) {
@@ -154,8 +154,8 @@
         }
       } else {
         if (cdEl && countdownNodes.has(cdEl)) { countdownNodes.delete(cdEl); cdEl.replaceChildren(); }
-        setText(cdEl, '✅ ĐÃ HOÀN THÀNH KỲ THI'); setText(drawerCdEl, '✅ Đã thi');
-        for (const node of [badgeEl, drawerBadgeEl]) { setClass(node, 'neo-badge badge-exam-done'); setText(node, '🏁 ĐÃ THI XONG'); }
+        setText(cdEl, ''); setText(drawerCdEl, 'Đã thi');
+        for (const node of [badgeEl, drawerBadgeEl]) { setClass(node, 'neo-badge badge-exam-done'); setText(node, 'Đã qua'); }
       }
     }
     updateGlobalTickerAndFloatingBadge(closestExam, now);
@@ -449,10 +449,27 @@
   }
 
   // 13. DARK MODE TOGGLE & PERSISTENCE
-  function toggleDarkMode() {
-    const isDark = document.body.classList.toggle('dark-mode');
-    localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
-    updateDarkModeBtn();
+  function toggleDarkMode(event) {
+    const apply = () => {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+      updateDarkModeBtn();
+    };
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      apply();
+      return;
+    }
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.x + rect.width / 2;
+    const y = rect.y + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const transition = document.startViewTransition(apply);
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { pseudoElement: '::view-transition-new(root)', duration: 390, easing: 'cubic-bezier(.3,.7,.24,1)' }
+      );
+    }).catch(() => {}); // A rapid second click supersedes the old transition.
   }
 
   function updateDarkModeBtn() {

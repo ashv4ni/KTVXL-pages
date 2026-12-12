@@ -191,7 +191,7 @@
   function open(binding) {
     binding.openDetails(); message(binding.context.key, ''); editing.add(binding.context.key); paint(binding);
     binding.editor.input.focus({ preventScroll: true });
-    binding.root.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    binding.root.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
   }
   function attach(card, subject, question, openDetails) {
     if (!known(subject, question.id)) return null;
