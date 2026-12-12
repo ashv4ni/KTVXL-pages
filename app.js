@@ -302,7 +302,8 @@
       card.className = 'exam-card-choice';
       card.dataset.examCode = exam.code;
       card.disabled = exam.count === 0;
-      card.innerHTML = '<span class="exam-code-badge neo-badge ' + (exam.code === 'RANDOM' ? 'badge-clo3' : 'badge-exam') + '">' + escapeHtml(exam.badge) + '</span><span class="exam-title-choice">' + escapeHtml(exam.title) + '</span><span class="exam-desc-choice">' + escapeHtml(exam.description) + '</span>';
+      const description = exam.code === 'RANDOM' ? exam.description : `${exam.count} câu`;
+      card.innerHTML = '<span class="exam-code-badge neo-badge ' + (exam.code === 'RANDOM' ? 'badge-clo3' : 'badge-exam') + '">' + escapeHtml(exam.badge) + '</span><span class="exam-title-choice">' + escapeHtml(exam.title) + '</span><span class="exam-desc-choice">' + escapeHtml(description) + '</span>';
       examGrid.appendChild(card);
     }
     updateExamSummary();
@@ -434,7 +435,7 @@
         const targetPane = document.getElementById(targetTab);
         if (targetPane) targetPane.classList.add('active');
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0 });
       });
     });
   }
@@ -761,17 +762,17 @@
       const starBtn = document.createElement('button');
       starBtn.className = `q-star-btn ${isStarred ? 'starred' : ''}`;
       starBtn.title = isStarred ? 'Bỏ đánh dấu' : 'Gắn sao câu hỏi này';
-      starBtn.innerHTML = isStarred ? '⭐' : '☆';
+      starBtn.textContent = isStarred ? '★' : '☆';
       starBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (starredQuestions.has(q.id)) {
           starredQuestions.delete(q.id);
           starBtn.classList.remove('starred');
-          starBtn.innerHTML = '☆';
+          starBtn.textContent = '☆';
         } else {
           starredQuestions.add(q.id);
           starBtn.classList.add('starred');
-          starBtn.innerHTML = '⭐';
+          starBtn.textContent = '★';
         }
         saveState();
         starBtn.title = starredQuestions.has(q.id) ? 'Bỏ đánh dấu' : 'Gắn sao câu hỏi này';

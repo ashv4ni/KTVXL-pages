@@ -1,98 +1,17 @@
 <!doctype html>
 <html lang="vi">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Quyền riêng tư · KTVXL</title>
-    <link rel="stylesheet" href="vendor/fonts/be-vietnam-pro.css" />
-    <script>
-      try { const mode = localStorage.getItem('kma_theme_mode_v1'); if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode; } catch (_) {}
-    </script>
-    <style>
-      :root {
-        color-scheme: light dark;
-        --paper: #fff;
-        --page: #f2f5fa;
-        --ink: #172a42;
-        --accent: #234fbc;
-        --accent-ink: #fff;
-        --line: #cfd9e7;
-        --muted: #526481;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--page);
-        color: var(--ink);
-        font-family: system-ui, sans-serif;
-        line-height: 1.75;
-      }
-      main {
-        max-width: 780px;
-        margin: 42px auto;
-        padding: 30px;
-        border: 1px solid var(--line);
-        border-top: 3px solid var(--accent);
-        border-radius: 8px;
-        background: var(--paper);
-      }
-      h1 {
-        font: 800 clamp(24px, 5vw, 36px)/1.2 "Be Vietnam Pro", system-ui, sans-serif;
-        letter-spacing: -.045em;
-        line-height: 1.35;
-      }
-      h2 {
-        font-size: 20px;
-        margin-top: 30px;
-      }
-      a {
-        color: inherit;
-        text-underline-offset: 3px;
-      }
-      .back {
-        display: inline-block;
-        padding: 5px 12px;
-        background: var(--accent);
-        color: var(--accent-ink);
-        border: 1px solid var(--accent);
-        border-radius: 6px;
-        font-weight: 800;
-        text-decoration: none;
-      }
-      .date {
-        color: var(--muted);
-        font-size: 13px;
-      }
-      li {
-        margin: 8px 0;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --paper: #162338;
-          --page: #101a2a;
-          --ink: #e7eef9;
-          --muted: #afbed3;
-          --accent: #9abaff;
-          --accent-ink: #102144;
-          --line: #364b68;
-        }
-      }
-      :root[data-theme="dark"] {
-        --paper: #162338; --page: #101a2a; --ink: #e7eef9; --muted: #afbed3;
-        --accent: #9abaff; --accent-ink: #102144; --line: #364b68;
-      }
-      @media (max-width: 600px) {
-        main {
-          margin: 16px 12px;
-          padding: 20px;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quyền riêng tư · KTVXL</title>
+  <link rel="stylesheet" href="vendor/fonts/be-vietnam-pro.css">
+  <link rel="stylesheet" href="workspace.css">
+</head>
+<body class="privacy-page">
+  <script>
+    try { document.body.classList.toggle('dark-mode', localStorage.getItem('kma_theme_mode_v1') === 'dark'); } catch (_) {}
+  </script>
+    <main class="privacy-content">
       <a class="back" href="index.html">← Về góc học</a>
       <h1>Quyền riêng tư và dữ liệu học tập</h1>
       <p class="date">KTVXL · Cập nhật ngày 13/10/2026</p>
@@ -111,5 +30,5 @@
       <p>Bạn có thể đổi biệt danh, sửa/xóa ghi chú và làm lại tiến trình. Đăng xuất vẫn giữ dữ liệu để học tiếp. Nếu cần xuất hoặc xóa dữ liệu tài khoản trên máy chủ, liên hệ quản trị viên qua địa chỉ hỗ trợ ở màn hình đăng nhập Google.</p>
       <p class="date">Dịch vụ sử dụng: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://supabase.com/privacy">Supabase</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a>.</p>
     </main>
-  </body>
+</body>
 </html>

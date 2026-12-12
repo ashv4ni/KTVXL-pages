@@ -588,10 +588,10 @@
               <span class="note-badge-time" title="Thời gian cập nhật">${dateStr}</span>
             </div>
             <div class="note-action-btns">
-              <button type="button" class="note-mini-btn btn-copy-note" title="Sao chép nội dung">📋</button>
-              <button type="button" class="note-mini-btn btn-toggle-raw ${isRaw ? "active-view" : ""}" title="${isRaw ? "Xem dạng Preview" : "Xem mã nguồn Markdown"}">${isRaw ? "👁️ Đọc" : "MD"}</button>
-              <button type="button" class="note-mini-btn btn-edit-note" title="Chỉnh sửa">✏️</button>
-              <button type="button" class="note-mini-btn btn-delete-note" title="Xóa ghi chú">🗑️</button>
+              <button type="button" class="note-mini-btn btn-copy-note" title="Sao chép nội dung">Sao chép</button>
+              <button type="button" class="note-mini-btn btn-toggle-raw ${isRaw ? "active-view" : ""}" title="${isRaw ? "Đọc ghi chú" : "Xem mã nguồn Markdown"}">${isRaw ? "Đọc" : "MD"}</button>
+              <button type="button" class="note-mini-btn btn-edit-note" title="Chỉnh sửa">Sửa</button>
+              <button type="button" class="note-mini-btn btn-delete-note" title="Xóa ghi chú">Xóa</button>
             </div>
           </div>
           ${note.title ? `<div class="note-item-title">${escapeHtml(note.title)}</div>` : ""}

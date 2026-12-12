@@ -66,9 +66,7 @@
   function defaultPosition() {
     if (mobile) return placeMobile();
     const b = bounds();
-    const header = document.querySelector('.app-header')?.getBoundingClientRect();
-    const y = Math.max(225, (header?.bottom || 0) + 16);
-    place(b.right, y);
+    place(b.right, b.bottom);
   }
   function relayout() {
     if (mobile) return placeMobile();

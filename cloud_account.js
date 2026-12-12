@@ -1245,7 +1245,7 @@
       login,
       dismiss,
     );
-    document.querySelector(".main-content").prepend(guestNotice);
+    document.getElementById("practice-account-notice").append(guestNotice);
     ready = true;
     renderStatus();
     if (answerRequested) openAccount();
