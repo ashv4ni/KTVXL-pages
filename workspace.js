@@ -46,6 +46,12 @@
     new MutationObserver(place).observe(parent, { attributes: true, attributeFilter: ['aria-current', 'aria-pressed'], subtree: true });
     place();
   }
+  const folder = document.getElementById('legacy-folder');
+  folder.addEventListener('click', () => {
+    const switcher = document.getElementById('subject-switcher');
+    switcher.hidden = !switcher.hidden;
+    folder.setAttribute('aria-expanded', String(!switcher.hidden));
+  });
   selectionTrack(document.querySelector('.nav-tabs'), true);
   selectionTrack(document.getElementById('subject-switcher'), false);
 

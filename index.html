@@ -43,7 +43,7 @@
   <link rel="stylesheet" href="study_garden.css?v=cd7c70438900">
   <link rel="stylesheet" href="study_together.css?v=e8ba2ec8367e">
 
-  <link rel="stylesheet" href="workspace.css?v=437556baecde">
+  <link rel="stylesheet" href="workspace.css?v=2e953ca60393">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Đến nội dung học</a>
@@ -85,6 +85,13 @@
     <div class="course-band">
       <div class="course-inner">
         <canvas id="course-grid" aria-hidden="true"></canvas>
+        <div class="term-folders" aria-label="Thư mục môn học" role="group">
+          <button type="button" id="legacy-folder" aria-controls="subject-switcher" aria-expanded="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></svg>
+            Kho ôn tập <small>4 môn</small><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#caret-down"/></svg>
+          </button>
+          <a href="hoc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></svg>Năm 2 · Kỳ 2 <small>8 môn</small><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-up-right"/></svg></a>
+        </div>
         <div class="subject-toggle-group" id="subject-switcher" role="group" aria-label="Chọn môn học">
         <button type="button" class="subject-toggle-btn active" data-subject="ktvxl" id="btn-subj-ktvxl" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#cpu"/></svg><span class="subject-copy"><strong>Vi xử lý</strong><small class="subject-count">1.264 câu</small></span></button>
         <button type="button" class="subject-toggle-btn" data-subject="tthcm" id="btn-subj-tthcm" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#bank"/></svg><span class="subject-copy"><strong>Tư tưởng HCM</strong><small class="subject-count">300 câu</small></span></button>
@@ -1863,8 +1870,8 @@
   <script src="text_highlights.js?v=b46a8faf0527"></script>
   <script src="site_updates_data.js?v=400c7eb56d4d"></script>
   <script src="site_updates.js?v=e9e50420c489"></script>
-  <script src="workspace.js?v=831abff062a0"></script>
-  <script src="app.js?v=fb818627b0d4"></script>
+  <script src="workspace.js?v=44f13d78516e"></script>
+  <script src="app.js?v=42712550d5cd"></script>
   <script src="schedule_pomodoro.js?v=63fe9b5726fe"></script>
   <script src="study_activity.js?v=a6e96d0b008b"></script>
   <script src="quick_notes.js?v=975bc06bb1a9"></script>

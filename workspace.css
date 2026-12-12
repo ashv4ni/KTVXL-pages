@@ -772,3 +772,26 @@ body .auto-study-status[data-active="true"]::before { background: var(--accent);
 
 ::view-transition, ::view-transition-group(root), ::view-transition-image-pair(root), ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; pointer-events: none; }
 ::view-transition-new(root) { z-index: 1; }
+
+/* Course folders */
+.term-folders { display:flex; gap:14px; align-items:center; margin: -8px 0 12px; }
+.term-folders :is(a,button) { display:inline-flex; align-items:center; gap:7px; border:none; background:none; color:var(--paper-ink); text-decoration:none; padding:6px 0; font-size:.82rem; font-weight:650; }
+.term-folders a { color:var(--accent); }
+.term-folders :is(a,button):hover { text-decoration:underline; text-underline-offset:4px; }
+.term-folders button::after { content:''; height:17px; border-right:1px solid var(--paper-line); margin-left:7px; }
+.term-folders small { color:var(--paper-muted); font-weight:450; }
+.term-folders svg:first-child { width:19px; height:19px; stroke:currentColor; stroke-width:1.65; fill:none; stroke-linejoin:round; }
+.term-folders .icon { width:15px; transition:rotate .25s var(--ease); }
+.term-folders button[aria-expanded=false] .icon { rotate:-90deg; }
+@media(max-width:960px) {
+  .course-inner .course-photograph { top:82px; }
+  .term-folders { margin:0 0 8px; }
+}
+@media(max-width:630px) {
+  .course-inner .course-photograph { top:115px; }
+  .course-inner:has(#subject-switcher[hidden]) .course-photograph { top:46px; }
+  .term-folders { gap:7px; justify-content:space-between; }
+  .term-folders :is(a,button) { gap:4px; font-size:clamp(.68rem,2.95vw,.8rem); }
+  .term-folders button::after { display:none; }
+}
+@media(max-width:360px) { .term-folders small { display:none; } }

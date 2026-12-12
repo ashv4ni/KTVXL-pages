@@ -1,0 +1,324 @@
+
+'use strict';
+const $ = selector => document.querySelector(selector);
+const main = $('#content');
+const courses = Object.values(termCourses);
+const storeKey = 'kma_term_2_2_reader_v1';
+const themeKey = 'kma_theme_mode_v1';
+function storageError() {
+  $('#storage').textContent = 'Bộ nhớ trình duyệt không khả dụng. Tiến độ chỉ giữ trong trang đang mở.';
+}
+function read(key) {
+  try { return localStorage.getItem(key); } catch { storageError(); }
+}
+function write(key, data) {
+  try { localStorage.setItem(key,data); } catch { storageError(); }
+}
+let progress;
+try { progress = JSON.parse(read(storeKey)); } catch { /* Ignore damaged local data. */ }
+if (!progress || typeof progress !== 'object' || Array.isArray(progress)) progress = {};
+function save() { write(storeKey,JSON.stringify(progress)); }
+function theme(dark) {
+  document.body.classList.toggle('dark-mode',dark);
+  $('#theme use').setAttribute('href','vendor/phosphor.svg#'+(dark?'sun':'moon'));
+  $('#theme').setAttribute('aria-label',dark?'Chế độ sáng':'Chế độ tối');
+}
+theme(read(themeKey)==='dark');
+$('#theme').onclick = () => {
+  const dark = !document.body.classList.contains('dark-mode');
+  write(themeKey,dark?'dark':'light');
+  theme(dark);
+};
+function esc(v) {
+  return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+}
+const icon = name => `<svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#${name}"/></svg>`;
+const pad = n => String(n).padStart(2,'0');
+const prose = paragraphs => paragraphs.map(x=>`<p>${esc(x)}</p>`).join('');
+const count = c => c.lessons.filter(l=>progress[l.key]===true).length;
+const allQuiz = c => c.lessons.flatMap(l=>l.quiz);
+const completed = c => `<progress value="${count(c)}" max="${c.lessons.length}" aria-label="Số bài đã học"></progress>${count(c)}/${c.lessons.length} bài`;
+const nav = (c,route,label,active) => `<a ${active?'aria-current="page"':''} href="#${c.id}/${route}">${label}</a>`;
+function math(el) {
+  if (window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false,trust:false});
+}
+function mix(data) {
+  const a = data.slice();
+  for(let i=a.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function library() {
+  const all = courses.flatMap(c=>c.lessons);
+  const last = all.find(l=>l.key===progress.last);
+  return `<div class="shelf-title"><div class="width"><div><div class="eyebrow">Thư viện môn học &nbsp; / &nbsp; Năm thứ hai</div>
+    <h1>Học kỳ hai</h1><p>8 môn học &nbsp;·&nbsp; ${all.length} bài &nbsp;·&nbsp; ${courses.reduce((n,c)=>n+allQuiz(c).length+c.assessment.length,0)} câu trắc nghiệm</p>
+    ${last?`<a class="solid resume" href="#${last.key}">Học tiếp &nbsp; ${esc(last.title)} ${icon('arrow-right')}</a>`:''}</div>
+    <svg class="books" viewBox="0 0 390 185" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+      <defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="4"><path d="M0 1h5" stroke-width=".5"/></pattern>
+      <g id="vol"><path d="M0 0 134-45 270-9 134 39Z" fill="var(--paper)"/><path d="M0 0 Q-9 11 0 22L134 62 270 14Q262 3 270-9L134 39Z" fill="var(--paper)"/>
+      <path d="M134 39Q126 50 134 62M0 3l133 39M0 18l133 40M24 7q-6 10 0 22m4-21q-6 10 0 22M111 32q-6 10 0 23m4-22q-6 10 0 23"/>
+      <path d="M134 39 270-9Q262 3 270 14L134 62Q126 50 134 39Z" fill="url(#hatch)"/></g></defs>
+      <g stroke-width="1.6"><use href="#vol" transform="translate(50 114)"/><use href="#vol" transform="translate(67 85)"/><use href="#vol" transform="translate(45 57)"/></g>
+      <path d="m112 56 64-20 72 18-66 22zM126 56l50-16 57 14-51 17z"/><path d="m258 70 18-7 2 46-11-6-10 14z" fill="#d95733" stroke="none"/>
+    </svg></div></div>
+    <section class="width catalog"><h2>Chọn môn học</h2><div class="course-list">
+    ${courses.map(c=>`<a href="#${c.id}/1"><span class="number">${c.number}</span><div><h3>${c.name}</h3><p>${c.tags}</p>
+    <div class="meter">${completed(c)}</div></div>${icon('arrow-right')}</a>`).join('')}</div>
+    <details class="archive"><summary>${icon('cards')} Kho ôn tập · 4 môn</summary><div>
+      ${Object.entries({ktvxl:'Kỹ thuật Vi xử lý',tthcm:'Tư tưởng Hồ Chí Minh',vldc:'Vật lý đại cương',xstk:'Xác suất thống kê'}).map(([id,n])=>`<a href="index.html?mon=${id}">${n} ${icon('arrow-up-right')}</a>`).join('')}</div>
+    </details></section>`;
+}
+function sectionHeader(c,route) {
+  return `<div class="shelf-title small"><div class="width"><div>
+    <a class="eyebrow" href="hoc.html">${icon('arrow-left')} Tất cả môn học</a>
+    <h1>${c.name}</h1><div class="meter">${completed(c)}</div></div></div></div>
+    <div class="shelf-tabs"><nav aria-label="Nội dung môn học" class="width">
+      ${nav(c,c.lessons.find(x=>x.key===progress.last)?.number||1,'Bài học',Number.isInteger(+route))}
+      ${nav(c,'tuhoc','Bài tổng hợp',route==='tuhoc')}
+      ${nav(c,'kiemtra','Tự kiểm tra',route==='kiemtra')}
+      ${nav(c,'in','Bản in',route==='in')}
+    </nav></div>`;
+}
+function toc(c,l) {
+  return `<aside><details id="contents" ${innerWidth>820?'open':''}>
+    <summary>${icon('squares-four')} Mục lục · ${c.lessons.length} bài ${icon('caret-down')}</summary>
+    ${c.chapters.map(ch=>`<h3>${ch.title}</h3>${c.lessons.filter(x=>x.chapter===ch).map(x=>
+      `<a href="#${x.key}" ${x===l?'aria-current="page"':''}><span class="${progress[x.key]?'done':''}">${progress[x.key]?'✓':pad(x.number)}</span>${esc(x.title)}</a>`).join('')}`).join('')}
+  </details></aside>`;
+}
+function sources(c) {
+  return `<section class="sources"><h3>Phạm vi và nguồn</h3><p>${esc(c.scope)}</p>
+    ${c.chapters.map(ch=>`<p><b>${esc(ch.title)}</b> · ${esc(ch.source)}</p>`).join('')}
+    ${c.refs.length?`<p>Đọc thêm · ${c.refs.map(([text,url])=>`<a href="${url}" target="_blank" rel="noopener">${text}</a>`).join(' · ')}</p>`:''}
+    <p>Các bài tập được biên soạn để tự học. Không dùng kết quả tự chấm thay điểm học phần.</p></section>`;
+}
+function article(c,l,print=false) {
+  return `<article class="paper" ${print?`id="${l.key}"`: ''}>
+    <div class="eyebrow">Bài ${pad(l.number)} &nbsp; / &nbsp; ${esc(l.chapter.title)}</div>
+    <h2>${esc(l.title)}</h2>
+    ${prose(l.body)}<section class="worked"><h3>Ví dụ có lời giải</h3>${prose(l.examples)}</section>
+    <section class="pitfall"><h3>${icon('lightbulb')} Điểm dễ nhầm</h3><p>${esc(l.trap)}</p></section>
+    <h3>Tự làm trước khi xem lời giải</h3><p>${esc(l.task)}</p>
+    <details class="answer" ${print?'open':''}><summary>Đối chiếu lời giải</summary>${prose(l.solutions)}</details>
+    ${print?l.quiz.map((q,i)=>`<section class="print-q"><h3>${esc(q.prompt)}</h3><ol type="A">${q.choices.map((v,j)=>`<li>${esc(q.choices[(j+i+l.number)%4])}</li>`).join('')}</ol><p><b>Đáp án ${'ABCD'[(4-(i+l.number)%4)%4]}.</b> ${esc(q.reason)}</p></section>`).join(''):`<h3>Kiểm tra nhanh</h3>${l.quiz.map(q=>card(q,false)).join('')}`}
+    <p class="source-line">Đối chiếu · ${esc(l.chapter.source)}</p>
+  </article>`;
+}
+function lessonPage(c,l) {
+  return `<div class="width spread">${toc(c,l)}<div class="reading">
+    ${l.number===1?`<p class="guide">${esc(c.guide)} <a href="#${c.id}/${labs[c.id][0]}/minhhoa">Thử tương tác · ${labs[c.id][1]}</a></p>`:''}
+    ${article(c,l)}
+    <div class="step"><a href="${l.number===1?'hoc.html':'#'+c.id+'/'+(l.number-1)}">${icon('arrow-left')} ${l.number===1?'Thư viện':'Bài trước'}</a>
+    <button type="button" id="mark" aria-pressed="${!!progress[l.key]}">${progress[l.key]?'✓ Đã học':'Đánh dấu đã học'}</button>
+    <a class="solid" href="#${c.id}/${l.number===c.lessons.length?'tuhoc':l.number+1}">${l.number===c.lessons.length?'Tổng hợp':'Bài sau'} ${icon('arrow-right')}</a></div>
+    ${sources(c)}</div></div>`;
+}
+function tasks(c,print=false) {
+  const entries=practicum[c.id];
+  return `<section class="reading solo"><div class="paper">
+    <div class="eyebrow">Vận dụng · ${entries.length} bài</div><h2>Bài tập tổng hợp</h2>
+    <p>Làm trên giấy hoặc trong môi trường thực hành trước khi mở đáp án. Ghi lại bước đầu tiên bạn chưa tự giải thích được.</p>
+    ${entries.map(([name,question,...answers],i)=>`<section class="case"><h3>${pad(i+1)} &nbsp; ${esc(name)}</h3>
+      ${prose(question.split('\n'))}<details class="answer" ${print?'open':''}><summary>Xem hướng giải và cách tự chấm</summary>
+      ${answers.map(v=>v.startsWith('~')?`<pre><code>${esc(v.slice(1))}</code></pre>`:prose(v.split('\n'))).join('')}</details></section>`).join('')}
+    </div>${print?'':sources(c)}</section>`;
+}
+function fullBook(c) {
+  return `<div class="reading solo"><div class="print-actions"><button type="button" class="solid" id="print">In hoặc lưu PDF</button><a href="hoc/${c.id}.pdf" download>Tải PDF ${icon('arrow-down')}</a></div>
+  <section class="titlepage"><div class="eyebrow">KTVXL &nbsp; / &nbsp; Năm 2 · Kỳ 2 &nbsp; / &nbsp; ${c.number}</div><h2>${c.name}</h2><p>${c.guide}</p>
+    <ol>${c.lessons.map(l=>`<li><a href="#${l.key}">${esc(l.title)}</a></li>`).join('')}</ol></section>
+    ${c.lessons.map(l=>article(c,l,true)).join('')}${tasks(c,true)}${printExam(c)}${sources(c)}</div>`;
+}
+
+
+let active,attempt;
+function card(q,exam) {
+  const options=mix(q.choices);
+  return `<fieldset class="question" data-q="${q.id}"><legend>${exam?`Câu ${attempt.questions.indexOf(q)+1}. `:''}${esc(q.prompt)}</legend>
+    <div class="choices">${options.map((option,i)=>`<label><input type="radio" name="${q.id}" value="${q.choices.indexOf(option)}"><span>${'ABCD'[i]}</span><span>${esc(option)}</span></label>`).join('')}</div>
+    <div class="feedback" hidden></div></fieldset>`;
+}
+function review(box,q,exam) {
+  const correct = box.querySelector('[value="0"]');
+  const picked = box.querySelector(':checked');
+  const success=correct===picked;
+  correct.parentElement.classList.add('right');
+  if (picked&&!success) picked.parentElement.classList.add('wrong');
+  box.querySelectorAll('input').forEach(input=>input.disabled=true);
+  const field=box.querySelector('.feedback');
+  field.hidden=false;
+  field.innerHTML=`<strong class="${success?'good':'bad'}">${!picked?'Chưa trả lời':success?'Chính xác':'Chưa đúng'}. Đáp án ${correct.nextElementSibling.textContent}.</strong> ${esc(q.reason)} ${exam?`<a href="#${active.id}/${q.lesson}">Xem bài ${q.lesson}</a>`:`<button type="button" data-retry="${q.id}">Thử lại</button>`}`;
+  math(field);
+  return success;
+}
+function testPanel(c) {
+  const wrong = c.assessment.filter(q=>progress[c.id]?.wrong?.includes(q.id));
+  const prev = progress[c.id];
+  return `<section class="reading solo"><div class="paper test-panel"><div class="eyebrow">Tự kiểm tra theo môn</div>
+    <h2>${c.assessment.length} câu vận dụng</h2>
+    <p>Đề này độc lập với câu kiểm tra nhanh trong bài. Mỗi lần làm lại sẽ đảo thứ tự câu và phương án. Mỗi câu có một đáp án đúng, câu bỏ trống tính 0. Lời giải hiện sau khi nộp.</p>
+    <p>Để đánh giá khả năng vận dụng, hãy làm thêm <a href="#${c.id}/tuhoc">bài tập tổng hợp</a>.</p>
+    ${prev?.total?`<p class="guide">Lần làm đủ đề gần nhất đạt ${Number(prev.score)}/${Number(prev.total)} câu đúng. Còn ${wrong.length} câu cần ôn.</p>`:''}
+    <div class="actions"><button type="button" class="solid" id="begin">Làm toàn bộ</button>${wrong.length?`<button type="button" id="mistakes">Ôn ${wrong.length} câu sai</button>`:''}</div>
+    </div></section>`;
+}
+function startTest(mistakes) {
+  const c=active;
+  const pool=c.assessment.filter(q=>!mistakes||progress[c.id]?.wrong?.includes(q.id));
+  if (!pool.length) return;
+  attempt={questions:mix(pool),mistakes};
+  $('.test-panel').innerHTML=`<div id="result" tabindex="-1" role="status"></div><form id="test">
+    <div class="test-tools"><span id="answered">Đã chọn 0/${pool.length}</span><button type="button" id="next-empty">Câu chưa làm</button><button type="submit" class="solid">Nộp bài</button></div>
+    ${attempt.questions.map(q=>card(q,true)).join('')}<button type="submit" class="solid">Nộp bài</button></form>`;
+  math($('#test'));
+  $('#test').onsubmit=submit;
+  $('#next-empty').onclick=()=>{
+    const el=$('.question:not(:has(:checked)) input');
+    if(el) {el.scrollIntoView({block:'center'});el.focus({preventScroll:true});}
+  };
+  window.scrollTo(0,0);
+}
+function submit(event) {
+  event.preventDefault();
+  const c=active;
+  const {questions,mistakes}=attempt;
+  const skipped=questions.length-event.target.querySelectorAll(':checked').length;
+  if(skipped&&!confirm(`Còn ${skipped} câu trống sẽ tính 0 điểm. Nộp bài ngay?`))return;
+  const boxes=[...event.target.querySelectorAll('.question')];
+  const wrong=questions.filter((q,i)=>!review(boxes[i],q,true)).map(q=>q.id);
+  const score=questions.length-wrong.length;
+  progress[c.id]=mistakes?{...progress[c.id],wrong}:{wrong,score,total:questions.length};
+  save();
+  attempt=null;
+  event.target.querySelectorAll('.test-tools,button').forEach(el=>el.remove());
+  const result=$('#result');
+  result.innerHTML=`<h2>${score}/${questions.length} câu đúng</h2><p>${(10*score/questions.length).toFixed(1).replace('.',',')} / 10 · ${skipped} câu bỏ trống · ${wrong.length} câu cần ôn</p>
+    <div class="actions">${wrong.length?`<button id="mistakes" class="solid">Ôn ${wrong.length} câu sai</button>`:''}<button id="begin">Làm lại đề</button><a href="#${c.id}/tuhoc">Bài tổng hợp</a></div>`;
+  result.focus();
+  window.scrollTo(0,0);
+}
+function go() {
+  const [id,slug] = location.hash.slice(1).split('/');
+  const c = courses.find(x=>x.id===id);
+  active=c;
+  attempt=null;
+  const route = slug || '1';
+  const l=c?.lessons.find(x=>x.number===Number(route))||c?.lessons[0];
+  document.title=(c?c.name:'Năm 2 · Kỳ 2')+' | KTVXL';
+  document.body.classList.toggle('book',route==='in'&&!!c);
+  if (!c) main.innerHTML=library();
+  else {
+    let section;
+    if(route==='kiemtra')section=testPanel(c);
+    else if(route==='tuhoc')section=tasks(c);
+    else if(route==='in')section=fullBook(c);
+    else {
+      progress.last=l.key;save();
+      section=lessonPage(c,l);
+      document.title=l.title+' · '+c.name;
+    }
+    main.innerHTML=sectionHeader(c,route)+section;
+    if ($('.worked') && route!=='in') mountLab(c,l);
+    math(main);
+    const selected=$('#contents [aria-current]');
+    if(selected) {
+      const panel=$('#contents');
+      panel.scrollTop=Math.max(0,selected.offsetTop-panel.clientHeight/2);
+    }
+    if($('#mark'))$('#mark').onclick=()=>{
+      progress[l.key]=!progress[l.key];
+      save();
+      const mark=$('#mark');
+      mark.textContent=progress[l.key]?'✓ Đã học':'Đánh dấu đã học';
+      mark.setAttribute('aria-pressed', String(progress[l.key]));
+      const item=selected.querySelector('span');
+      item.textContent=progress[l.key]?'✓':pad(l.number);
+      item.classList.toggle('done',progress[l.key]);
+      $('.meter').innerHTML=completed(c);
+    };
+  }
+  main.focus({preventScroll:true});
+  if(location.hash.endsWith('/minhhoa') && $('#experiment')) {
+    const section=$('#experiment');
+    section.scrollIntoView();
+    document.fonts.ready.then(()=>{if (section.isConnected) section.scrollIntoView();});
+  }
+  else window.scrollTo(0,0);
+}
+main.addEventListener('change',e=>{
+  const box=e.target.closest('[data-q]');
+  if(!box)return;
+  if(attempt) {
+    const n=$('#test').querySelectorAll(':checked').length;
+    $('#answered').textContent=`Đã chọn ${n}/${attempt.questions.length}`;
+    $('#next-empty').disabled=n===attempt.questions.length;
+  } else review(box,allQuiz(active).find(q=>q.id===box.dataset.q),false);
+});
+main.addEventListener('click',e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  if(button.id==='print')window.print();
+  if(button.id==='begin'||button.id==='mistakes')startTest(button.id==='mistakes');
+  if(button.dataset.retry) {
+    const box=button.closest('[data-q]');
+    const newCard=document.createElement('div');
+    newCard.innerHTML=card(allQuiz(active).find(q=>q.id===button.dataset.retry), false);
+    math(newCard);
+    const input=newCard.querySelector('input');
+    box.replaceWith(newCard.firstElementChild);
+    input.focus({preventScroll:true});
+  }
+});
+const normalize = v=>v.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('đ','d');
+const corpus = courses.flatMap(c=>c.lessons.map(l=>({
+  label:c.name,lesson:l,
+  text:normalize([c.name,c.id,l.chapter.title,l.title,...l.body,...l.examples,l.trap,l.task,...l.solutions,...l.quiz.map(q=>q.prompt)].join(' '))
+})));
+function results() {
+  const phrase=normalize($('#search').value.trim());
+  const rows=corpus.filter(x=>x.text.includes(phrase));
+  rows.sort((a,b)=>Number(normalize(b.lesson.title).includes(phrase))-Number(normalize(a.lesson.title).includes(phrase)));
+  $('#hits').innerHTML=`<p>${rows.length?rows.length+' bài học':'Không tìm thấy bài. Thử từ ngắn hơn hoặc bỏ dấu.'}</p>`+
+    rows.map(({lesson:l,label})=>`<a href="#${l.key}"><small>${label} · Bài ${l.number}</small><strong>${esc(l.title)}</strong></a>`).join('');
+}
+$('#find').onclick=()=>{
+  $('#lookup').showModal();$('#search').select();results();
+};
+$('#hits').onclick=e=>{if(e.target.closest('a'))$('#lookup').close();};
+$('#close').onclick=()=>$('#lookup').close();
+$('#search').oninput=results;
+$('#clear').onclick=()=>{
+  if(!confirm('Xóa dấu đã học và kết quả tự kiểm tra của 8 môn trên trình duyệt này?'))return;
+  progress={};save();go();
+};
+window.addEventListener('hashchange',event=>{
+  if(attempt && $('#test :checked') && !confirm('Rời đề tự kiểm tra và bỏ những đáp án chưa nộp?')) {
+    history.replaceState(null,'',event.oldURL);
+    return;
+  }
+  go();
+});
+window.addEventListener('beforeunload',event=>{
+  if(attempt&&$('#test :checked')){event.preventDefault();event.returnValue='';}
+});
+window.matchMedia('(min-width:821px)').addEventListener('change',e=>{
+  if($('#contents'))$('#contents').open=e.matches;
+});
+go();
+
+
+function printExam(c) {
+  const questions=c.assessment.map((q,i)=>{
+    // Stable key for the printed question sheet and its answer page.
+    const offset=Array.from(q.prompt).reduce((n,ch)=>(n*31+ch.codePointAt(0))%65521,i)%4;
+    const choices=q.choices.slice(offset).concat(q.choices.slice(0,offset));
+    return {q,choices,answer:'ABCD'[choices.indexOf(q.choices[0])]};
+  });
+  return `<section class="paper exam-print"><h2>Đề tự kiểm tra</h2><p>Mỗi câu đúng được 1 điểm. Hãy chọn một phương án trước khi xem đáp án ở phần sau.</p>
+    ${questions.map(({q,choices},i)=>`<section class="print-q"><h3>${i+1}. ${esc(q.prompt)}</h3><ol type="A">${choices.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>`).join('')}</section>
+    <section class="paper exam-key"><h2>Đáp án và giải thích</h2>
+    ${questions.map(({q,answer},i)=>`<p><b>${i+1}. ${answer} · Bài ${q.lesson}.</b> ${esc(q.reason)}</p>`).join('')}</section>`;
+}

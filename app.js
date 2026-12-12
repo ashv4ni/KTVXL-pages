@@ -39,6 +39,8 @@
 
   // Initialize App
   function init() {
+    const requested = new URLSearchParams(location.search).get('mon');
+    if (requested && Object.hasOwn(examConfig.subjects, requested)) currentSubject = requested;
     setupSubjectSwitcher();
     loadSubjectData(currentSubject);
     setupApp();
