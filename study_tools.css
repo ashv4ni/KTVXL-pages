@@ -24,8 +24,8 @@
   #study-tools .study-tools-grip svg { display: none; }
   #study-tools .study-tools-grip::before { display: block; width: 24px; height: 2px; border-radius: 10px; background: currentColor; content: ''; }
   #study-tools .study-tools-body { padding: 5px; justify-content: center; }
-  #study-tools.is-collapsed { background: transparent; border-color: transparent; box-shadow: none; pointer-events: none; }
-  #study-tools.is-collapsed .study-tools-grip { width: 43px; min-height: 43px; align-self: end; border-radius: 50%; border: 1px solid var(--border-color); box-shadow: 0 4px 10px #203d8422; background: var(--bg-card); pointer-events: auto; }
+  #study-tools.is-collapsed { width: 100%; max-width: none; background: transparent; border: 0; border-radius: 0; box-shadow: none; pointer-events: none; }
+  #study-tools.is-collapsed .study-tools-grip { width: 34px; min-height: 48px; align-self: end; border-radius: 13px 0 0 13px; border: 1px solid var(--border-color); border-right: 0; box-shadow: 0 4px 10px #203d8422; background: var(--bg-card); pointer-events: auto; }
   #study-tools.is-collapsed .study-tools-grip .icon { display: block; width: 22px; height: 22px; }
   #study-tools.is-collapsed .study-tools-grip::before { display: none; }
   #study-tools.is-collapsed .study-tools-body { visibility: hidden; pointer-events: none; }

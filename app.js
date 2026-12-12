@@ -234,18 +234,17 @@
       sourceSelect.appendChild(optgroup);
     }
     if (currentSubject === 'ktvxl') {
-      const official = questions.filter(q => (q.exam_id || '').startsWith('DE_'));
-      group('Đề thi chính thức KMA', [['ALL_EXAMS', 'Tất cả 12 đề thi (' + official.length + ' câu)'],
+      group('Đề thi chính thức KMA', [['ALL_EXAMS', 'Tất cả 12 đề'],
         ...[1,2,3,4,5,6,7,8,9,10,11,12].map(n => {
           const code = 'DE_' + String(n).padStart(3, '0');
-          return [code, 'Đề kiểm tra ' + String(n).padStart(3, '0') + ' (' + questions.filter(q => q.exam_id === code).length + ' câu)'];
+          return [code, 'Đề ' + String(n).padStart(3, '0') + ' (' + questions.filter(q => q.exam_id === code).length + ' câu)'];
         })]);
-      group('Toàn bộ ngân hàng', [['ALL', 'Toàn bộ ngân hàng (' + questions.length + ' câu)']]);
+      group('Toàn bộ ngân hàng', [['ALL', 'Tất cả câu hỏi']]);
       const parts = [...new Set(questions.map(q => q.exam_id).filter(code => code && code.startsWith('PART_')))];
       group('Chuyên đề bài tập', parts.map(code => [code, questions.find(q => q.exam_id === code).exam_title + ' (' + questions.filter(q => q.exam_id === code).length + ' câu)']));
       currentSource = 'ALL_EXAMS';
     } else {
-      group('Toàn bộ ngân hàng', [['ALL', 'Toàn bộ ngân hàng (' + questions.length + ' câu)']]);
+      group('Toàn bộ ngân hàng', [['ALL', 'Tất cả câu hỏi']]);
       const codes = [...new Set(questions.map(q => q.source))];
       const exams = examConfig.catalog(currentSubject, questions);
       group('Nguồn đề thi & đề cương', codes.map(code => {

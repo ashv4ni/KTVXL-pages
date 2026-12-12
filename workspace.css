@@ -170,8 +170,8 @@ body .header-utility-group .site-updates-count { position: absolute; right: -3px
 .ticker-content button { margin-inline-start: auto; }
 
 /* Engraved subject plates */
-.course-band { position: relative; overflow: hidden; background: var(--paper); border-bottom: 1px solid var(--paper-line); }
-.course-inner { position: relative; isolation: isolate; padding-block: 29px 35px; background: var(--paper); }
+.course-band { position: relative; isolation: isolate; overflow: hidden; background: var(--paper); border-bottom: 1px solid var(--paper-line); }
+.course-inner { position: relative; padding-block: 29px 35px; }
 #course-grid { position: absolute; inset: 0 auto 0 50%; transform: translateX(-50%); width: min(100vw,1840px); height: 100%; pointer-events: none; z-index: -1; }
 .subject-toggle-group { position: relative; display: flex; width: fit-content; max-width: 100%; gap: clamp(3px,.7vw,12px); margin-inline-start: -10px; isolation: isolate; }
 .subject-toggle-btn { padding: 8px 11px; display: flex; align-items: center; justify-content: center; min-height: 38px; gap: 7px; border: 0; border-radius: 9px; background: transparent; color: var(--paper-muted); font-size: .805rem; transition: color .22s, background-color .22s; }
