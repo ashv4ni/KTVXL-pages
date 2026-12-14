@@ -4,7 +4,7 @@
   const courses = {
     tcd: ['Toán chuyên đề','Số học, đại số Boole và thông tin toán','Đi từ phép chia có dư tới hệ đồng dư. Dùng bảng chân trị để biến đổi logic, rồi tập lập bảng xác suất và tính lượng tin.','Bài giảng 505 trang và tập bài tập 7 trang. Số trang chỉ vị trí trong PDF, có nhiều bước trình chiếu lặp.'],
     trr: ['Toán rời rạc','Logic, đếm, quan hệ, đồ thị và cây','Hãy tự vẽ lại đồ thị mỗi khi làm bài. Ghi rõ thứ tự xét đỉnh và kiểm tra kết quả bằng một bất biến như tổng bậc.','Học liệu 233 trang, tập Roi_rac, chuyên đề Dirichlet, đồ thị phẳng và các bộ câu hỏi.'],
-    csdl: ['Lý thuyết cơ sở dữ liệu','Mô hình ER, đại số quan hệ và chuẩn hóa','Từ một quy tắc nghiệp vụ, vẽ mô hình, chuyển thành bảng rồi kiểm tra cách tách bảng bằng bao đóng và phản ví dụ.','Tám tập slide từ 01 đến 04.3 và bài tập ER, EER, quan hệ, thiết kế, phụ thuộc hàm.'],
+    csdl: ['Lý thuyết cơ sở dữ liệu','Mô hình ER, đại số quan hệ và chuẩn hóa','Theo một lượt đăng ký môn học từ sơ đồ ER đến bảng điểm. Dự đoán kết quả trước khi đổi dữ liệu, rồi tự chứng minh vì sao truy vấn và cách tách bảng cho kết quả đó.','Bốn chương theo 8 tập slide 01–04.3 (279 trang). Số trang tính trong từng PDF. Đối chiếu các bộ bài tập ER/EER, mô hình quan hệ, thiết kế CSDL, hướng dẫn tách lược đồ, bài giữa kỳ và câu hỏi ôn tập. Ví dụ học vụ được biên soạn lại để tự học. Phần SQL bổ trợ cho đại số quan hệ.'],
     lttt: ['Cơ sở lý thuyết truyền tin','Entropy, kênh, mã hóa và tín hiệu','Theo một bản tin từ cảm biến đến máy thu. Trước mỗi phép tính, ghi đơn vị, dự đoán kết quả và thử thay một thông số để giải thích sự khác biệt.','Bốn tập slide AT18 (302 trang) là tài liệu chính. Đối chiếu AT16, bài mở đầu, ghi chú Chương 4, Kiến thức cần nhớ, bộ câu hỏi lý thuyết và những dạng bài đọc rõ từ Đề 4, AT17 và đề 2021–2022. Số trang ở mỗi bài được tính trong PDF của chương tương ứng. Phần kiểm tra tính giải mã duy nhất và một số ví dụ được bổ sung để tự học.'],
     ttattt: ['Thuật toán trong an toàn thông tin','Số lớn, số nguyên tố và đối sánh mẫu','Làm tay với đầu vào nhỏ, viết bất biến, rồi thử chương trình với dữ liệu biên. Phân biệt câu hỏi lý thuyết với yêu cầu lập trình.','Bài giảng 208 slide, bộ 45 bài, ghi chú KMP và Boyer–Moore. Số bài là số trong bản gửi sinh viên.'],
     qtm: ['Quản trị mạng máy tính','Từ TCP/IP đến quản trị Windows Server và Linux','Theo chân Mai từ lúc máy nhận địa chỉ đến khi lưu báo cáo trên máy chủ. Trước mỗi lần đổi thông số, hãy dự đoán kết quả rồi giải thích bằng một phép tính hoặc một quan sát.','Giáo trình Quản trị mạng máy tính 2K8 (325 trang PDF), 7 chương và 3 phụ lục. Đối chiếu slide, Lab 1–8, TH1–TH7, bài PowerShell và các dạng đề thực hành. Số trang theo trang in trong giáo trình. Phần TCP/IP bổ sung giúp đọc hiểu các bài quản trị. Các thao tác Windows theo bản 2008 và 2012 của phòng thực hành, tên menu có thể khác ở phiên bản mới.'],
@@ -12,6 +12,10 @@
     lsd: ['Lịch sử Đảng Cộng sản Việt Nam','Văn kiện, bối cảnh và các bước chuyển lịch sử','Đặt sự kiện trên dòng thời gian, giải thích nguyên nhân thay đổi chủ trương rồi so sánh hai mốc bằng cùng một tiêu chí.','Giáo trình 2021–2022, bài giảng 205 trang, bộ trắc nghiệm và ghi chú. Trình bày theo phạm vi bài giảng đến Đại hội XIII.'],
   };
   const refs = {
+    csdl:[['Database System Concepts · Mô hình ER','https://www.db-book.com/slides-dir/PDF-dir/ch6.pdf'],
+      ['Database System Concepts · Quan hệ và đại số','https://www.db-book.com/slides-dir/PDF-dir/ch2.pdf'],
+      ['Database System Concepts · Chuẩn hóa','https://www.db-book.com/slides-dir/PDF-dir/ch7.pdf'],
+      ['PostgreSQL · JOIN, WHERE và GROUP BY','https://www.postgresql.org/docs/current/queries-table-expressions.html']],
     lttt:[['MIT OpenCourseWare · Information Theory','https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/'],
       ['MIT · Tín hiệu và hệ thống','https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/'],
       ['MIT · Hệ thống truyền tin số','https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/pages/lecture-slides/'],
@@ -66,7 +70,7 @@
         const number = course.lessons.length+1;
         lesson = {title:content,chapter,number,key:id+'/'+number,body:[],examples:[],solutions:[],quiz:[]};
         course.lessons.push(lesson);
-      } else if ((id==='qtm'||id==='lttt') && line[0]==='@') {
+      } else if ((id==='qtm'||id==='lttt'||id==='csdl') && line[0]==='@') {
         const [source,...steps]=content.split('|');
         lesson.source=source;
         lesson.flow=steps.map(step=>step.split(' / '));
@@ -76,7 +80,7 @@
       else if (line[0]==='=') lesson.solutions.push(content);
       else if (line[0]==='*') {
         const fields=content.split('|');
-        if ((id==='qtm'||id==='lttt') && fields.length!==6) throw Error('Invalid answer fields in '+lesson.key);
+        if ((id==='qtm'||id==='lttt'||id==='csdl') && fields.length!==6) throw Error('Invalid answer fields in '+lesson.key);
         const [prompt,correct,b,c,d,reason] = fields;
         lesson.quiz.push({prompt,choices:[correct,b,c,d],reason,lesson:lesson.number,id:lesson.key+'-'+lesson.quiz.length});
       } else lesson.body.push(line);

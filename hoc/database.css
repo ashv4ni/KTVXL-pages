@@ -1,0 +1,43 @@
+.database .case { scroll-margin-top:var(--top); }
+.database .sig-formulas dd b { display:block; margin-bottom:3px; }
+.database .db-art { display:block; width:100%; max-width:440px; margin:6px auto 16px; }
+.database .sig-preview .db-art { max-width:210px; margin:auto; }
+.database .db-art :is(rect,polygon,ellipse,circle) { stroke:var(--accent); fill:var(--paper); stroke-width:1.4; }
+.database .db-art path { fill:none; stroke:var(--text-muted); stroke-width:1.6; }
+.database .db-art text { fill:var(--text-main); text-anchor:middle; font:600 12px var(--font); }
+.database .db-art :is(.active rect,polygon) { fill:var(--accent-soft); }
+.database .db-art .active rect { fill:var(--neo-green); stroke:var(--success); }
+.db-judge { display:block; padding:10px 14px; margin-top:10px; border-left:3px solid var(--success); background:var(--neo-green); }
+.db-judge.bad { border-color:var(--danger); background:var(--neo-red); }
+.db-scroll { display:block; max-height:370px; overflow:auto; margin:12px 0; }
+.database #experiment caption { margin-bottom:5px; color:var(--text-muted); font-size:.83rem; }
+.database #experiment th { position:sticky; top:0; background:var(--soft); }
+.database #experiment :is(th,td) { font-size:.85rem; padding:6px; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.database #experiment .miss { color:var(--danger); background:var(--neo-red); font-weight:650; }
+.database #experiment .match { color:var(--success); background:var(--neo-green); font-weight:650; }
+.database #experiment .pair { box-shadow:inset 0 0 0 2px var(--accent); }
+.db-editor label:last-child { flex-basis:100%; }
+.db-editor input { background:var(--paper); border:1px solid var(--line-strong); padding:0 10px; border-radius:6px; }
+.database .db-editor input[type=text] { cursor:text; font:500 1rem monospace; }
+.database .net-track > span { min-width:0; overflow-wrap:anywhere; }
+.database .db-figure { margin:22px 0; padding:18px 8px 12px; border-block:1px solid var(--paper-line); }
+.database .db-figure .db-art { max-width:470px; }
+.database .db-figure figcaption { color:var(--text-muted); font-size:.84rem; line-height:1.65; text-align:center; }
+.database .db-art .db-name { font-weight:750; fill:var(--accent); }
+.database .db-art .db-attr { font-size:12.5px; }
+@media print {
+  .database article .db-scroll { display:block; margin:4pt auto; max-height:none; overflow:visible; break-inside:avoid; }
+  .database .db-scroll table { width:100%; border-collapse:collapse; font-size:9pt; }
+  .database .db-scroll caption { margin-bottom:3pt; }
+  .database .db-scroll :is(td,th) { border:1px solid var(--paper-line); padding:2pt; text-align:center; }
+  .database .net-glossary dl div { font-size:9.4pt; line-height:1.28; padding:4pt 0; }
+  .database .db-figure { margin:4pt auto; padding:1pt; border:0; break-inside:avoid; }
+  .database .db-figure .db-art { max-height:36mm; margin:auto; }
+  .database .db-figure figcaption { font-size:8pt; line-height:1.28; }
+  .database article.paper :is(p,li) { font-size:9.25pt; line-height:1.34; }
+  .database .katex { font-size:1.02em; }
+  .database article.paper .print-q { margin:5pt 0; }
+  .database .titlepage li { line-height:1.28; font-size:9pt; margin-bottom:4pt; }
+  .database .sig-formulas dd b { display:inline; }
+  .database .db-art { max-height:27mm; margin:4pt auto; }
+}

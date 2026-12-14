@@ -4,7 +4,6 @@
 const labs = {
   tcd:[9,'Bản đồ Karnaugh',mapLab],
   trr:[13,'Đường đi ngắn nhất',graphLab],
-  csdl:[9,'Tính bao đóng',closureLab],
   ttattt:[11,'Dò mẫu bằng KMP',kmpLab],
   ta2:[1,'Dựng câu theo mốc thời gian',sentenceLab],
   lsd:[7,'Ba hội nghị dưới góc nhìn thời gian',historyLab]
@@ -12,6 +11,7 @@ const labs = {
 function experiments(c) {
   if (c?.id==='qtm') return networkLabs;
   if (c?.id==='lttt') return signalLabs;
+  if (c?.id==='csdl') return databaseLabs;
 }
 function mountLab(c,l) {
   const series=experiments(c);

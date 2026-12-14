@@ -31,16 +31,16 @@ assessment('trr',`
 14|Hình vuông có bốn cạnh vòng lần lượt nặng 2,3,4,5 và hai đường chéo đều nặng 9. Cây khung nhẹ nhất nặng bao nhiêu?|9|14|10|7|Ba cạnh vòng rẻ nhất tạo đường nối cả bốn đỉnh, không chu trình. Tổng 2+3+4.
 `);
 assessment('csdl',`
-2|Một bản sách bắt buộc thuộc một đầu sách. Một đầu sách có thể chưa có bản in. Cặp min–max ngay cạnh đầu sách theo Chen là gì?|(0,N)|(1,N)|(1,1)|(0,1)|Đứng tại đầu sách hỏi có thể có mấy bản. Ít nhất 0 và có thể nhiều.
-3|Mỗi người phải là nhân viên hoặc học viên, được phép có cả hai vai. Ràng buộc đúng là gì?|Đầy đủ, chồng lấp|Bộ phận, rời nhau|Đầy đủ, rời nhau|Bộ phận, chồng lấp|Phải có một vai nên đầy đủ. Có thể có cả hai nên chồng lấp.
-4|Mỗi hộ chiếu thuộc đúng một người, mỗi người có tối đa một hộ chiếu đang xét. Ràng buộc nào phù hợp nhất ở bảng hộ chiếu?|Mã người là khóa ngoại bắt buộc và duy nhất|Mã người là khóa ngoại có thể trùng|Mã người là thuộc tính đa trị|Không lưu mã người|Một hộ chiếu buộc có người. Duy nhất ngăn nhiều dòng hộ chiếu cùng trỏ một người.
-6|Hai bảng có 3 và 4 bộ, mỗi bộ bên trái khớp đúng 2 bộ bên phải theo điều kiện nối. Kết theta có bao nhiêu cặp?|6|7|12|3|Mỗi bộ trái sinh hai cặp. Tích Descartes mới có 12.
-7|R gồm (1,a),(1,b),(2,b),(3,a),(3,b),(3,c). Chia R cho tập {a,b} được gì?|{1,3}|{1}|{3}|{1,2,3}|1 và 3 đều đủ a,b, phần c dư ra không làm mất 3. Số 2 thiếu a.
-9|R(ABCDE) có A→B, B→C, CD→E. Khóa duy nhất là gì?|AD|A|BD|CD|A và D vắng ở mọi vế phải. AD sinh B rồi C rồi E, đủ và tối thiểu.
-10|Với F={A→B, AB→C}, phủ nào tương đương và tối thiểu với vế phải đơn?|A→B, A→C|A→B, B→C|AB→C|A→C, C→B|A tự sinh B nên B thừa ở vế trái AB→C. Từ A→C có thể tăng trưởng để suy lại AB→C.
-11|R(ABC) ở 1NF, A→B và B→C, không có luật độc lập nào khác. Dạng chuẩn cao nhất?|2NF|1NF|3NF|BCNF|Khóa A đơn. B không là siêu khóa, C không thuộc khóa nên B→C vi phạm 3NF.
-12|Tách R(ABC) thành AB và AC, F chỉ có B→C. Chọn kết luận đúng.|Mất thông tin và không bảo toàn B→C|Nối không mất và bảo toàn|Chỉ nối không mất|Chỉ bảo toàn|Giao A không xác định được bảng con nào. Không mảnh nào có luật không tầm thường suy ra B→C.
-13|R(ABCD) có A→B và C→D. Tổng hợp được AB và CD, cần thêm bảng khóa nào?|AC|BD|AD|BC|A,C không xuất hiện ở vế phải. AC sinh toàn bộ R, hai bảng đã có chưa chứa khóa.
+8|Một bản sách bắt buộc thuộc một đầu sách. Một đầu sách có thể chưa có bản in. Cặp min–max ngay cạnh đầu sách theo Chen là gì?|(0,N)|(1,N)|(1,1)|(0,1)|Đứng tại đầu sách hỏi có thể có mấy bản. Ít nhất 0 và có thể nhiều.
+13|Mỗi người phải là nhân viên hoặc học viên, được phép có cả hai vai. Ràng buộc đúng là gì?|Đầy đủ, chồng lấp|Bộ phận, rời nhau|Đầy đủ, rời nhau|Bộ phận, chồng lấp|Phải có một vai nên đầy đủ. Có thể có cả hai nên chồng lấp.
+19|Mỗi hộ chiếu thuộc đúng một người, mỗi người có tối đa một hộ chiếu đang xét. Ràng buộc nào phù hợp nhất ở bảng hộ chiếu?|Mã người là khóa ngoại bắt buộc và duy nhất|Mã người là khóa ngoại có thể trùng|Mã người là thuộc tính đa trị|Không lưu mã người|Một hộ chiếu buộc có người. Duy nhất ngăn nhiều dòng hộ chiếu cùng trỏ một người.
+24|Hai bảng có 3 và 4 bộ, mỗi bộ bên trái khớp đúng 2 bộ bên phải theo điều kiện nối. Kết theta có bao nhiêu cặp?|6|7|12|3|Mỗi bộ trái sinh hai cặp. Tích Descartes mới có 12.
+26|R gồm (1,a),(1,b),(2,b),(3,a),(3,b),(3,c). Chia R cho tập {a,b} được gì?|{1,3}|{1}|{3}|{1,2,3}|1 và 3 đều đủ a,b, phần c dư ra không làm mất 3. Số 2 thiếu a.
+39|R(ABCDE) có A→B, B→C, CD→E. Khóa duy nhất là gì?|AD|A|BD|CD|A và D vắng ở mọi vế phải. AD sinh B rồi C rồi E, đủ và tối thiểu.
+37|Với F={A→B, AB→C}, phủ nào tương đương và tối thiểu với vế phải đơn?|A→B, A→C|A→B, B→C|AB→C|A→C, C→B|A tự sinh B nên B thừa ở vế trái AB→C. Từ A→C có thể tăng trưởng để suy lại AB→C.
+41|R(ABC) ở 1NF, A→B và B→C, không có luật độc lập nào khác. Dạng chuẩn cao nhất?|2NF|1NF|3NF|BCNF|Khóa A đơn. B không là siêu khóa, C không thuộc khóa nên B→C vi phạm 3NF.
+44|Tách R(ABC) thành AB và AC, F chỉ có B→C. Chọn kết luận đúng.|Mất thông tin và không bảo toàn B→C|Nối không mất và bảo toàn|Chỉ nối không mất|Chỉ bảo toàn|Giao A không xác định được bảng con nào. Không mảnh nào có luật không tầm thường suy ra B→C.
+46|R(ABCD) có A→B và C→D. Tổng hợp được AB và CD, cần thêm bảng khóa nào?|AC|BD|AD|BC|A,C không xuất hiện ở vế phải. AC sinh toàn bộ R, hai bảng đã có chưa chứa khóa.
 `);
 assessment('lttt',`
 3|Nguồn 9600 bit/s được mã kênh tốc độ 3/4 rồi điều chế 16 trạng thái. Số baud cần thiết là gì?|3200|2400|12 800|1800|Sau mã hóa có 12 800 bit/s. Chia 4 bit mỗi ký hiệu được 3200 baud.
