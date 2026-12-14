@@ -2,12 +2,12 @@
 
 // The diagram, assumptions and explanation stay together in each lesson.
 function networkGuide(c) {
-  return `<p class="guide">${esc(c.guide)} <a href="#${c.id}/lotrinh">Xem lộ trình và ${Object.keys(experiments(c)).length} mô phỏng</a></p>`;
+  return `<p class="guide">${esc(c.guide)} <a href="#${c.id}/lotrinh">Xem lộ trình và ${Object.keys(experiments(c)).length} ${c.id==='lsd'?'hoạt động':'mô phỏng'}</a></p>`;
 }
 function networkFlow(c,l,print) {
   const lab=experiments(c)[l.number];
   return `<div class="net-ref"><span>${esc(l.source)}</span>
-    ${lab&&!print?`<a href="#${l.key}/minhhoa">Thử mô phỏng ↓</a>`:''}</div>
+    ${lab&&!print?`<a href="#${l.key}/minhhoa">Thử ${c.id==='lsd'?'tương tác':'mô phỏng'} ↓</a>`:''}</div>
     <ol class="net-flow">${l.flow.map(([name,note])=>`<li><b>${esc(name)}</b><span>${esc(note)}</span></li>`).join('')}</ol>`;
 }
 function networkMap(c) {
@@ -48,7 +48,7 @@ function chapterRoadmap(c,goals,items) {
   return c.chapters.map((ch,i)=>{
       const lessons=c.lessons.filter(l=>l.chapter===ch);
       return `<section class="net-unit">
-        <header><div class="eyebrow">${i<7?'Chương':'Phụ lục'} ${esc(ch.title.split(' · ')[0])} &nbsp; / &nbsp; ${lessons.filter(l=>progress[l.key]).length} trên ${lessons.length} bài</div>
+        <header><div class="eyebrow">${c.id==='lsd'?(i===0||i===4?'':'Chương'):i<7?'Chương':'Phụ lục'} ${esc(ch.title.split(' · ')[0])} &nbsp; / &nbsp; ${lessons.filter(l=>progress[l.key]).length} trên ${lessons.length} bài</div>
         <h3>${esc(ch.title.split(' · ')[1])}</h3><p>${goals[i]}</p></header>
         <div>${lessons.map(l=>`<div class="net-row">
           <a href="#${l.key}"><span class="${progress[l.key]?'done':''}">${progress[l.key]?'✓':pad(l.number)}</span>${esc(l.title)}</a>

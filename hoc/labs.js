@@ -6,12 +6,12 @@ const labs = {
   trr:[13,'Đường đi ngắn nhất',graphLab],
   ttattt:[11,'Dò mẫu bằng KMP',kmpLab],
   ta2:[1,'Dựng câu theo mốc thời gian',sentenceLab],
-  lsd:[7,'Ba hội nghị dưới góc nhìn thời gian',historyLab]
 };
 function experiments(c) {
   if (c?.id==='qtm') return networkLabs;
   if (c?.id==='lttt') return signalLabs;
   if (c?.id==='csdl') return databaseLabs;
+  if (c?.id==='lsd') return historyLabs;
 }
 function mountLab(c,l) {
   const series=experiments(c);
@@ -210,14 +210,4 @@ function sentenceLab(area,out) {
   }
   area.lastElementChild.onclick=()=>{picked.length=0;for(const b of row.children)b.disabled=false;tell();};
   tell();
-}
-function historyLab(area,out) {
-  area.innerHTML='<p>Chọn một mốc, dự đoán địa điểm và nội dung rồi đối chiếu với hai mốc bên cạnh.</p>';
-  selectButtons(area,['11/1939','11/1940','05/1941'],i=>{
-    out.textContent=[
-      'Trung ương 6 · Bà Điểm, Gia Định. Bối cảnh chiến tranh thế giới mới bùng nổ. Mở đầu chuyển hướng, đặt giải phóng dân tộc lên trước.',
-      'Trung ương 7 · Đình Bảng, Bắc Ninh. Nhật đã vào Đông Dương. Tiếp tục chuyển hướng và xem xét tình hình sau khởi nghĩa Bắc Sơn.',
-      'Trung ương 8 · Pác Bó, Cao Bằng. Nguyễn Ái Quốc chủ trì. Hoàn chỉnh chuyển hướng, đặt vấn đề dân tộc trong khuôn khổ từng nước và chủ trương thành lập Việt Minh.'
-    ][i];
-  });
 }

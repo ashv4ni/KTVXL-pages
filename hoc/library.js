@@ -9,9 +9,15 @@
     ttattt: ['Thuật toán trong an toàn thông tin','Số lớn, số nguyên tố và đối sánh mẫu','Làm tay với đầu vào nhỏ, viết bất biến, rồi thử chương trình với dữ liệu biên. Phân biệt câu hỏi lý thuyết với yêu cầu lập trình.','Bài giảng 208 slide, bộ 45 bài, ghi chú KMP và Boyer–Moore. Số bài là số trong bản gửi sinh viên.'],
     qtm: ['Quản trị mạng máy tính','Từ TCP/IP đến quản trị Windows Server và Linux','Theo chân Mai từ lúc máy nhận địa chỉ đến khi lưu báo cáo trên máy chủ. Trước mỗi lần đổi thông số, hãy dự đoán kết quả rồi giải thích bằng một phép tính hoặc một quan sát.','Giáo trình Quản trị mạng máy tính 2K8 (325 trang PDF), 7 chương và 3 phụ lục. Đối chiếu slide, Lab 1–8, TH1–TH7, bài PowerShell và các dạng đề thực hành. Số trang theo trang in trong giáo trình. Phần TCP/IP bổ sung giúp đọc hiểu các bài quản trị. Các thao tác Windows theo bản 2008 và 2012 của phòng thực hành, tên menu có thể khác ở phiên bản mới.'],
     ta2: ['Tiếng Anh 2','Ngữ pháp, đọc hiểu, viết và thuyết trình','Đọc cả câu trước khi chọn. Khi chữa, giải thích bằng dấu hiệu thời gian, cấu trúc ngữ pháp hoặc dẫn chứng từ đoạn văn.','Nguồn có đề giữa kỳ dạng PDF, ảnh và kịch bản thuyết trình. Chưa có đề cương trọn kỳ hay âm thanh luyện nghe.'],
-    lsd: ['Lịch sử Đảng Cộng sản Việt Nam','Văn kiện, bối cảnh và các bước chuyển lịch sử','Đặt sự kiện trên dòng thời gian, giải thích nguyên nhân thay đổi chủ trương rồi so sánh hai mốc bằng cùng một tiêu chí.','Giáo trình 2021–2022, bài giảng 205 trang, bộ trắc nghiệm và ghi chú. Trình bày theo phạm vi bài giảng đến Đại hội XIII.'],
+    lsd: ['Lịch sử Đảng Cộng sản Việt Nam','Văn kiện, bối cảnh và các bước chuyển lịch sử','Đặt sự kiện trên dòng thời gian, giải thích nguyên nhân thay đổi chủ trương rồi so sánh hai mốc bằng cùng một tiêu chí.','GT là giáo trình 220 trang, phần Đổi mới đến Đại hội XII. BG là bài giảng 205 trang. Số trang tính từ đầu mỗi PDF, kể cả bìa. Bài 54 bổ sung Đại hội XIII theo BG tr. 201 và nghị quyết đại hội. Đã đối chiếu đề giữa kỳ, tài liệu ôn tập và bộ câu hỏi. Nhận định lịch sử được trình bày theo giáo trình. Phần tự luận I.1–III.5 bám 14 câu hỏi cuối chương, thang điểm dùng để tự luyện.'],
   };
   const refs = {
+    lsd:[['Báo Chính phủ · Các kỳ đại hội','https://baochinhphu.vn/dang-cong-san-viet-nam-qua-cac-ky-dai-hoi-102286517.htm'],
+      ['Đường lối giai đoạn 1930–1945','https://baochinhphu.vn/su-hinh-thanh-phat-trien-hoan-thien-duong-loi-chien-luoc-cach-mang-giai-phong-dan-toc-cua-dang-thoi-ky-1930-1945-102299495.htm'],
+      ['Bảo tàng Lịch sử quốc gia · Tân Trào','https://baotanglichsu.vn/vi/Articles/3097/18474/tu-loi-the-truoc-djinh-tan-trao-djen-ban-tuyen-ngon-djoc-lap.html'],
+      ['Quốc hội Việt Nam','https://baochinhphu.vn/vai-net-ve-quoc-hoi-nuoc-chxhcn-viet-nam-10271664.htm'],
+      ['Văn kiện Đại hội XI','https://baochinhphu.vn/toan-van-cac-van-kien-dai-hoi-xi-cua-dang-10267243.htm'],
+      ['Nghị quyết Đại hội XIII','https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiii-cua-dang-102288263.htm']],
     csdl:[['Database System Concepts · Mô hình ER','https://www.db-book.com/slides-dir/PDF-dir/ch6.pdf'],
       ['Database System Concepts · Quan hệ và đại số','https://www.db-book.com/slides-dir/PDF-dir/ch2.pdf'],
       ['Database System Concepts · Chuẩn hóa','https://www.db-book.com/slides-dir/PDF-dir/ch7.pdf'],
@@ -70,7 +76,7 @@
         const number = course.lessons.length+1;
         lesson = {title:content,chapter,number,key:id+'/'+number,body:[],examples:[],solutions:[],quiz:[]};
         course.lessons.push(lesson);
-      } else if ((id==='qtm'||id==='lttt'||id==='csdl') && line[0]==='@') {
+      } else if ((id==='qtm'||id==='lttt'||id==='csdl'||id==='lsd') && line[0]==='@') {
         const [source,...steps]=content.split('|');
         lesson.source=source;
         lesson.flow=steps.map(step=>step.split(' / '));
@@ -80,7 +86,7 @@
       else if (line[0]==='=') lesson.solutions.push(content);
       else if (line[0]==='*') {
         const fields=content.split('|');
-        if ((id==='qtm'||id==='lttt'||id==='csdl') && fields.length!==6) throw Error('Invalid answer fields in '+lesson.key);
+        if ((id==='qtm'||id==='lttt'||id==='csdl'||id==='lsd') && fields.length!==6) throw Error('Invalid answer fields in '+lesson.key);
         const [prompt,correct,b,c,d,reason] = fields;
         lesson.quiz.push({prompt,choices:[correct,b,c,d],reason,lesson:lesson.number,id:lesson.key+'-'+lesson.quiz.length});
       } else lesson.body.push(line);

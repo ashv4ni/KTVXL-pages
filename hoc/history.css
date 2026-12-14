@@ -1,0 +1,66 @@
+.ls-chronicle { margin-top:34px; background:var(--bg-card); border-block:1px solid var(--line-strong); padding:22px clamp(12px,3vw,40px) 30px; }
+.ls-nav { display:flex; gap:8px; align-items:center; }
+.ls-nav label { margin-right:auto; font-weight:650; }
+.ls-nav select { font:inherit; font-size:.85rem; max-width:54%; min-width:0; color:inherit; background:var(--bg-card); border:1px solid var(--line-strong); border-radius:7px; padding:9px; }
+.ls-nav button { padding:0; display:grid; place-items:center; width:42px; height:42px; flex-shrink:0; }
+.ls-nav button:disabled { opacity:.45; }
+.ls-cursor { display:flex; justify-content:center; margin:24px 0; position:relative; }
+.ls-cursor::before { content:''; height:1px; background:var(--line-strong); position:absolute; top:8px; width:100%; }
+.ls-cursor button:not([hidden]) { display:block; }
+.ls-cursor button { flex:1; border:0; background:none; color:var(--text-muted); padding:0 2px 6px; font-size:.83rem; min-width:0; z-index:1; }
+.ls-cursor button::before { content:''; display:block; width:9px; height:9px; border-radius:50%; margin:4px auto 12px; background:currentColor; box-shadow:0 0 0 4px var(--bg-card); }
+.ls-cursor button:is([aria-pressed=true],:hover) { color:var(--accent); font-weight:700; }
+.ls-cursor button[aria-pressed=true]::before { box-shadow:0 0 0 3px var(--bg-card),0 0 0 5px currentColor; }
+.ls-caption { display:grid; grid-template-columns:36% 1fr; align-items:center; }
+.ls-caption strong { display:block; font:570 clamp(2.4rem,4vw,3.8rem)/1.2 var(--display); letter-spacing:-.04em; color:var(--accent); }
+.ls-caption div+div { padding-left:clamp(14px,3vw,42px); border-left:1px solid var(--line-strong); }
+.ls-caption h3 { font:600 clamp(1.35rem,2.3vw,1.8rem)/1.24 var(--display); }
+.ls-caption p { font-size:.95rem; max-width:62ch; margin:8px 0; }
+.ls-caption a,.ls-shortcuts a { font-size:.85rem; }
+.ls-shortcuts { display:flex; gap:12px 24px; flex-wrap:wrap; margin:18px 0 30px; }
+:is(.ls-shortcuts,.ls-caption) .icon { vertical-align:middle; }
+.ls-index dl div { grid-template-columns:minmax(80px,120px) 1fr; }
+.ls-index dt { font-weight:650; color:var(--accent); }
+.ls-index p { margin:10px 0; font-size:.88rem; color:var(--text-muted); }
+.ls-atlas { display:grid; grid-template-columns:1.4fr 1fr; align-items:center; gap:18px; }
+.ls-sites { display:block; width:100%; max-width:370px; margin:auto; background:var(--bg-card); }
+.ls-sites text { font:550 14px var(--font); }
+.ls-sites :is(circle,text) { fill:currentColor; }
+.ls-sites .ls-chosen { color:var(--accent); }
+.ls-chosen text { font-weight:800; }
+.ls-chosen circle { stroke:currentColor; stroke-opacity:.16; stroke-width:8; }
+.ls-sort { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:16px 0; }
+.ls-sort button { text-align:left; line-height:1.5; min-width:0; white-space:normal; }
+.ls-sort button:disabled { color:var(--success); border-color:var(--success); background:var(--neo-green); }
+.ls-pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:14px; }
+.ls-pair > span { border-top:2px solid var(--accent); padding-top:9px; }
+.ls-pair > span+span { border-color:var(--success); }
+:is(.ls-pair,.ls-atlas) b { display:block; margin-bottom:5px; }
+.ls-line,.ls-pair a { display:block; margin-top:10px; }
+.ls-line a,.ls-pair a { color:var(--accent); display:block; padding-block:4px; font-weight:600; }
+@media(prefers-reduced-motion:no-preference){
+  .ls-caption > div,.ls-pair,.ls-chosen circle { animation:ls-rise .26s ease-out; }
+  @keyframes ls-rise { from { opacity:.4; transform:translateY(4px); } }
+}
+@media(max-width:640px){
+  .ls-nav { flex-wrap:wrap; }
+  .ls-nav select { order:1; flex-basis:100%; max-width:100%; }
+  .ls-caption,.ls-atlas,.ls-sort,.ls-pair { grid-template-columns:1fr; gap:12px; }
+  .ls-caption div+div { padding:0; border:0; }
+  .ls-index dl div { grid-template-columns:1fr; gap:2px; }
+  .ls-cursor { margin:15px 0 10px; }
+  .ls-cursor button.ls-distant:not([hidden]) { display:none; }
+  .ls-cursor button { font-size:.74rem; line-height:1.3; align-self:flex-start; }
+}
+@media print {
+  .history-course article.paper :is(p,li) { font-size:9.4pt; line-height:1.36; }
+  .history-course article.paper .print-q { margin:5pt 0; }
+  .history-course .titlepage li { line-height:1.25; font-size:9pt; margin-bottom:4pt; }
+  .history-course .ls-index dl div { font-size:9.25pt; line-height:1.32; padding:4pt 0; }
+  .history-course .ls-index p,.history-course .ls-sample { font-size:9pt; line-height:1.35; }
+  .ls-sample,.ls-places { margin:4pt 0; break-inside:avoid; }
+  .ls-places { float:right; margin-left:8pt; }
+  .ls-places figcaption { text-align:center; font-size:7pt; }
+  .ls-sites { width:60mm; }
+  .ls-sample .ls-pair { margin-bottom:2pt; }
+}

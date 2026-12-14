@@ -178,10 +178,11 @@
     const network=course.id==='qtm';
     const expanded=!!course.upgrade;
     $('#network-study').hidden=!expanded;
+    $('#study-label').textContent=course.id==='lsd'?'Lộ trình & niên biểu':'Lộ trình & mô phỏng';
     $('#network-study a').href='hoc.html#'+course.id+'/lotrinh';
     chapter.replaceChildren(new Option(network?'Tất cả chương và phụ lục':'Tất cả chương',''));
     if (expanded) for(const ch of course.chapters) chapter.add(new Option(ch.title,ch.number));
-    $('#spring-meta').innerHTML=`${icon('squares-four')}${network?'7 chương · 3 phụ lục':course.chapters.length+' chương'} <i></i>${icon('book-open-text-fill')}${course.lessons.length} bài học <i></i>${icon('cards')}${bank.length} câu hỏi`;
+    $('#spring-meta').innerHTML=`${icon('squares-four')}${network?'7 chương · 3 phụ lục':course.id==='lsd'?'3 chương · 2 phần':course.chapters.length+' chương'} <i></i>${icon('book-open-text-fill')}${course.lessons.length} bài học <i></i>${icon('cards')}${bank.length} câu hỏi`;
     const reader=read('kma_term_2_2_reader_v1');
     if (expanded && typeof reader==='object') course.upgrade(reader);
     const last=course.lessons.find(l=>l.key===(reader[course.id+'/last']||reader.last));

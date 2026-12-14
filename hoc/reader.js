@@ -67,7 +67,7 @@ function library() {
 }
 function sectionHeader(c,route) {
   return `<div class="shelf-title small"><div class="width"><div>
-    <a class="eyebrow" href="${experiments(c)&&route!=='lotrinh'?'#'+c.id+'/lotrinh':'hoc.html'}">${icon('arrow-left')} ${experiments(c)&&route!=='lotrinh'?'Lộ trình & mô phỏng':'Tất cả môn học'}</a>
+    <a class="eyebrow" href="${experiments(c)&&route!=='lotrinh'?'#'+c.id+'/lotrinh':'hoc.html'}">${icon('arrow-left')} ${experiments(c)&&route!=='lotrinh'?(c.id==='lsd'?'Lộ trình & niên biểu':'Lộ trình & mô phỏng'):'Tất cả môn học'}</a>
     <h1>${c.name}</h1><div class="meter">${completed(c)}</div></div></div></div>
     <div class="shelf-tabs"><nav aria-label="Nội dung môn học" class="width">
       ${nav(c,c.lessons.find(x=>x.key===(progress[c.id+'/last']||progress.last))?.number||1,'Bài học',Number.isInteger(+route))}
@@ -94,12 +94,12 @@ function article(c,l,print=false) {
     <div class="eyebrow">Bài ${pad(l.number)} &nbsp; / &nbsp; ${esc(l.chapter.title)}</div>
     <h2>${esc(l.title)}</h2>
     ${l.flow?networkFlow(c,l,print):''}
-    ${prose(l.body)}${c.id==='csdl'?dbIllustration(l.number,print):''}<section class="worked"><h3>Ví dụ có lời giải</h3>${prose(l.examples)}</section>
+    ${prose(l.body)}${c.id==='csdl'?dbIllustration(l.number,print):c.id==='lsd'?historyIllustration(l.number,print):''}<section class="worked"><h3>Ví dụ có lời giải</h3>${prose(l.examples)}</section>
     <section class="pitfall"><h3>${icon('lightbulb')} Điểm dễ nhầm</h3><p>${esc(l.trap)}</p></section>
     <h3>Tự làm trước khi xem lời giải</h3><p>${esc(l.task)}</p>
     <details class="answer" ${print?'open':''}><summary>Đối chiếu lời giải</summary>${prose(l.solutions)}</details>
     ${print?l.quiz.map((q,i)=>`<section class="print-q"><h3>${esc(q.prompt)}</h3><ol type="A">${q.choices.map((v,j)=>`<li>${esc(q.choices[(j+i+l.number)%4])}</li>`).join('')}</ol><p><b>Đáp án ${'ABCD'[(4-(i+l.number)%4)%4]}.</b> ${esc(q.reason)}</p></section>`).join(''):`<h3>Kiểm tra nhanh</h3>${l.quiz.map(q=>card(q,false)).join('')}`}
-    ${print?'':c.id==='qtm'?networkRelated(l):c.id==='lttt'?signalRelated(l):c.id==='csdl'?databaseRelated(l):''}
+    ${print?'':c.id==='qtm'?networkRelated(l):c.id==='lttt'?signalRelated(l):c.id==='csdl'?databaseRelated(l):c.id==='lsd'?historyRelated(l):''}
     <p class="source-line">Đối chiếu · ${esc(l.chapter.source)}</p>
   </article>`;
 }
@@ -119,7 +119,8 @@ function tasks(c,print=false) {
     <p>Làm trên giấy hoặc trong môi trường thực hành trước khi mở đáp án. Ghi lại bước đầu tiên bạn chưa tự giải thích được.</p>
     ${entries.map(([name,question,...answers],i)=>`<section class="case"><h3>${pad(i+1)} &nbsp; ${esc(name)}</h3>
       ${prose(question.split('\n'))}<details class="answer" ${print?'open':''}><summary>Xem hướng giải và cách tự chấm</summary>
-      ${answers.map(v=>v.startsWith('~')?`<pre><code>${esc(v.slice(1))}</code></pre>`:prose(v.split('\n'))).join('')}</details></section>`).join('')}
+      ${answers.map(v=>v.startsWith('~')?`<pre><code>${esc(v.slice(1))}</code></pre>`:prose(v.split('\n'))).join('')}
+      ${!print&&c.id==='lsd'?historyReviewLinks(i):''}</details></section>`).join('')}
     </div>${print?'':sources(c)}</section>`;
 }
 function fullBook(c) {
@@ -127,7 +128,7 @@ function fullBook(c) {
   <section class="titlepage"><div class="eyebrow">KTVXL &nbsp; / &nbsp; Năm 2 · Kỳ 2 &nbsp; / &nbsp; ${c.number}</div><h2>${c.name}</h2><p>${c.guide}</p>
     <ol>${c.lessons.map(l=>`<li><a href="#${l.key}">${esc(l.title)}</a></li>`).join('')}</ol></section>
     ${c.lessons.map(l=>article(c,l,true)).join('')}
-    ${c.id==='qtm'?networkPractice.map((_,i)=>networkWorkshop(i+1,true)).join('')+networkGlossary(true):c.id==='lttt'?signalReference(true):c.id==='csdl'?databaseReference(true):''}${tasks(c,true)}${printExam(c)}${sources(c)}</div>`;
+    ${c.id==='qtm'?networkPractice.map((_,i)=>networkWorkshop(i+1,true)).join('')+networkGlossary(true):c.id==='lttt'?signalReference(true):c.id==='csdl'?databaseReference(true):c.id==='lsd'?historyReference(true):''}${tasks(c,true)}${printExam(c)}${sources(c)}</div>`;
 }
 
 
@@ -212,11 +213,12 @@ function go() {
   document.body.classList.toggle('book',route==='in'&&!!c);
   document.body.classList.toggle('network',!!experiments(c));
   document.body.classList.toggle('signals',c?.id==='lttt');
+  document.body.classList.toggle('history-course',c?.id==='lsd');
   document.body.classList.toggle('database',c?.id==='csdl');
   if (!c) main.innerHTML=library();
   else {
     let section;
-    if(experiments(c) && route==='lotrinh')section=c.id==='lttt'?signalMap(c):c.id==='csdl'?databaseMap(c):networkMap(c);
+    if(experiments(c) && route==='lotrinh')section=c.id==='lttt'?signalMap(c):c.id==='csdl'?databaseMap(c):c.id==='lsd'?historyMap(c):networkMap(c);
     else if(c.id==='qtm' && route==='thuchanh') {
       const n=Number(session);
       if (Number.isInteger(n) && networkPractice[n-1]) {
@@ -233,6 +235,7 @@ function go() {
       document.title=l.title+' · '+c.name;
     }
     main.innerHTML=sectionHeader(c,route)+section;
+    if (c.id==='lsd' && route==='lotrinh') mountHistoryTimeline();
     if ($('#mark')) mountLab(c,l);
     math(main);
     const selected=$('#contents [aria-current]');
@@ -290,6 +293,7 @@ const corpus = courses.flatMap(c=>c.lessons.map(l=>({
   label:c.name,lesson:l,
   text:normalize([c.name,c.id,l.chapter.title,l.title,l.source,
     ...(c.id==='qtm'?networkTerms.filter(([,n])=>n===l.number).flat():[]),
+    ...(c.id==='lsd'?[historyLabs[l.number]?.[0],...historyMilestones.filter(([n])=>n===l.number).flat(),...historyTerms.filter(([n])=>n===l.number).flat()]:[]),
     ...(c.id==='csdl'?[databaseLabs[l.number]?.[0],...dbReference.filter(([n])=>n===l.number).flat()]:[]),...l.body,...l.examples,l.trap,l.task,...l.solutions,...l.quiz.map(q=>q.prompt)].join(' '))
 })));
 function results() {
