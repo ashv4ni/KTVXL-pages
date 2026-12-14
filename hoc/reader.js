@@ -17,6 +17,7 @@ function write(key, data) {
 let progress;
 try { progress = JSON.parse(read(storeKey)); } catch { /* Ignore damaged local data. */ }
 if (!progress || typeof progress !== 'object' || Array.isArray(progress)) progress = {};
+termCourses.qtm.upgrade(progress);
 function save() { write(storeKey,JSON.stringify(progress)); }
 function theme(dark) {
   document.body.classList.toggle('dark-mode',dark);
@@ -66,7 +67,7 @@ function library() {
 }
 function sectionHeader(c,route) {
   return `<div class="shelf-title small"><div class="width"><div>
-    <a class="eyebrow" href="hoc.html">${icon('arrow-left')} Tất cả môn học</a>
+    <a class="eyebrow" href="${c.id==='qtm'&&route!=='lotrinh'?'#qtm/lotrinh':'hoc.html'}">${icon('arrow-left')} ${c.id==='qtm'&&route!=='lotrinh'?'Lộ trình & mô phỏng':'Tất cả môn học'}</a>
     <h1>${c.name}</h1><div class="meter">${completed(c)}</div></div></div></div>
     <div class="shelf-tabs"><nav aria-label="Nội dung môn học" class="width">
       ${nav(c,c.lessons.find(x=>x.key===(progress[c.id+'/last']||progress.last))?.number||1,'Bài học',Number.isInteger(+route))}
@@ -92,22 +93,24 @@ function article(c,l,print=false) {
   return `<article class="paper" ${print?`id="${l.key}"`: ''}>
     <div class="eyebrow">Bài ${pad(l.number)} &nbsp; / &nbsp; ${esc(l.chapter.title)}</div>
     <h2>${esc(l.title)}</h2>
+    ${l.flow?networkFlow(l,print):''}
     ${prose(l.body)}<section class="worked"><h3>Ví dụ có lời giải</h3>${prose(l.examples)}</section>
     <section class="pitfall"><h3>${icon('lightbulb')} Điểm dễ nhầm</h3><p>${esc(l.trap)}</p></section>
     <h3>Tự làm trước khi xem lời giải</h3><p>${esc(l.task)}</p>
     <details class="answer" ${print?'open':''}><summary>Đối chiếu lời giải</summary>${prose(l.solutions)}</details>
     ${print?l.quiz.map((q,i)=>`<section class="print-q"><h3>${esc(q.prompt)}</h3><ol type="A">${q.choices.map((v,j)=>`<li>${esc(q.choices[(j+i+l.number)%4])}</li>`).join('')}</ol><p><b>Đáp án ${'ABCD'[(4-(i+l.number)%4)%4]}.</b> ${esc(q.reason)}</p></section>`).join(''):`<h3>Kiểm tra nhanh</h3>${l.quiz.map(q=>card(q,false)).join('')}`}
+    ${!print&&c.id==='qtm'?networkRelated(l):''}
     <p class="source-line">Đối chiếu · ${esc(l.chapter.source)}</p>
   </article>`;
 }
 function lessonPage(c,l) {
   return `<div class="width spread">${toc(c,l)}<div class="reading">
-    ${l.number===1?`<p class="guide">${esc(c.guide)} <a href="#${c.id}/${labs[c.id][0]}/minhhoa">Thử tương tác · ${labs[c.id][1]}</a></p>`:''}
+    ${c.id==='qtm'? (l.number===1?networkGuide(c):'') : l.number===1?`<p class="guide">${esc(c.guide)} <a href="#${c.id}/${labs[c.id][0]}/minhhoa">Thử tương tác · ${labs[c.id][1]}</a></p>`:''}
     ${article(c,l)}
     <div class="step"><a href="${l.number===1?'hoc.html':'#'+c.id+'/'+(l.number-1)}">${icon('arrow-left')} ${l.number===1?'Thư viện':'Bài trước'}</a>
     <button type="button" id="mark" aria-pressed="${!!progress[l.key]}">${progress[l.key]?'✓ Đã học':'Đánh dấu đã học'}</button>
     <a class="solid" href="#${c.id}/${l.number===c.lessons.length?'tuhoc':l.number+1}">${l.number===c.lessons.length?'Tổng hợp':'Bài sau'} ${icon('arrow-right')}</a></div>
-    ${sources(c)}</div></div>`;
+    ${c.id==='qtm'?'':sources(c)}</div></div>`;
 }
 function tasks(c,print=false) {
   const entries=practicum[c.id];
@@ -123,7 +126,8 @@ function fullBook(c) {
   return `<div class="reading solo"><div class="print-actions"><button type="button" class="solid" id="print">In hoặc lưu PDF</button><a href="hoc/${c.id}.pdf" download>Tải PDF ${icon('arrow-down')}</a></div>
   <section class="titlepage"><div class="eyebrow">KTVXL &nbsp; / &nbsp; Năm 2 · Kỳ 2 &nbsp; / &nbsp; ${c.number}</div><h2>${c.name}</h2><p>${c.guide}</p>
     <ol>${c.lessons.map(l=>`<li><a href="#${l.key}">${esc(l.title)}</a></li>`).join('')}</ol></section>
-    ${c.lessons.map(l=>article(c,l,true)).join('')}${tasks(c,true)}${printExam(c)}${sources(c)}</div>`;
+    ${c.lessons.map(l=>article(c,l,true)).join('')}
+    ${c.id==='qtm'?networkPractice.map((_,i)=>networkWorkshop(i+1,true)).join('')+networkGlossary(true):''}${tasks(c,true)}${printExam(c)}${sources(c)}</div>`;
 }
 
 
@@ -194,7 +198,7 @@ function submit(event) {
   window.scrollTo(0,0);
 }
 function go() {
-  const [id,slug] = location.hash.slice(1).split('/');
+  const [id,slug,session] = location.hash.slice(1).split('/');
   const c = courses.find(x=>x.id===id);
   active=c;
   const back=$('.shelf-top .back');
@@ -206,10 +210,19 @@ function go() {
   const l=c?.lessons.find(x=>x.number===Number(route))||c?.lessons[0];
   document.title=(c?c.name:'Năm 2 · Kỳ 2')+' | KTVXL';
   document.body.classList.toggle('book',route==='in'&&!!c);
+  document.body.classList.toggle('network',c?.id==='qtm');
   if (!c) main.innerHTML=library();
   else {
     let section;
-    if(route==='kiemtra')section=testPanel(c);
+    if(c.id==='qtm' && route==='lotrinh')section=networkMap(c);
+    else if(c.id==='qtm' && route==='thuchanh') {
+      const n=Number(session);
+      if (Number.isInteger(n) && networkPractice[n-1]) {
+        section='<div class="reading solo">'+networkWorkshop(n)+'</div>';
+        document.title=networkPractice[n-1].title+' · '+c.name;
+      } else section=networkMap(c);
+    }
+    else if(route==='kiemtra')section=testPanel(c);
     else if(route==='tuhoc')section=tasks(c);
     else if(route==='in')section=fullBook(c);
     else {
@@ -218,7 +231,7 @@ function go() {
       document.title=l.title+' · '+c.name;
     }
     main.innerHTML=sectionHeader(c,route)+section;
-    if ($('.worked') && route!=='in') mountLab(c,l);
+    if ($('#mark')) mountLab(c,l);
     math(main);
     const selected=$('#contents [aria-current]');
     if(selected) {
@@ -272,7 +285,8 @@ main.addEventListener('click',e=>{
 const normalize = v=>v.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('đ','d');
 const corpus = courses.flatMap(c=>c.lessons.map(l=>({
   label:c.name,lesson:l,
-  text:normalize([c.name,c.id,l.chapter.title,l.title,...l.body,...l.examples,l.trap,l.task,...l.solutions,...l.quiz.map(q=>q.prompt)].join(' '))
+  text:normalize([c.name,c.id,l.chapter.title,l.title,l.source,
+    ...(c.id==='qtm'?networkTerms.filter(([,n])=>n===l.number).flat():[]),...l.body,...l.examples,l.trap,l.task,...l.solutions,...l.quiz.map(q=>q.prompt)].join(' '))
 })));
 function results() {
   const phrase=normalize($('#search').value.trim());
@@ -289,7 +303,7 @@ $('#close').onclick=()=>$('#lookup').close();
 $('#search').oninput=results;
 $('#clear').onclick=()=>{
   if(!confirm('Xóa dấu đã học và kết quả tự kiểm tra của 8 môn trên trình duyệt này?'))return;
-  progress={};save();go();
+  progress={};termCourses.qtm.upgrade(progress);save();go();
 };
 window.addEventListener('hashchange',event=>{
   if(attempt && $('#test :checked') && !confirm('Rời đề tự kiểm tra và bỏ những đáp án chưa nộp?')) {

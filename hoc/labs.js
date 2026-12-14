@@ -7,13 +7,13 @@ const labs = {
   csdl:[9,'Tính bao đóng',closureLab],
   lttt:[10,'Lật bit và đọc hội chứng',bitLab],
   ttattt:[11,'Dò mẫu bằng KMP',kmpLab],
-  qtm:[9,'Ghép quyền Share và NTFS',shareLab],
   ta2:[1,'Dựng câu theo mốc thời gian',sentenceLab],
   lsd:[7,'Ba hội nghị dưới góc nhìn thời gian',historyLab]
 };
 function mountLab(c,l) {
-  const [number,title,init]=labs[c.id];
-  if(l.number!==number)return;
+  const item=c.id==='qtm'?networkLabs[l.number]:labs[c.id][0]===l.number?labs[c.id].slice(1):null;
+  if (!item) return;
+  const [title,init]=item;
   const lab=document.createElement('section');
   lab.id='experiment';
   lab.setAttribute('aria-label',title);

@@ -30,6 +30,7 @@
   const label = id => subjects.find(a=>a.dataset.course===id)?.textContent.trim();
   const questions = $('#spring-question');
   const filter = $('#spring-filter');
+  const chapter = $('#network-chapter');
   const index = $('#spring-index');
   const pad = n => String(n).padStart(2,'0');
   const esc = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -71,8 +72,12 @@
     }
     current=bank.find(q=>q.id===saved.last) || bank[0];
   }
+  function inChapter(q) {
+    return !chapter.value || course.lessons[q.lesson-1].chapter.number===Number(chapter.value);
+  }
   function matching() {
     return bank.filter(q=>{
+      if (!inChapter(q)) return false;
       const {picked,marked}=progress[q.id];
       switch (filter.value) {
         case 'todo': return picked===null;
@@ -94,8 +99,13 @@
       <div class="counts"><strong>${count}<small> / ${total} câu</small></strong><span>${percent}%</span></div>
       <div class="tracking"><i style="width:${100*correct/total}%"></i><i style="width:${100*wrong/total}%"></i></div>
       <div class="spring-key">${[correct,wrong,total-count].map((n,i)=>`<span>${Object.values(states)[i]} <b>${n}</b></span>`).join('')}</div>`;
-    index.innerHTML=bank.map((q,i)=>`<button type="button" data-jump="${i}" class="${status(q)}${progress[q.id].marked?' saved':''}" ${q===current?'aria-current="step"':''}
+    index.innerHTML=bank.map((q,i)=>!inChapter(q)?'':`<button type="button" data-jump="${i}" class="${status(q)}${progress[q.id].marked?' saved':''}" ${q===current?'aria-current="step"':''}
       aria-label="Câu ${i+1}, ${states[status(q)]}${progress[q.id].marked?', đã gắn sao':''}">${i+1}</button>`).join('');
+    const item=index.querySelector('[aria-current]');
+    if (item && index.scrollHeight>index.clientHeight) {
+      const top=item.getBoundingClientRect().top-index.getBoundingClientRect().top;
+      if (top<0 || top+item.offsetHeight>index.clientHeight) index.scrollTop+=top-index.clientHeight/2;
+    }
     $('#spring-reset').disabled=!count;
   }
   function render(animate=false) {
@@ -134,7 +144,7 @@
         <button type="button" data-act="prev" ${at===0?'disabled':''}>${icon('arrow-left')} Câu trước</button>
         <span>${at+1} / ${row.length}</span>
         ${at<row.length-1?`<button type="button" data-act="next">Câu sau ${icon('arrow-right')}</button>`:
-          filter.value!=='all'?'<button type="button" data-act="all">Tất cả câu</button>':
+          filter.value!=='all'||chapter.value?'<button type="button" data-act="all">Tất cả câu</button>':
           bank.some(x=>status(x)==='todo')?'<button type="button" data-act="continue">Câu chưa làm</button>':
           `<a href="hoc.html#${course.id}/kiemtra">Tự kiểm tra ${icon('arrow-right')}</a>`}
       </div>`;
@@ -165,8 +175,13 @@
     }
     $('#spring-title').textContent=title;
     $('#spring-title').classList.toggle('long',course.id==='lttt');
-    $('#spring-meta').innerHTML=`${icon('squares-four')}${course.chapters.length} chương <i></i>${icon('book-open-text-fill')}${course.lessons.length} bài học <i></i>${icon('cards')}${bank.length} câu hỏi`;
+    const network=course.id==='qtm';
+    $('#network-study').hidden=!network;
+    chapter.replaceChildren(new Option('Tất cả chương và phụ lục',''));
+    if (network) for(const ch of course.chapters) chapter.add(new Option(ch.title,ch.number));
+    $('#spring-meta').innerHTML=`${icon('squares-four')}${network?'7 chương · 3 phụ lục':course.chapters.length+' chương'} <i></i>${icon('book-open-text-fill')}${course.lessons.length} bài học <i></i>${icon('cards')}${bank.length} câu hỏi`;
     const reader=read('kma_term_2_2_reader_v1');
+    if (network && typeof reader==='object') course.upgrade(reader);
     const last=course.lessons.find(l=>l.key===(reader[course.id+'/last']||reader.last));
     const lesson=last&&!reader[last.key]?last:course.lessons.find(l=>!reader[l.key])||course.lessons[0];
     $('#read-next span').textContent=last||lesson.number>1?'Học tiếp':'Vào bài học';
@@ -193,7 +208,7 @@
     if ((label(id)?id:'csdl')!==course.id) selectCourse();
   });
   window.addEventListener('pageshow',e=>{ if (e.persisted) selectCourse(); });
-  filter.onchange=()=>show(matching()[0]);
+  chapter.onchange=filter.onchange=()=>show(matching()[0]);
   index.onclick=e=>{
     const button=e.target.closest('[data-jump]');
     if (!button) return;
@@ -205,7 +220,7 @@
     const button=e.target.closest('button');
     if (!button||button.disabled) return;
     const act=button.dataset.act;
-    if (act==='all') { filter.value='all';show(bank[0],true);return; }
+    if (act==='all') { chapter.value='';filter.value='all';show(bank[0],true);return; }
     const item=progress[current.id];
     if (act==='next'||act==='prev') {
       const matches=matching();
@@ -233,7 +248,7 @@
   $('#spring-reset').onclick=()=>{
     if (!confirm('Xóa đáp án luyện tập môn '+label(course.id)+' và giữ lại các câu gắn sao?')) return;
     for (const q of bank) Object.assign(progress[q.id],{picked:null,order:permute()});
-    filter.value='all';
+    chapter.value='';filter.value='all';
     show(bank[0],true);
   };
   function randomQuestion(pool) {
@@ -275,7 +290,7 @@
     fortune.showModal();
     goldSpray(fortune,72);
   };
-  $('#draw-question').onclick=()=>{ fortune.close(); filter.value='all'; show(lucky,true); };
+  $('#draw-question').onclick=()=>{ fortune.close(); chapter.value='';filter.value='all'; show(lucky,true); };
   for (const dialog of [archive,fortune]) dialog.onclick=e=>{
     if (e.target!==dialog) return;
     const box=dialog.getBoundingClientRect();
