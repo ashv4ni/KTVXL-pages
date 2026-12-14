@@ -865,6 +865,10 @@
     }
   }
   function getRankingSnapshot(period = "week", subject = "all") {
+    // The deployed leaderboard is available to signed-in learners only.
+    if (config.rankingRequiresLogin && !authenticated) {
+      return { remote: true, requiresLogin: true, rows: [], me: null };
+    }
     const key = period + "|" + subject;
     if (
       (!rankingCache.has(key) ||

@@ -183,6 +183,7 @@
       .forEach((btn) =>
         btn.setAttribute("aria-pressed", String(btn.dataset.period === period)),
       );
+    dialog.querySelector(".lb-filter-bar").hidden = !!data.requiresLogin;
     podium.hidden = !data.rows.length;
     for (const index of [1, 0, 2]) {
       const member = data.rows[index],
@@ -223,7 +224,9 @@
         el(
           "li",
           "lb-empty",
-          data.localOnly
+          data.requiresLogin
+            ? "Đăng nhập để xem bảng xếp hạng của các môn trong thư mục Môn cũ."
+            : data.localOnly
             ? "Bảng xếp hạng thật chỉ hiển thị trên trang chính."
             : data.loading
               ? "Đang tải bảng xếp hạng…"
@@ -237,7 +240,7 @@
       const copy = el("div", "lb-personal-copy");
       copy.append(
         el("strong", "", data.localOnly
-          ? "Bản thử trên máy" : "Đăng nhập để có tên trên bảng"),
+          ? "Bản thử trên máy" : data.requiresLogin ? "Thời gian học của bạn" : "Đăng nhập để có tên trên bảng"),
         el("p", "", data.localOnly
           ? "Tiến trình học thử chỉ lưu trong trình duyệt này."
           : "Hạng của bạn sẽ hiện ở đây."),
@@ -279,6 +282,10 @@
       ? "Đang ghi nhận…"
       : "Thử hoàn thành phiên 25 phút";
     if (teaser) {
+      if (data.requiresLogin) {
+        teaser.textContent = "Đăng nhập để xem thứ hạng hôm nay.";
+        return;
+      }
       const top = L.build(
         api().getRankingSnapshot("today", "all"),
         "today",
@@ -439,12 +446,13 @@
       ),
     );
     document.querySelector("#tab-schedule .schedule-hero").after(promo);
+    document.getElementById("btn-tab-schedule")?.addEventListener("click", render);
     render();
     if (new URLSearchParams(location.search).get("panel") === "leaderboard")
       open(trigger);
   }
   const refreshVisible = () => {
-    if (dialog?.open) render();
+    if (dialog?.open || document.querySelector("#tab-schedule.active")) render();
   };
   window.addEventListener("kma:cloud-updated", refreshVisible);
   window.addEventListener("kma:ranking-updated", refreshVisible);
