@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Năm 2 · Kỳ 2 | KTVXL</title>
   <meta name="description" content="Học theo chương, giải ví dụ và tự kiểm tra tám môn học kỳ 2 năm hai tại KMA.">
-  <link rel="icon" href="assets/book.svg">
+  <link rel="icon" href="assets/xuan.svg">
   <link rel="stylesheet" href="vendor/fonts/be-vietnam-pro.css?v=64620ee3a752">
   <link rel="stylesheet" href="vendor/fonts/study-type.css?v=1d5913ac97c5">
   <link rel="stylesheet" href="vendor/katex/katex.min.css?v=505d5f829022">
-  <link rel="stylesheet" href="workspace.css?v=2e953ca60393">
+  <link rel="stylesheet" href="workspace.css?v=9381e6fc7f36">
   <link rel="stylesheet" href="hoc/reader.css?v=c85f0501c52b">
   <script defer src="vendor/katex/katex.min.js?v=dc84b296ec3e"></script>
   <script defer src="vendor/katex/auto-render.min.js?v=9cb8dacfc086"></script>
@@ -25,24 +25,26 @@
   <script defer src="hoc/assessment.js?v=674a380349b7"></script>
   <script defer src="hoc/practicum.js?v=9254299c021d"></script>
   <script defer src="hoc/labs.js?v=affa515a7d9e"></script>
-  <script defer src="hoc/reader.js?v=e596928d554d"></script>
+  <script defer src="hoc/reader.js?v=5c82eeea1de9"></script>
+  <meta name="theme-color" content="#9d111e">
+  <link rel="stylesheet" href="tet.css?v=5b56f982590f">
 </head>
 <body class="term">
   <a class="skip-link" href="#content">Đến nội dung</a>
   <header class="shelf-top">
     <div class="width">
-      <a href="index.html" class="workspace-brand" aria-label="KTVXL · Kho ôn tập">
-        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#book-open-text-fill"/></svg></span>
+      <a href="index.html" class="workspace-brand" aria-label="KTVXL · Trang chủ">
+        <img class="brand-mark" src="assets/xuan.svg" alt="" width="44" height="44">
         <span class="brand-name"><strong>KTVXL</strong><small>Ôn luyện KMA</small></span>
       </a>
-      <a class="back" href="index.html">Kho ôn tập</a>
-      <a class="here" href="hoc.html">Năm 2 · Kỳ 2</a>
+      <a class="back" href="index.html">Trang chủ</a>
+      <a class="here" href="hoc.html">Thư viện</a>
       <button type="button" id="find" aria-label="Tìm bài trong 8 môn"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#magnifying-glass"/></svg><span>Tìm bài</span></button>
       <button type="button" id="theme" aria-label="Đổi giao diện sáng tối"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#moon"/></svg></button>
     </div>
   </header>
   <main id="content" tabindex="-1"><noscript>Bật JavaScript để đọc bài và làm bài tập.</noscript></main>
-  <footer class="width"><span id="storage">Dấu hoàn thành và kết quả ôn tập chỉ lưu trên trình duyệt này.</span><button id="clear" type="button">Xóa tiến độ kỳ này</button></footer>
+  <footer class="width"><span id="storage">Dấu hoàn thành và kết quả ôn tập chỉ lưu trên trình duyệt này.</span><button id="clear" type="button">Xóa tiến độ đọc và tự kiểm tra</button></footer>
   <dialog id="lookup" aria-labelledby="lookup-name">
     <div class="search-head"><strong id="lookup-name">Tìm trong học kỳ</strong><button type="button" id="close">Đóng</button></div>
     <input id="search" aria-label="Tìm theo môn, chủ đề, nội dung" placeholder="Thử “bao đóng”, “Huffman”, “hội nghị”…" type="search" autocomplete="off">

@@ -53,21 +53,14 @@ function mix(data) {
 function library() {
   const all = courses.flatMap(c=>c.lessons);
   const last = all.find(l=>l.key===progress.last);
-  return `<div class="shelf-title"><div class="width"><div><div class="eyebrow">Thư viện môn học &nbsp; / &nbsp; Năm thứ hai</div>
+  return `<div class="shelf-title"><div class="width"><div><div class="eyebrow">Năm thứ hai · Xuân Đinh Mùi 2027</div>
     <h1>Học kỳ hai</h1><p>8 môn học &nbsp;·&nbsp; ${all.length} bài &nbsp;·&nbsp; ${courses.reduce((n,c)=>n+allQuiz(c).length+c.assessment.length,0)} câu trắc nghiệm</p>
     ${last?`<a class="solid resume" href="#${last.key}">Học tiếp &nbsp; ${esc(last.title)} ${icon('arrow-right')}</a>`:''}</div>
-    <svg class="books" viewBox="0 0 390 185" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
-      <defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="4"><path d="M0 1h5" stroke-width=".5"/></pattern>
-      <g id="vol"><path d="M0 0 134-45 270-9 134 39Z" fill="var(--paper)"/><path d="M0 0 Q-9 11 0 22L134 62 270 14Q262 3 270-9L134 39Z" fill="var(--paper)"/>
-      <path d="M134 39Q126 50 134 62M0 3l133 39M0 18l133 40M24 7q-6 10 0 22m4-21q-6 10 0 22M111 32q-6 10 0 23m4-22q-6 10 0 23"/>
-      <path d="M134 39 270-9Q262 3 270 14L134 62Q126 50 134 39Z" fill="url(#hatch)"/></g></defs>
-      <g stroke-width="1.6"><use href="#vol" transform="translate(50 114)"/><use href="#vol" transform="translate(67 85)"/><use href="#vol" transform="translate(45 57)"/></g>
-      <path d="m112 56 64-20 72 18-66 22zM126 56l50-16 57 14-51 17z"/><path d="m258 70 18-7 2 46-11-6-10 14z" fill="#d95733" stroke="none"/>
-    </svg></div></div>
+    </div></div>
     <section class="width catalog"><h2>Chọn môn học</h2><div class="course-list">
     ${courses.map(c=>`<a href="#${c.id}/1"><span class="number">${c.number}</span><div><h3>${c.name}</h3><p>${c.tags}</p>
     <div class="meter">${completed(c)}</div></div>${icon('arrow-right')}</a>`).join('')}</div>
-    <details class="archive"><summary>${icon('cards')} Kho ôn tập · 4 môn</summary><div>
+    <details class="archive"><summary>${icon('cards')} Môn cũ · 4 môn</summary><div>
       ${Object.entries({ktvxl:'Kỹ thuật Vi xử lý',tthcm:'Tư tưởng Hồ Chí Minh',vldc:'Vật lý đại cương',xstk:'Xác suất thống kê'}).map(([id,n])=>`<a href="index.html?mon=${id}">${n} ${icon('arrow-up-right')}</a>`).join('')}</div>
     </details></section>`;
 }
@@ -76,7 +69,7 @@ function sectionHeader(c,route) {
     <a class="eyebrow" href="hoc.html">${icon('arrow-left')} Tất cả môn học</a>
     <h1>${c.name}</h1><div class="meter">${completed(c)}</div></div></div></div>
     <div class="shelf-tabs"><nav aria-label="Nội dung môn học" class="width">
-      ${nav(c,c.lessons.find(x=>x.key===progress.last)?.number||1,'Bài học',Number.isInteger(+route))}
+      ${nav(c,c.lessons.find(x=>x.key===(progress[c.id+'/last']||progress.last))?.number||1,'Bài học',Number.isInteger(+route))}
       ${nav(c,'tuhoc','Bài tổng hợp',route==='tuhoc')}
       ${nav(c,'kiemtra','Tự kiểm tra',route==='kiemtra')}
       ${nav(c,'in','Bản in',route==='in')}
@@ -204,6 +197,10 @@ function go() {
   const [id,slug] = location.hash.slice(1).split('/');
   const c = courses.find(x=>x.id===id);
   active=c;
+  const back=$('.shelf-top .back');
+  const onHome=['csdl','qtm','lsd','lttt'].includes(c?.id);
+  back.href=onHome?'index.html?mon='+c.id:'index.html';
+  back.textContent=onHome?'Luyện tập':'Trang chủ';
   attempt=null;
   const route = slug || '1';
   const l=c?.lessons.find(x=>x.number===Number(route))||c?.lessons[0];
@@ -216,7 +213,7 @@ function go() {
     else if(route==='tuhoc')section=tasks(c);
     else if(route==='in')section=fullBook(c);
     else {
-      progress.last=l.key;save();
+      progress.last=l.key;progress[c.id+'/last']=l.key;save();
       section=lessonPage(c,l);
       document.title=l.title+' · '+c.name;
     }

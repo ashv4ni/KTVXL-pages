@@ -208,6 +208,9 @@
     const search = document.getElementById('search-input');
     if (search) search.value = '';
     document.querySelectorAll('[data-status]').forEach(btn => btn.classList.toggle('active', btn.dataset.status === 'ALL'));
+    const url = new URL(location.href);
+    url.searchParams.set('mon', subject);
+    if (location.protocol !== 'file:') history.replaceState(history.state, '', url);
     loadSubjectData(subject);
     practiceDisplayLimit = 100;
     renderPracticeQuestions();

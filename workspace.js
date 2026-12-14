@@ -4,16 +4,14 @@
   // Native motion studies inspired by https://reactbits.dev/get-started/index.
   // Keep DOM text, keyboard controls, and cloud listeners independent of animations.
   const covers = {
-    ktvxl: ['Kỹ thuật Vi xử lý', 'processor'],
-    tthcm: ['Tư tưởng Hồ Chí Minh', 'history'],
-    vldc: ['Vật lý đại cương', 'physics'],
-    xstk: ['Xác suất thống kê', 'statistics'],
+    ktvxl: 'Kỹ thuật Vi xử lý',
+    tthcm: 'Tư tưởng Hồ Chí Minh',
+    vldc: 'Vật lý đại cương',
+    xstk: 'Xác suất thống kê',
   };
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const header = document.querySelector('.app-header');
-  const photograph = document.getElementById('course-photograph');
-  const band = document.querySelector('.course-band');
   const title = document.getElementById('course-title');
   const easing = 'cubic-bezier(.16,.82,.27,1)';
   const play = (element, frames, duration, delay = 0) => {
@@ -55,30 +53,9 @@
   selectionTrack(document.querySelector('.nav-tabs'), true);
   selectionTrack(document.getElementById('subject-switcher'), false);
 
-  let revision = 0;
-  async function showPlate(name, request) {
-    const path = 'assets/plate-' + name + '.webp';
-    const previous = photograph.lastElementChild;
-    if (previous.getAttribute('src') === path) return;
-    const plate = new Image();
-    plate.className = 'course-image';
-    plate.alt = '';
-    plate.src = path;
-    try { await plate.decode(); } catch { return; }
-    if (request !== revision) return;
-    photograph.replaceChildren(previous, plate);
-    const enter = play(plate, [
-      { opacity: 0, transform: 'translateX(30px) scale(.97)', clipPath: 'inset(0 0 0 85%)' },
-      { opacity: 1, transform: 'none', clipPath: 'inset(0)' }
-    ], 680);
-    play(previous, [{ opacity: 1 }, { opacity: 0 }], 290);
-    if (enter) await enter.finished.catch(() => {});
-    previous.remove();
-  }
-
   // Split Text and Blur Text. Split whole words to preserve Vietnamese diacritics.
   window.addEventListener('kma:study-subject', ({ detail: { subject } }) => {
-    const [label, image] = covers[subject];
+    const label = covers[subject];
     title.setAttribute('aria-label', label);
     title.replaceChildren();
     label.split(' ').forEach((word, i) => {
@@ -94,58 +71,7 @@
     document.getElementById('course-question-count').textContent = document.querySelector('#btn-subj-' + subject + ' .subject-count').textContent + ' hỏi';
     document.getElementById('course-exam-time').textContent = 'Thi thử ' + window.KMA_EXAMS.subjects[subject].minutes + ' phút';
     play(document.querySelector('.course-catalog'), [{ opacity: .35, translate: '0 6px' }, { opacity: 1, translate: 'none' }], 370, 105);
-    showPlate(image, ++revision);
   });
-
-  // Dot Grid. Only draw while the pointer is moving or its wake is settling.
-  const canvas = document.getElementById('course-grid');
-  const context = canvas.getContext('2d');
-  let point, frame, width, height;
-  function draw(now) {
-    frame = 0;
-    context.clearRect(0, 0, width, height);
-    if (!point || motion.matches || !fine.matches) return;
-    const age = Math.max(0, now - point.time) / 850;
-    if (age >= 1) return;
-    const step = 17;
-    const radius = 170;
-    const power = (1 - age) ** 2;
-    const dark = document.body.classList.contains('dark-mode');
-    context.fillStyle = dark ? '#94c4ff' : '#174cd1';
-    for (let x = Math.floor((point.x - radius) / step) * step; x < point.x + radius; x += step) {
-      for (let y = Math.floor((point.y - radius) / step) * step; y < point.y + radius; y += step) {
-        const dx = x - point.x, dy = y - point.y;
-        const d = Math.hypot(dx, dy);
-        if (d > radius) continue;
-        const strength = (1 - d / radius) * power;
-        const offset = Math.cos(d * .038 - age * 8) * strength * .26;
-        context.globalAlpha = strength * .44;
-        context.beginPath();
-        context.arc(x + dx * offset, y + dy * offset, .8 + strength * 1.3, 0, Math.PI * 2);
-        context.fill();
-      }
-    }
-    frame = requestAnimationFrame(draw);
-  }
-  if (context) {
-    new ResizeObserver(() => {
-      const ratio = Math.min(devicePixelRatio, 2);
-      width = canvas.clientWidth;
-      height = canvas.clientHeight;
-      canvas.width = width * ratio;
-      canvas.height = height * ratio;
-      context.scale(ratio, ratio);
-    }).observe(canvas);
-    band.addEventListener('pointermove', event => {
-      if (motion.matches || !fine.matches || !width || event.pointerType === 'touch') return;
-      const bounds = canvas.getBoundingClientRect();
-      point = { x: event.clientX - bounds.left, y: event.clientY - bounds.top, time: performance.now() };
-      if (!frame) frame = requestAnimationFrame(draw);
-      const x = point.x / width - .5, y = point.y / height - .5;
-      photograph.style.transform = `perspective(950px) translate3d(${x * 14}px,${y * 9}px,0) rotateX(${-y * 5}deg) rotateY(${x * 6}deg)`;
-    });
-    band.addEventListener('pointerleave', () => photograph.style.removeProperty('transform'));
-  }
 
   // Animated List. Observe new cards once and disconnect old batches on filter changes.
   const entrance = new IntersectionObserver(entries => {

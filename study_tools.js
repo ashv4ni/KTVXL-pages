@@ -14,7 +14,7 @@
   let draggedPointer = null;
   let handledTouch = null;
   let mobile = mobileQuery.matches;
-  let desktopCollapsed = false;
+  let desktopCollapsed = document.documentElement.classList.contains('spring-home');
   let mobileCollapsed = true;
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE));

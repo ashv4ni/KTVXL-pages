@@ -399,7 +399,9 @@
     heading(
       "MỘT TÀI KHOẢN · MỌI THIẾT BỊ",
       answerRequested ? "Đăng nhập để bảo vệ tiến trình" : "Góc học đi cùng bạn",
-      "Đăng nhập Google để chọn đáp án và lưu tiến trình theo tài khoản trên máy tính hoặc điện thoại.",
+      document.documentElement.classList.contains("spring-home")
+        ? "Đăng nhập Google để đồng bộ thư mục Môn cũ. Tiến độ học kỳ này lưu trên trình duyệt."
+        : "Đăng nhập Google để chọn đáp án và lưu tiến trình theo tài khoản trên máy tính hoặc điện thoại.",
     );
     const list = el("ul", "sync-benefits");
     for (const text of [
@@ -415,7 +417,10 @@
       async () => {
         login.disabled = true;
         try {
-          const redirect = new URL(location.pathname, location.origin).href;
+          const redirect = new URL("./", location.href).href;
+          try {
+            sessionStorage.setItem("kma_signin_course", new URLSearchParams(location.search).get("mon") || "csdl");
+          } catch { /* Sign-in can return to the default course. */ }
           const { error: failure } = await client.auth.signInWithOAuth({
             provider: "google",
             options: {

@@ -3,14 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KTVXL · Ôn luyện KMA</title>
-  <meta name="description" content="Luyện tập theo đề KMA và ôn kiến thức Vi xử lý, Tư tưởng Hồ Chí Minh, Vật lý đại cương và Xác suất thống kê.">
+  <script>
+    // Deep links to the original four banks keep their exam and cloud workspace.
+    (() => {
+      const route = new URLSearchParams(location.search);
+      // Google returns to the site's registered root. Resume only a known course.
+      if (route.has('code') && !route.has('mon')) {
+        try {
+          const resume = sessionStorage.getItem('kma_signin_course');
+          sessionStorage.removeItem('kma_signin_course');
+          if (['ktvxl','tthcm','vldc','xstk','csdl','qtm','lsd','lttt'].includes(resume)) {
+            route.set('mon',resume);
+            history.replaceState(history.state,'','?'+route+location.hash);
+          }
+        } catch { /* Continue sign-in at the default subject if storage is blocked. */ }
+      }
+      if (!['ktvxl','tthcm','vldc','xstk'].includes(route.get('mon')) &&
+          !route.has('diagram') && route.get('preview') !== 'allhallows') {
+        document.documentElement.classList.add('spring-home');
+      }
+    })();
+  </script>
+  <link rel="preload" as="image" href="assets/dinh-mui-2027.webp">
+  <title>KTVXL · Xuân Đinh Mùi 2027</title>
+  <meta name="description" content="Học và tự kiểm tra Lý thuyết CSDL, Mạng máy tính, Lịch sử Đảng và Cơ sở lý thuyết truyền tin. Mở thư viện để xem các môn khác.">
   <link rel="stylesheet" href="vendor/fonts/be-vietnam-pro.css?v=64620ee3a752">
 
   <link rel="stylesheet" href="vendor/fonts/study-type.css?v=1d5913ac97c5">
   <link rel="stylesheet" href="chapter_diagrams.css?v=b00efd3cfd30">
 
-  <link rel="icon" href="assets/book.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/xuan.svg" type="image/svg+xml">
   
   <link rel="stylesheet" href="study_music.css?v=2f9e07c2fda1">
   <link rel="stylesheet" href="stress_dice.css?v=d925212b1781">
@@ -36,23 +58,31 @@
   <script src="study_streak.js?v=e14cbe37d87d"></script>
   <script src="avatar_rings.js?v=9bdf602ef396"></script>
   <script src="account_policy.js?v=5aab8608f629"></script>
-  <script src="cloud_account.js?v=ad07309fc00a"></script>
+  <script src="cloud_account.js?v=9afe9802229f"></script>
   <script src="leaderboard_model.js?v=575a9a2e8b35"></script>
   <script src="leaderboard.js?v=d784725b4e5a"></script>
 <link rel="stylesheet" href="study_activity.css?v=db1d87ca1281">
   <link rel="stylesheet" href="study_garden.css?v=cd7c70438900">
   <link rel="stylesheet" href="study_together.css?v=e8ba2ec8367e">
 
-  <link rel="stylesheet" href="workspace.css?v=2e953ca60393">
+  <link rel="stylesheet" href="workspace.css?v=9381e6fc7f36">
+  <meta name="theme-color" content="#9d111e">
+  <link rel="stylesheet" href="tet.css?v=5b56f982590f">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Đến nội dung học</a>
   <header class="app-header">
     <div class="header-container">
-      <a class="workspace-brand" href="#main-content">
-        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#book-open-text-fill"/></svg></span>
+      <a class="workspace-brand" href="index.html" aria-label="KTVXL · Trang chủ">
+        <img class="brand-mark" src="assets/xuan.svg" alt="" width="44" height="44">
         <span class="brand-name"><strong id="app-brand-badge">KTVXL</strong><small>Ôn luyện KMA</small></span>
       </a>
+      <nav class="home-only spring-nav" aria-label="Khu vực học">
+        <a href="#luyen-tap" aria-current="page">Luyện tập</a>
+        <a data-reader="lesson" href="hoc.html#csdl/1">Bài học</a>
+        <a data-reader="kiemtra" href="hoc.html#csdl/kiemtra">Tự kiểm tra</a>
+        <a href="hoc.html">Thư viện</a>
+      </nav>
       <nav class="nav-tabs" aria-label="Khu vực học">
           <button type="button" class="nav-tab-btn active" id="btn-tab-practice" data-tab="tab-practice" aria-controls="tab-practice" aria-current="page">Luyện tập</button>
           <button type="button" class="nav-tab-btn" id="btn-tab-exam" data-tab="tab-exam" aria-controls="tab-exam">Thi thử</button>
@@ -62,6 +92,10 @@
           <button type="button" class="nav-tab-btn" id="btn-tab-visualize" data-tab="tab-visualize" aria-controls="tab-visualize" hidden>Mô phỏng</button>
       </nav>
       <div class="header-utility-group" id="header-utilities">
+        <button type="button" class="home-only" id="pick-fortune" aria-haspopup="dialog" aria-controls="fortune" aria-label="Hái lộc đầu xuân" title="Hái lộc đầu xuân">
+          <svg width="24" height="26" viewBox="0 0 28 29" aria-hidden="true"><g transform="rotate(-13 13 15)"><rect x="4" y="4" width="17" height="23" rx="3" fill="#c81621"/><path d="M4 8q8 9 17 0" stroke="#ffda80" stroke-width="1.4" fill="none"/><circle cx="12.5" cy="12" r="3" fill="#ffcd56"/><path d="M8 23h9" stroke="#ffcd56"/></g><path d="M23 1q0 4 5 5-5 1-5 5-1-4-5-5 4-1 5-5" fill="#dc8c18"/></svg>
+          <span>Hái lộc</span>
+        </button>
         <button type="button" id="btn-site-updates" class="neo-btn neo-btn-sm neo-btn-white site-updates-trigger" aria-haspopup="dialog" aria-controls="site-updates-dialog" aria-expanded="false" aria-label="Cập nhật" title="Cập nhật">
           <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#bell"/></svg>
           <span id="site-updates-count" class="site-updates-count" hidden>0</span>
@@ -74,6 +108,7 @@
   </header>
   <div class="workspace-frame">
     <main class="main-content" id="main-content" tabindex="-1">
+    <p class="spring-width" id="load-failure" role="alert" hidden>Một phần học liệu chưa tải được. Kiểm tra kết nối rồi <a href="">tải lại trang</a>.</p>
     <div class="exam-alert-ticker" id="global-exam-ticker" hidden>
       <div class="ticker-content">
         <span class="ticker-badge">Lịch thi</span>
@@ -82,13 +117,98 @@
       </div>
     </div>
 
+    <div id="spring-desk" class="home-only">
+      <section class="spring-banner" aria-labelledby="spring-title">
+        <div class="banner-words">
+          <div class="festival">Xuân Đinh Mùi <span>2027</span></div>
+          <h1 id="spring-title">Lý thuyết CSDL</h1>
+          <div id="spring-meta"></div>
+          <div class="banner-links">
+            <a id="read-next" href="hoc.html#csdl/1"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#book-open-text-fill"/></svg><span>Vào bài học</span></a>
+            <a data-reader="kiemtra" href="hoc.html#csdl/kiemtra">Tự kiểm tra <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-up-right"/></svg></a>
+          </div>
+        </div>
+        <div class="blossoms" aria-hidden="true"></div>
+      </section>
+
+      <div class="spring-width">
+        <nav class="spring-subjects" aria-label="Chọn môn học">
+          <a data-course="csdl" href="index.html?mon=csdl" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/><path d="M3.5 5.5v13c0 4.6 17 4.6 17 0v-13m-17 6.4c0 4.6 17 4.6 17 0"/></svg>
+            <span>Lý thuyết CSDL</span>
+          </a>
+          <a data-course="qtm" href="index.html?mon=qtm">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="6" rx="1.3"/><rect x="1.5" y="16" width="7" height="6" rx="1.3"/><rect x="15.5" y="16" width="7" height="6" rx="1.3"/><path d="M12 8v4M5 16v-4h14v4"/></svg>
+            <span>Mạng máy tính</span>
+          </a>
+          <a data-course="lsd" href="index.html?mon=lsd">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V3m0 1C10-1 13 8 21 3v12c-8 5-11-4-17 1"/><path fill="currentColor" stroke="none" d="m12 6.6 1 2.4 2.6.2-2 1.7.6 2.5-2.2-1.3-2.2 1.3.6-2.5-2-1.7L11 9z"/></svg>
+            <span>Lịch sử Đảng</span>
+          </a>
+          <a data-course="lttt" href="index.html?mon=lttt">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4M6 6v12M10 2v20M14 7v10M18 4v16M22 9v6"/></svg>
+            <span>Cơ sở lý thuyết truyền tin</span>
+          </a>
+          <button type="button" id="open-archive" aria-haspopup="dialog" aria-controls="archive-dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V6a2 2 0 0 1 2-2h5l3 3h6q2 0 2 2v1M4 20l-2-9h20l-2 9z"/></svg>
+            Môn cũ <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#caret-down"/></svg>
+          </button>
+        </nav>
+        <div class="practice-row" id="luyen-tap">
+          <h2>Luyện tập</h2>
+          <div class="practice-controls">
+            <label class="spring-filter"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#sliders-horizontal"/></svg>
+              <select id="spring-filter" aria-label="Lọc câu hỏi">
+                <option value="all">Tất cả câu hỏi</option><option value="todo">Chưa làm</option><option value="miss">Làm sai</option><option value="marked">Đã gắn sao</option>
+              </select>
+              <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#caret-down"/></svg>
+            </label>
+            <button id="spring-shuffle" type="button" title="Chọn ngẫu nhiên một câu trong bộ lọc">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c7 0 7 12 14 12h2m-3-3 3 3-3 3M3 18h2q3 0 5-3m4-6q2-3 5-3h2m-3-3 3 3-3 3"/></svg>
+              <span>Ngẫu nhiên</span>
+            </button>
+          </div>
+        </div>
+        <div class="spring-layout">
+          <section class="spring-question" id="spring-question" tabindex="-1" aria-label="Câu hỏi"></section>
+          <aside class="spring-progress" aria-labelledby="progress-heading">
+            <h3 id="progress-heading">Tiến độ luyện tập</h3>
+            <div id="spring-stats" aria-live="polite"></div>
+            <div id="spring-index" role="group" aria-label="Chuyển đến câu hỏi"></div>
+            <div class="progress-links">
+              <button id="spring-reset" type="button"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-counter-clockwise"/></svg>Làm lại</button>
+              <a data-reader="tuhoc" href="hoc.html#csdl/tuhoc">Bài tổng hợp <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-up-right"/></svg></a>
+            </div>
+            <small id="spring-storage">Tiến độ môn này lưu trên trình duyệt này.</small>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="spring-dialog" id="archive-dialog" aria-labelledby="archive-heading">
+      <form method="dialog"><button aria-label="Đóng thư mục">×</button></form>
+      <div class="festival">Kho ôn tập</div>
+      <h2 id="archive-heading">Môn cũ</h2>
+      <a href="index.html?mon=ktvxl"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#cpu"/></svg>Kỹ thuật Vi xử lý</a>
+      <a href="index.html?mon=tthcm"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#bank"/></svg>Tư tưởng Hồ Chí Minh</a>
+      <a href="index.html?mon=vldc"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#atom"/></svg>Vật lý đại cương</a>
+      <a href="index.html?mon=xstk"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#chart-line-up"/></svg>Xác suất thống kê</a>
+    </dialog>
+    <dialog class="spring-dialog" id="fortune" aria-labelledby="fortune-title">
+      <form method="dialog"><button aria-label="Đóng lời chúc">×</button></form>
+      <div class="festival">Đinh Mùi 2027</div>
+      <h2 id="fortune-title"></h2>
+      <p id="wish"></p>
+      <button type="button" id="draw-question"></button>
+    </dialog>
+
     <div class="course-band">
       <div class="course-inner">
-        <canvas id="course-grid" aria-hidden="true"></canvas>
         <div class="term-folders" aria-label="Thư mục môn học" role="group">
+          <a href="index.html"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-left"/></svg>Trang chủ</a>
           <button type="button" id="legacy-folder" aria-controls="subject-switcher" aria-expanded="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></svg>
-            Kho ôn tập <small>4 môn</small><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#caret-down"/></svg>
+            Môn cũ <small>4 môn</small><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#caret-down"/></svg>
           </button>
           <a href="hoc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></svg>Năm 2 · Kỳ 2 <small>8 môn</small><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-up-right"/></svg></a>
         </div>
@@ -98,8 +218,9 @@
         <button type="button" class="subject-toggle-btn" data-subject="vldc" id="btn-subj-vldc" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#atom"/></svg><span class="subject-copy"><strong>Vật lý đại cương</strong><small class="subject-count">96 câu</small></span></button>
         <button type="button" class="subject-toggle-btn" data-subject="xstk" id="btn-subj-xstk" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#chart-line-up"/></svg><span class="subject-copy"><strong>Xác suất thống kê</strong><small class="subject-count">139 câu</small></span></button>
       </div>
-        <section class="course-cover" aria-labelledby="course-title">
+        <section class="spring-banner course-cover" aria-labelledby="course-title">
           <div class="course-copy">
+            <div class="festival">Xuân Đinh Mùi <span>2027</span></div>
             <h1 id="course-title">Kỹ thuật Vi xử lý</h1>
             <div class="course-catalog">
               <span><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#cards"/></svg><span id="course-question-count">1.264 câu hỏi</span></span>
@@ -110,9 +231,7 @@
               <button type="button" class="neo-btn cover-secondary" data-open-tab="exam">Chọn đề thi <svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#arrow-up-right"/></svg></button>
             </div>
           </div>
-          <div class="course-photograph" id="course-photograph" aria-hidden="true">
-            <img class="course-image" src="assets/plate-processor.webp" alt="" width="1774" height="887" fetchpriority="high" decoding="async">
-          </div>
+          <div class="blossoms" aria-hidden="true"></div>
         </section>
       </div>
     </div>
@@ -1681,6 +1800,7 @@
     <div class="side-drawer-body">
       <!-- 1. Pomodoro Section -->
       <div id="side-tab-pomo" class="side-tab-content active">
+        <p class="home-only time-note">Đồng hồ và bảng xếp hạng áp dụng cho <button type="button" id="clock-archive">4 môn cũ</button>. Các môn học kỳ này lưu tiến độ trên trình duyệt.</p>
         <div class="pomo-display-box auto-study-display">
           <span class="auto-study-status" data-study-activity-status data-active="false" tabindex="0">Nghỉ ngơi</span>
           <div class="pomo-timer-digits" id="drawer-pomo-digits" aria-label="Thời gian lượt học">00:00</div>
@@ -1849,36 +1969,61 @@
   </dialog>
 
   <!-- Scripts -->
-  <script src="data.js?v=3886b358b125"></script>
-  <script src="tthcm_data.js?v=6591eee61de3"></script>
-  <script src="tthcm_knowledge_data.js?v=cc49c9613640"></script>
-  <script src="vldc_data.js?v=4ed9af06f82d"></script>
-  <script src="vldc_knowledge_data.js?v=1aa70d2ca5a4"></script>
-  <script src="vldc_simulations.js?v=581cb4af261d"></script>
-  <script src="xstk_data.js?v=da718afd0652"></script>
-  <script src="xstk_knowledge_data.js?v=e1ae9e5b3de0"></script>
-  <script src="xstk_simulations.js?v=caa7fe353931"></script>
-  <script src="exam_config.js?v=feb3f81d5181"></script>
-  <script src="chapter_diagram_data.js?v=e88e18e56c1e"></script>
-  <script src="subject_diagram_data.js?v=f058cb1ef353"></script>
-  <script src="diagram_knowledge.js?v=543309e08f0a"></script>
-  <script src="diagram_geometry.js?v=739672278b1f"></script>
-  <script src="chapter_diagrams.js?v=5eabb7ab0c73"></script>
   <script src="question_notes_store.js?v=9024f9cbe03e"></script>
-  <script src="question_notes.js?v=a9c7e0dc53b5"></script>
-  <script src="text_highlights_store.js?v=f396ef55b61e"></script>
-  <script src="text_highlights.js?v=b46a8faf0527"></script>
-  <script src="site_updates_data.js?v=400c7eb56d4d"></script>
+  <script src="site_updates_data.js?v=db42b608d50b"></script>
   <script src="site_updates.js?v=e9e50420c489"></script>
-  <script src="workspace.js?v=44f13d78516e"></script>
-  <script src="app.js?v=42712550d5cd"></script>
-  <script src="schedule_pomodoro.js?v=63fe9b5726fe"></script>
-  <script src="study_activity.js?v=a6e96d0b008b"></script>
-  <script src="quick_notes.js?v=975bc06bb1a9"></script>
+  <script src="workspace.js?v=949441a3d729"></script>
+  <template id="home-files">
+    <script src="hoc/library.js?v=b47158847e1f"></script>
+    <script src="hoc/csdl.js?v=07c8f3f00ce7"></script>
+    <script src="hoc/qtm.js?v=3b00112cdd2a"></script>
+    <script src="hoc/lsd.js?v=24fcea44e150"></script>
+    <script src="hoc/lttt.js?v=c4e4b66c7b57"></script>
+  </template>
+  <template id="archive-files">
+    <script src="data.js?v=3886b358b125"></script>
+    <script src="tthcm_data.js?v=6591eee61de3"></script>
+    <script src="tthcm_knowledge_data.js?v=cc49c9613640"></script>
+    <script src="vldc_data.js?v=4ed9af06f82d"></script>
+    <script src="vldc_knowledge_data.js?v=1aa70d2ca5a4"></script>
+    <script src="vldc_simulations.js?v=581cb4af261d"></script>
+    <script src="xstk_data.js?v=da718afd0652"></script>
+    <script src="xstk_knowledge_data.js?v=e1ae9e5b3de0"></script>
+    <script src="xstk_simulations.js?v=caa7fe353931"></script>
+    <script src="exam_config.js?v=feb3f81d5181"></script>
+    <script src="chapter_diagram_data.js?v=e88e18e56c1e"></script>
+    <script src="subject_diagram_data.js?v=f058cb1ef353"></script>
+    <script src="diagram_knowledge.js?v=543309e08f0a"></script>
+    <script src="diagram_geometry.js?v=739672278b1f"></script>
+    <script src="question_notes.js?v=a9c7e0dc53b5"></script>
+    <script src="text_highlights_store.js?v=f396ef55b61e"></script>
+    <script src="text_highlights.js?v=b46a8faf0527"></script>
+    <script src="app.js?v=08ee02381647"></script>
+    <script src="chapter_diagrams.js?v=5eabb7ab0c73"></script>
+  </template>
+  <template id="shared-files">
+    <script src="tet.js?v=e3c108c8af43"></script>
+    <script src="schedule_pomodoro.js?v=63fe9b5726fe"></script>
+    <script src="study_activity.js?v=5d00debbd32e"></script>
+    <script src="quick_notes.js?v=975bc06bb1a9"></script>
+  </template>
+  <script>
+    // Templates keep unused question banks off the network. Fetch in parallel,
+    // execute in source order so notes and the planner see the active course.
+    for (const group of [document.documentElement.classList.contains('spring-home') ? 'home-files' : 'archive-files', 'shared-files']) {
+      for (const entry of document.getElementById(group).content.querySelectorAll('script')) {
+        const script = document.createElement('script');
+        script.async = false;
+        script.src = new URL(entry.getAttribute('src'),document.baseURI).href;
+        script.onerror = () => { document.getElementById('load-failure').hidden = false; };
+        document.body.append(script);
+      }
+    }
+  </script>
   <script src="music_library.js?v=4fa249c951de"></script>
   <script src="study_music.js?v=1d7ffc3e45c4"></script>
   <script src="stress_dice.js?v=2b1a9037735d"></script>
-  <script src="study_tools.js?v=5747549c1845"></script>
+  <script src="study_tools.js?v=95d11d070984"></script>
   <script src="study_garden.js?v=98df1e5eba90"></script>
   <script src="study_together_service.js?v=52d8ae875543"></script>
   <script src="study_together.js?v=455e51b1a99a"></script>

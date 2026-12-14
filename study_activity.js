@@ -19,6 +19,7 @@
     return !window.KMA_CLOUD_CONFIG && ['localhost','127.0.0.1',''].includes(location.hostname);
   };
   function studyView() {
+    if (document.documentElement.classList.contains('spring-home')) return false;
     const pane = document.querySelector('.tab-pane.active');
     return ['tab-practice','tab-knowledge'].includes(pane?.id) ||
       (pane?.id === 'tab-exam' && document.getElementById('exam-active-view')?.style.display !== 'none');

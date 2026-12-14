@@ -1,5 +1,7 @@
 /* Feature announcements only. Preserve stable IDs so read status stays intact. */
 window.KMA_SITE_UPDATES = [
+  { id: '2026-12-14-xuan-dinh-mui', date: '14/12/2026', title: 'Khai bút xuân Đinh Mùi',
+    added: ['Chọn một trong bốn môn trên trang chủ để luyện từng câu hoặc mở bao lì xì Hái lộc để nhận câu hỏi đầu xuân.', 'Mở Thư viện để học đủ tám môn năm hai học kỳ hai. Tiến độ kỳ này lưu trên trình duyệt.', 'Vi xử lý, Tư tưởng Hồ Chí Minh, Vật lý đại cương và Xác suất thống kê nằm trong thư mục Môn cũ.'] },
   { id: '2026-10-13-study-together', date: '13/10/2026', title: 'Đang học cùng & Rủ học',
     added: ['Xem ai đang học cùng môn, với thời gian, chuỗi học và viền avatar của từng người.', 'Rủ bạn học ngay trong nhóm; lời rủ nằm ở Cập nhật để bạn vào học khi sẵn sàng.'] },
   { id: '2026-10-12-avatar-rings-streak-levels', date: '12/10/2026', title: 'Viền avatar & hai cấp lửa mới',
