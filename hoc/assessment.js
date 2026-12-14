@@ -43,16 +43,16 @@ assessment('csdl',`
 13|R(ABCD) có A→B và C→D. Tổng hợp được AB và CD, cần thêm bảng khóa nào?|AC|BD|AD|BC|A,C không xuất hiện ở vế phải. AC sinh toàn bộ R, hai bảng đã có chưa chứa khóa.
 `);
 assessment('lttt',`
-1|Nguồn 9600 bit/s được mã kênh tốc độ 3/4 rồi điều chế 16 trạng thái. Số baud cần thiết là gì?|3200|2400|12 800|1800|Sau mã hóa có 12 800 bit/s. Chia 4 bit mỗi ký hiệu được 3200 baud.
-2|Nguồn độc lập có bốn ký hiệu đồng xác suất, mỗi ký hiệu kéo dài 2 ms. Tốc độ tin là gì?|1000 bit/s|500 bit/s|2000 bit/s|8 bit/s|Mỗi tin mang 2 bit, mỗi giây phát 500 tin.
-3|P(X=0)=0,75. P(Y=1 khi X=0)=0,2 và P(Y=1 khi X=1)=0,6. P(X=0 khi Y=1) bằng gì?|0,5|0,2|0,75|0,15|Hai ô tương ứng là 0,15 và 0,15. Chia 0,15 cho tổng cột 0,30.
-4|H(X)=1,2, H(Y)=1,5, I=0,4 bit. H(X,Y) bằng gì?|2,3 bit|2,7 bit|1,1 bit|0,8 bit|Tổng entropy biên đếm phần thông tin chung hai lần, cần trừ I một lần.
-5|Kênh Gaussian B = 2 kHz, S/N = 15 theo tỷ số công suất tuyến tính. C bằng bao nhiêu?|8 kbit/s|30 kbit/s|4 kbit/s|2 kbit/s|C = 2000 log₂16 = 8000 bit/s. Không đổi từ dB vì đề đã cho tỷ số.
-7|Chọn bộ độ dài không thể dựng mã tiền tố nhị phân.|1,1,3|2,2,2,2|1,3,3,3|2,3,3,3|Hai từ dài 1 đã phủ cả cây. Tổng Kraft cho 1,1,3 vượt 1.
-8|Huffman nhị phân cho (0,5  0,3  0,2) có độ dài trung bình nào?|1,5|1,3|2|1|Ghép 0,2+0,3 = 0,5 rồi ghép thành 1. Tổng trọng số ghép là 1,5.
-9|Mã có khoảng cách nhỏ nhất 6. Số lỗi tối đa bảo đảm phát hiện khi chỉ phát hiện lỗi là gì?|5|2|3|6|Phát hiện d−1. Số 2 là mức đảm bảo nếu dùng để sửa.
-10|Với chỉ số từ 1 và kiểm tra chẵn, hội chứng s₄s₂s₁ = 011 chỉ vị trí lỗi đơn nào?|3|6|2|1|Giá trị nhị phân 011 là 2+1 = 3.
-15|Cosin 1300 Hz lấy mẫu 2000 Hz trùng với cosin tần số nào trong dải 0–1000 Hz?|700 Hz|300 Hz|1300 Hz|900 Hz|Tần số ảnh trong dải lấy bằng 2000−1300. Tại các thời điểm lấy mẫu, pha khác nhau theo bội 2π và phép đổi dấu của cosin.
+3|Nguồn 9600 bit/s được mã kênh tốc độ 3/4 rồi điều chế 16 trạng thái. Số baud cần thiết là gì?|3200|2400|12 800|1800|Sau mã hóa có 12 800 bit/s. Chia 4 bit mỗi ký hiệu được 3200 baud.
+8|Nguồn độc lập có bốn ký hiệu đồng xác suất, mỗi ký hiệu kéo dài 2 ms. Tốc độ tin là gì?|1000 bit/s|500 bit/s|2000 bit/s|8 bit/s|Mỗi tin mang 2 bit, mỗi giây phát 500 tin.
+10|P(X=0)=0,75. P(Y=1 khi X=0)=0,2 và P(Y=1 khi X=1)=0,6. P(X=0 khi Y=1) bằng gì?|0,5|0,2|0,75|0,15|Hai ô tương ứng là 0,15 và 0,15. Chia 0,15 cho tổng cột 0,30.
+12|H(X)=1,2, H(Y)=1,5, I=0,4 bit. H(X,Y) bằng gì?|2,3 bit|2,7 bit|1,1 bit|0,8 bit|Tổng entropy biên đếm phần thông tin chung hai lần, cần trừ I một lần.
+19|Kênh Gaussian B = 2 kHz, S/N = 15 theo tỷ số công suất tuyến tính. C bằng bao nhiêu?|8 kbit/s|30 kbit/s|4 kbit/s|2 kbit/s|C = 2000 log₂16 = 8000 bit/s. Không đổi từ dB vì đề đã cho tỷ số.
+22|Chọn bộ độ dài không thể dựng mã tiền tố nhị phân.|1,1,3|2,2,2,2|1,3,3,3|2,3,3,3|Hai từ dài 1 đã phủ cả cây. Tổng Kraft cho 1,1,3 vượt 1.
+25|Huffman nhị phân cho (0,5  0,3  0,2) có độ dài trung bình nào?|1,5|1,3|2|1|Ghép 0,2+0,3 = 0,5 rồi ghép thành 1. Tổng trọng số ghép là 1,5.
+27|Mã có khoảng cách nhỏ nhất 6. Số lỗi tối đa bảo đảm phát hiện khi chỉ phát hiện lỗi là gì?|5|2|3|6|Phát hiện d−1. Số 2 là mức đảm bảo nếu dùng để sửa.
+30|Với chỉ số từ 1 và kiểm tra chẵn, hội chứng s₄s₂s₁ = 011 chỉ vị trí lỗi đơn nào?|3|6|2|1|Giá trị nhị phân 011 là 2+1 = 3.
+47|Cosin 1300 Hz lấy mẫu 2000 Hz trùng với cosin tần số nào trong dải 0–1000 Hz?|700 Hz|300 Hz|1300 Hz|900 Hz|Tần số ảnh trong dải lấy bằng 2000−1300. Tại các thời điểm lấy mẫu, pha khác nhau theo bội 2π và phép đổi dấu của cosin.
 `);
 assessment('ttattt',`
 1|Với W = 8, cộng hai số 65530 và 15 rồi chỉ giữ hai từ thấp. Cặp (nhớ cuối, giá trị giữ lại) bằng gì?|(1,9)|(0,9)|(1,10)|(1,65545)|Hai từ 8 bit chứa tối đa 65535. Tổng 65545 = 65536 + 9.

@@ -2,10 +2,10 @@
 
 // The diagram, assumptions and explanation stay together in each lesson.
 function networkGuide(c) {
-  return `<p class="guide">${esc(c.guide)} <a href="#qtm/lotrinh">Xem lộ trình và ${Object.keys(networkLabs).length} mô phỏng</a></p>`;
+  return `<p class="guide">${esc(c.guide)} <a href="#${c.id}/lotrinh">Xem lộ trình và ${Object.keys(experiments(c)).length} mô phỏng</a></p>`;
 }
-function networkFlow(l,print) {
-  const lab=networkLabs[l.number];
+function networkFlow(c,l,print) {
+  const lab=experiments(c)[l.number];
   return `<div class="net-ref"><span>${esc(l.source)}</span>
     ${lab&&!print?`<a href="#${l.key}/minhhoa">Thử mô phỏng ↓</a>`:''}</div>
     <ol class="net-flow">${l.flow.map(([name,note])=>`<li><b>${esc(name)}</b><span>${esc(note)}</span></li>`).join('')}</ol>`;
@@ -38,18 +38,22 @@ function networkMap(c) {
     <p><b>Mới học mạng?</b> Đọc bài 1 rồi học <a href="#qtm/5">bài 5–8 về TCP/IP</a>. Hãy thử tính địa chỉ mà máy cần tìm trước khi quay lại bài 2 về mô hình quản trị.</p>
     <p><b>Chuẩn bị thi thực hành?</b> Xem <a href="#qtm/41">cách dựng phòng máy ảo</a>, luyện các bài 12–25 và 30–31. Sau đó dành 20 phút cho mỗi <a href="#qtm/tuhoc">đề thực hành</a>.</p>
     </div>
-    ${c.chapters.map((ch,i)=>{
+    ${chapterRoadmap(c,goals,networkLabs)}
+    <div class="net-paths"><p><b>Kiểm tra kỹ năng.</b> Hoàn thành <a href="#qtm/tuhoc">${practicum.qtm.length} tình huống tổng hợp</a>. Tự ghi tiêu chí đạt và đối chiếu từng bước với lời giải.</p>
+    <p><b>Ôn lại lý thuyết.</b> Làm <a href="#qtm/kiemtra">đề riêng 10 câu</a>. Sau khi nộp, dùng liên kết trong từng câu sai để trở lại bài cần học.</p></div>
+    ${sources(c)}</div>`;
+}
+
+function chapterRoadmap(c,goals,items) {
+  return c.chapters.map((ch,i)=>{
       const lessons=c.lessons.filter(l=>l.chapter===ch);
       return `<section class="net-unit">
         <header><div class="eyebrow">${i<7?'Chương':'Phụ lục'} ${esc(ch.title.split(' · ')[0])} &nbsp; / &nbsp; ${lessons.filter(l=>progress[l.key]).length} trên ${lessons.length} bài</div>
         <h3>${esc(ch.title.split(' · ')[1])}</h3><p>${goals[i]}</p></header>
         <div>${lessons.map(l=>`<div class="net-row">
           <a href="#${l.key}"><span class="${progress[l.key]?'done':''}">${progress[l.key]?'✓':pad(l.number)}</span>${esc(l.title)}</a>
-          ${networkLabs[l.number]?`<a href="#${l.key}/minhhoa" class="net-try">${icon('arrow-up-right')} ${networkLabs[l.number][0]}</a>`:''}</div>`).join('')}</div></section>`;
-    }).join('')}
-    <div class="net-paths"><p><b>Kiểm tra kỹ năng.</b> Hoàn thành <a href="#qtm/tuhoc">${practicum.qtm.length} tình huống tổng hợp</a>. Tự ghi tiêu chí đạt và đối chiếu từng bước với lời giải.</p>
-    <p><b>Ôn lại lý thuyết.</b> Làm <a href="#qtm/kiemtra">đề riêng 10 câu</a>. Sau khi nộp, dùng liên kết trong từng câu sai để trở lại bài cần học.</p></div>
-    ${sources(c)}</div>`;
+          ${items[l.number]?`<a href="#${l.key}/minhhoa" class="net-try">${icon('arrow-up-right')} ${items[l.number][0]}</a>`:''}</div>`).join('')}</div></section>`;
+    }).join('');
 }
 
 // Each control is either a list of named choices or [minimum, maximum, value, unit].

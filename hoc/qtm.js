@@ -494,25 +494,4 @@ Samba triển khai SMB để máy Windows và Linux trao đổi tệp, máy in. 
 *Trong tệp vùng, tên kết thúc bằng dấu chấm biểu thị gì?|Tên tuyệt đối|Tên cần thêm hậu tố|Mật khẩu máy chủ|Phân vùng logic|Dấu chấm cuối đại diện cho gốc DNS.
 *Samba cho phép ghi, nhưng hệ thống tệp chặn thao tác. Kết quả thông thường?|Ghi thất bại|Ghi luôn thành công|DNS tự đổi quyền|Máy in giữ tệp|Yêu cầu phải thỏa đồng thời chính sách chia sẻ và quyền tại hệ thống tệp.
 `);
-// Retain answers and reading history from the original twelve lessons.
-(() => {
-  const course=termCourses.qtm;
-  const oldNumbers=[6,34,36,3,15,14,18,17,24,28,30,39];
-  const moved=new Map(oldNumbers.map((n,i)=>['qtm/'+(i+1),'qtm/'+n]));
-  for (const lesson of course.lessons) {
-    lesson.quiz.forEach((q,i)=>{q.id=`qtm-v2/${lesson.number}-${i}`;});
-  }
-  oldNumbers.forEach((n,i)=>{
-    course.lessons[n-1].quiz[n===39?1:0].id=`qtm/${i+1}-0`;
-  });
-  course.upgrade=function(data) {
-    if (data.qtmVersion>=2) return;
-    const learned=[...moved].filter(([key])=>data[key]===true);
-    for (const key of moved.keys()) delete data[key];
-    for (const [,key] of learned) data[key]=true;
-    for (const key of ['last','qtm/last']) {
-      if (moved.has(data[key])) data[key]=moved.get(data[key]);
-    }
-    data.qtmVersion=2;
-  };
-})();
+retainLessons('qtm',[6,34,36,3,15,14,18,17,24,28,30,39],{39:1});

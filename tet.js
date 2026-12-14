@@ -176,12 +176,14 @@
     $('#spring-title').textContent=title;
     $('#spring-title').classList.toggle('long',course.id==='lttt');
     const network=course.id==='qtm';
-    $('#network-study').hidden=!network;
-    chapter.replaceChildren(new Option('Tất cả chương và phụ lục',''));
-    if (network) for(const ch of course.chapters) chapter.add(new Option(ch.title,ch.number));
+    const expanded=!!course.upgrade;
+    $('#network-study').hidden=!expanded;
+    $('#network-study a').href='hoc.html#'+course.id+'/lotrinh';
+    chapter.replaceChildren(new Option(network?'Tất cả chương và phụ lục':'Tất cả chương',''));
+    if (expanded) for(const ch of course.chapters) chapter.add(new Option(ch.title,ch.number));
     $('#spring-meta').innerHTML=`${icon('squares-four')}${network?'7 chương · 3 phụ lục':course.chapters.length+' chương'} <i></i>${icon('book-open-text-fill')}${course.lessons.length} bài học <i></i>${icon('cards')}${bank.length} câu hỏi`;
     const reader=read('kma_term_2_2_reader_v1');
-    if (network && typeof reader==='object') course.upgrade(reader);
+    if (expanded && typeof reader==='object') course.upgrade(reader);
     const last=course.lessons.find(l=>l.key===(reader[course.id+'/last']||reader.last));
     const lesson=last&&!reader[last.key]?last:course.lessons.find(l=>!reader[l.key])||course.lessons[0];
     $('#read-next span').textContent=last||lesson.number>1?'Học tiếp':'Vào bài học';

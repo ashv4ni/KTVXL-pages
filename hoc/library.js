@@ -5,14 +5,17 @@
     tcd: ['Toán chuyên đề','Số học, đại số Boole và thông tin toán','Đi từ phép chia có dư tới hệ đồng dư. Dùng bảng chân trị để biến đổi logic, rồi tập lập bảng xác suất và tính lượng tin.','Bài giảng 505 trang và tập bài tập 7 trang. Số trang chỉ vị trí trong PDF, có nhiều bước trình chiếu lặp.'],
     trr: ['Toán rời rạc','Logic, đếm, quan hệ, đồ thị và cây','Hãy tự vẽ lại đồ thị mỗi khi làm bài. Ghi rõ thứ tự xét đỉnh và kiểm tra kết quả bằng một bất biến như tổng bậc.','Học liệu 233 trang, tập Roi_rac, chuyên đề Dirichlet, đồ thị phẳng và các bộ câu hỏi.'],
     csdl: ['Lý thuyết cơ sở dữ liệu','Mô hình ER, đại số quan hệ và chuẩn hóa','Từ một quy tắc nghiệp vụ, vẽ mô hình, chuyển thành bảng rồi kiểm tra cách tách bảng bằng bao đóng và phản ví dụ.','Tám tập slide từ 01 đến 04.3 và bài tập ER, EER, quan hệ, thiết kế, phụ thuộc hàm.'],
-    lttt: ['Cơ sở lý thuyết truyền tin','Entropy, kênh, mã hóa và tín hiệu','Theo một bản tin từ nguồn tới máy thu. Trước mỗi phép tính hãy xác định đơn vị, chiều ma trận và quy ước đánh số bit.','Ưu tiên bốn chương PDF AT18. Đối chiếu AT16, ghi chú chương 4 và dạng bài trong đề quét.'],
+    lttt: ['Cơ sở lý thuyết truyền tin','Entropy, kênh, mã hóa và tín hiệu','Theo một bản tin từ cảm biến đến máy thu. Trước mỗi phép tính, ghi đơn vị, dự đoán kết quả và thử thay một thông số để giải thích sự khác biệt.','Bốn tập slide AT18 (302 trang) là tài liệu chính. Đối chiếu AT16, bài mở đầu, ghi chú Chương 4, Kiến thức cần nhớ, bộ câu hỏi lý thuyết và những dạng bài đọc rõ từ Đề 4, AT17 và đề 2021–2022. Số trang ở mỗi bài được tính trong PDF của chương tương ứng. Phần kiểm tra tính giải mã duy nhất và một số ví dụ được bổ sung để tự học.'],
     ttattt: ['Thuật toán trong an toàn thông tin','Số lớn, số nguyên tố và đối sánh mẫu','Làm tay với đầu vào nhỏ, viết bất biến, rồi thử chương trình với dữ liệu biên. Phân biệt câu hỏi lý thuyết với yêu cầu lập trình.','Bài giảng 208 slide, bộ 45 bài, ghi chú KMP và Boyer–Moore. Số bài là số trong bản gửi sinh viên.'],
     qtm: ['Quản trị mạng máy tính','Từ TCP/IP đến quản trị Windows Server và Linux','Theo chân Mai từ lúc máy nhận địa chỉ đến khi lưu báo cáo trên máy chủ. Trước mỗi lần đổi thông số, hãy dự đoán kết quả rồi giải thích bằng một phép tính hoặc một quan sát.','Giáo trình Quản trị mạng máy tính 2K8 (325 trang PDF), 7 chương và 3 phụ lục. Đối chiếu slide, Lab 1–8, TH1–TH7, bài PowerShell và các dạng đề thực hành. Số trang theo trang in trong giáo trình. Phần TCP/IP bổ sung giúp đọc hiểu các bài quản trị. Các thao tác Windows theo bản 2008 và 2012 của phòng thực hành, tên menu có thể khác ở phiên bản mới.'],
     ta2: ['Tiếng Anh 2','Ngữ pháp, đọc hiểu, viết và thuyết trình','Đọc cả câu trước khi chọn. Khi chữa, giải thích bằng dấu hiệu thời gian, cấu trúc ngữ pháp hoặc dẫn chứng từ đoạn văn.','Nguồn có đề giữa kỳ dạng PDF, ảnh và kịch bản thuyết trình. Chưa có đề cương trọn kỳ hay âm thanh luyện nghe.'],
     lsd: ['Lịch sử Đảng Cộng sản Việt Nam','Văn kiện, bối cảnh và các bước chuyển lịch sử','Đặt sự kiện trên dòng thời gian, giải thích nguyên nhân thay đổi chủ trương rồi so sánh hai mốc bằng cùng một tiêu chí.','Giáo trình 2021–2022, bài giảng 205 trang, bộ trắc nghiệm và ghi chú. Trình bày theo phạm vi bài giảng đến Đại hội XIII.'],
   };
   const refs = {
-    lttt:[['MIT OpenCourseWare · Information Theory','https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/']],
+    lttt:[['MIT OpenCourseWare · Information Theory','https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/'],
+      ['MIT · Tín hiệu và hệ thống','https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/'],
+      ['MIT · Hệ thống truyền tin số','https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/pages/lecture-slides/'],
+      ['Tín hiệu giải tích và Hilbert','https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.hilbert.html']],
     qtm:[['Thứ tự xử lý GPO','https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing'],
       ['Phạm vi nhóm','https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups'],
       ['Chính sách mật khẩu chi tiết','https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/fine-grained-password-policies'],
@@ -26,6 +29,28 @@
   };
   root.termCourses = Object.fromEntries(Object.entries(courses).map(([id,[name,tags,guide,scope]],i) =>
     [id,{id,name,tags,guide,scope,number:String(i+1).padStart(2,'0'),refs:refs[id]||[],lessons:[],chapters:[]}]));
+  // Map saved lesson keys and keep the old question IDs when expanding a course.
+  root.retainLessons = function(id,oldNumbers,questionIndex={}) {
+    const course=root.termCourses[id];
+    const version=id+'Version';
+    const moved=new Map(oldNumbers.map((n,i)=>[id+'/'+(i+1),id+'/'+n]));
+    for (const lesson of course.lessons) {
+      lesson.quiz.forEach((q,i)=>{q.id=id+'-v2/'+lesson.number+'-'+i;});
+    }
+    oldNumbers.forEach((n,i)=>{
+      course.lessons[n-1].quiz[questionIndex[n]||0].id=id+'/'+(i+1)+'-0';
+    });
+    course.upgrade=function(data) {
+      if (data[version]>=2) return;
+      const learned=[...moved].filter(([key])=>data[key]===true);
+      for (const key of moved.keys()) delete data[key];
+      for (const [,key] of learned) data[key]=true;
+      for (const key of ['last',id+'/last']) {
+        if (moved.has(data[key])) data[key]=moved.get(data[key]);
+      }
+      data[version]=2;
+    };
+  };
   root.register = function register(id, source) {
     const course = root.termCourses[id];
     let chapter, lesson;
@@ -41,7 +66,7 @@
         const number = course.lessons.length+1;
         lesson = {title:content,chapter,number,key:id+'/'+number,body:[],examples:[],solutions:[],quiz:[]};
         course.lessons.push(lesson);
-      } else if (id==='qtm' && line[0]==='@') {
+      } else if ((id==='qtm'||id==='lttt') && line[0]==='@') {
         const [source,...steps]=content.split('|');
         lesson.source=source;
         lesson.flow=steps.map(step=>step.split(' / '));
@@ -50,7 +75,9 @@
       else if (line[0]==='?') lesson.task=content;
       else if (line[0]==='=') lesson.solutions.push(content);
       else if (line[0]==='*') {
-        const [prompt,correct,b,c,d,reason] = content.split('|');
+        const fields=content.split('|');
+        if ((id==='qtm'||id==='lttt') && fields.length!==6) throw Error('Invalid answer fields in '+lesson.key);
+        const [prompt,correct,b,c,d,reason] = fields;
         lesson.quiz.push({prompt,choices:[correct,b,c,d],reason,lesson:lesson.number,id:lesson.key+'-'+lesson.quiz.length});
       } else lesson.body.push(line);
     }

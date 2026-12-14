@@ -5,13 +5,17 @@ const labs = {
   tcd:[9,'Bản đồ Karnaugh',mapLab],
   trr:[13,'Đường đi ngắn nhất',graphLab],
   csdl:[9,'Tính bao đóng',closureLab],
-  lttt:[10,'Lật bit và đọc hội chứng',bitLab],
   ttattt:[11,'Dò mẫu bằng KMP',kmpLab],
   ta2:[1,'Dựng câu theo mốc thời gian',sentenceLab],
   lsd:[7,'Ba hội nghị dưới góc nhìn thời gian',historyLab]
 };
+function experiments(c) {
+  if (c?.id==='qtm') return networkLabs;
+  if (c?.id==='lttt') return signalLabs;
+}
 function mountLab(c,l) {
-  const item=c.id==='qtm'?networkLabs[l.number]:labs[c.id][0]===l.number?labs[c.id].slice(1):null;
+  const series=experiments(c);
+  const item=series?series[l.number]:labs[c.id][0]===l.number?labs[c.id].slice(1):null;
   if (!item) return;
   const [title,init]=item;
   const lab=document.createElement('section');

@@ -17,7 +17,7 @@ function write(key, data) {
 let progress;
 try { progress = JSON.parse(read(storeKey)); } catch { /* Ignore damaged local data. */ }
 if (!progress || typeof progress !== 'object' || Array.isArray(progress)) progress = {};
-termCourses.qtm.upgrade(progress);
+for (const c of courses) c.upgrade?.(progress);
 function save() { write(storeKey,JSON.stringify(progress)); }
 function theme(dark) {
   document.body.classList.toggle('dark-mode',dark);
@@ -67,7 +67,7 @@ function library() {
 }
 function sectionHeader(c,route) {
   return `<div class="shelf-title small"><div class="width"><div>
-    <a class="eyebrow" href="${c.id==='qtm'&&route!=='lotrinh'?'#qtm/lotrinh':'hoc.html'}">${icon('arrow-left')} ${c.id==='qtm'&&route!=='lotrinh'?'Lộ trình & mô phỏng':'Tất cả môn học'}</a>
+    <a class="eyebrow" href="${experiments(c)&&route!=='lotrinh'?'#'+c.id+'/lotrinh':'hoc.html'}">${icon('arrow-left')} ${experiments(c)&&route!=='lotrinh'?'Lộ trình & mô phỏng':'Tất cả môn học'}</a>
     <h1>${c.name}</h1><div class="meter">${completed(c)}</div></div></div></div>
     <div class="shelf-tabs"><nav aria-label="Nội dung môn học" class="width">
       ${nav(c,c.lessons.find(x=>x.key===(progress[c.id+'/last']||progress.last))?.number||1,'Bài học',Number.isInteger(+route))}
@@ -93,24 +93,24 @@ function article(c,l,print=false) {
   return `<article class="paper" ${print?`id="${l.key}"`: ''}>
     <div class="eyebrow">Bài ${pad(l.number)} &nbsp; / &nbsp; ${esc(l.chapter.title)}</div>
     <h2>${esc(l.title)}</h2>
-    ${l.flow?networkFlow(l,print):''}
+    ${l.flow?networkFlow(c,l,print):''}
     ${prose(l.body)}<section class="worked"><h3>Ví dụ có lời giải</h3>${prose(l.examples)}</section>
     <section class="pitfall"><h3>${icon('lightbulb')} Điểm dễ nhầm</h3><p>${esc(l.trap)}</p></section>
     <h3>Tự làm trước khi xem lời giải</h3><p>${esc(l.task)}</p>
     <details class="answer" ${print?'open':''}><summary>Đối chiếu lời giải</summary>${prose(l.solutions)}</details>
     ${print?l.quiz.map((q,i)=>`<section class="print-q"><h3>${esc(q.prompt)}</h3><ol type="A">${q.choices.map((v,j)=>`<li>${esc(q.choices[(j+i+l.number)%4])}</li>`).join('')}</ol><p><b>Đáp án ${'ABCD'[(4-(i+l.number)%4)%4]}.</b> ${esc(q.reason)}</p></section>`).join(''):`<h3>Kiểm tra nhanh</h3>${l.quiz.map(q=>card(q,false)).join('')}`}
-    ${!print&&c.id==='qtm'?networkRelated(l):''}
+    ${print?'':c.id==='qtm'?networkRelated(l):c.id==='lttt'?signalRelated(l):''}
     <p class="source-line">Đối chiếu · ${esc(l.chapter.source)}</p>
   </article>`;
 }
 function lessonPage(c,l) {
   return `<div class="width spread">${toc(c,l)}<div class="reading">
-    ${c.id==='qtm'? (l.number===1?networkGuide(c):'') : l.number===1?`<p class="guide">${esc(c.guide)} <a href="#${c.id}/${labs[c.id][0]}/minhhoa">Thử tương tác · ${labs[c.id][1]}</a></p>`:''}
+    ${experiments(c)? (l.number===1?networkGuide(c):'') : l.number===1?`<p class="guide">${esc(c.guide)} <a href="#${c.id}/${labs[c.id][0]}/minhhoa">Thử tương tác · ${labs[c.id][1]}</a></p>`:''}
     ${article(c,l)}
     <div class="step"><a href="${l.number===1?'hoc.html':'#'+c.id+'/'+(l.number-1)}">${icon('arrow-left')} ${l.number===1?'Thư viện':'Bài trước'}</a>
     <button type="button" id="mark" aria-pressed="${!!progress[l.key]}">${progress[l.key]?'✓ Đã học':'Đánh dấu đã học'}</button>
     <a class="solid" href="#${c.id}/${l.number===c.lessons.length?'tuhoc':l.number+1}">${l.number===c.lessons.length?'Tổng hợp':'Bài sau'} ${icon('arrow-right')}</a></div>
-    ${c.id==='qtm'?'':sources(c)}</div></div>`;
+    ${experiments(c)?'':sources(c)}</div></div>`;
 }
 function tasks(c,print=false) {
   const entries=practicum[c.id];
@@ -127,7 +127,7 @@ function fullBook(c) {
   <section class="titlepage"><div class="eyebrow">KTVXL &nbsp; / &nbsp; Năm 2 · Kỳ 2 &nbsp; / &nbsp; ${c.number}</div><h2>${c.name}</h2><p>${c.guide}</p>
     <ol>${c.lessons.map(l=>`<li><a href="#${l.key}">${esc(l.title)}</a></li>`).join('')}</ol></section>
     ${c.lessons.map(l=>article(c,l,true)).join('')}
-    ${c.id==='qtm'?networkPractice.map((_,i)=>networkWorkshop(i+1,true)).join('')+networkGlossary(true):''}${tasks(c,true)}${printExam(c)}${sources(c)}</div>`;
+    ${c.id==='qtm'?networkPractice.map((_,i)=>networkWorkshop(i+1,true)).join('')+networkGlossary(true):c.id==='lttt'?signalReference(true):''}${tasks(c,true)}${printExam(c)}${sources(c)}</div>`;
 }
 
 
@@ -210,11 +210,12 @@ function go() {
   const l=c?.lessons.find(x=>x.number===Number(route))||c?.lessons[0];
   document.title=(c?c.name:'Năm 2 · Kỳ 2')+' | KTVXL';
   document.body.classList.toggle('book',route==='in'&&!!c);
-  document.body.classList.toggle('network',c?.id==='qtm');
+  document.body.classList.toggle('network',!!experiments(c));
+  document.body.classList.toggle('signals',c?.id==='lttt');
   if (!c) main.innerHTML=library();
   else {
     let section;
-    if(c.id==='qtm' && route==='lotrinh')section=networkMap(c);
+    if(experiments(c) && route==='lotrinh')section=c.id==='lttt'?signalMap(c):networkMap(c);
     else if(c.id==='qtm' && route==='thuchanh') {
       const n=Number(session);
       if (Number.isInteger(n) && networkPractice[n-1]) {
@@ -251,8 +252,9 @@ function go() {
     };
   }
   main.focus({preventScroll:true});
-  if(location.hash.endsWith('/minhhoa') && $('#experiment')) {
-    const section=$('#experiment');
+  const exercise=route==='tuhoc' && Number.isInteger(+session) && main.querySelectorAll('.case')[Number(session)-1];
+  if(exercise || (location.hash.endsWith('/minhhoa') && $('#experiment'))) {
+    const section=exercise||$('#experiment');
     section.scrollIntoView();
     document.fonts.ready.then(()=>{if (section.isConnected) section.scrollIntoView();});
   }
@@ -303,7 +305,7 @@ $('#close').onclick=()=>$('#lookup').close();
 $('#search').oninput=results;
 $('#clear').onclick=()=>{
   if(!confirm('Xóa dấu đã học và kết quả tự kiểm tra của 8 môn trên trình duyệt này?'))return;
-  progress={};termCourses.qtm.upgrade(progress);save();go();
+  progress={};for (const c of courses) c.upgrade?.(progress);save();go();
 };
 window.addEventListener('hashchange',event=>{
   if(attempt && $('#test :checked') && !confirm('Rời đề tự kiểm tra và bỏ những đáp án chưa nộp?')) {
