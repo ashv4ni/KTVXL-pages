@@ -1,6 +1,6 @@
 /* Đinh Mùi 2027. The print reader keeps its own monochrome palette. */
 html:not(.spring-home) .home-only,
-.spring-home :is(.nav-tabs,.course-band,.tab-pane,#global-exam-ticker,#side-tab-pomo .auto-study-display,#co-study-chip,#floating-pomo-digits) { display:none!important; }
+.spring-home :is(.nav-tabs,.course-band,.tab-pane,#global-exam-ticker,#co-study-chip) { display:none!important; }
 @media screen {
   :root {
     --bg-main:#f8f5ee; --bg-card:#fffefa; --soft:#f5efe4; --border-color:#e7dfd1;
@@ -46,8 +46,17 @@ html:not(.spring-home) .home-only,
     .spring-home #study-tools.is-collapsed .study-tools-grip .icon { display:block; width:23px; height:23px; }
     .spring-home #study-tools.is-collapsed .study-tools-grip svg+svg { display:none; }
   }
-  .time-note { margin:28px 12px; color:var(--text-muted); font-size:.9rem; }
-  #clock-archive { padding:0; border:none; background:none; color:var(--accent); text-decoration:underline; }
+  .time-note { max-width:36ch; margin:0; text-align:center; color:var(--text-muted); font-size:.84rem; line-height:1.55; }
+  #reader-activity:not([hidden]) { margin-left:auto; display:inline-flex; align-items:center; gap:6px; font-size:.78rem; color:var(--text-muted); white-space:nowrap; }
+  #reader-activity [data-active="true"] { color:var(--success); }
+  #reader-activity [data-active]::before { content:""; display:inline-block; width:6px; height:6px; margin:0 6px 2px 0; background:currentColor; border-radius:50%; }
+  #reader-activity [data-failed="true"] { color:var(--danger); }
+  #reader-activity:not([hidden]) + #find { margin-left:0; }
+  #reader-digits { color:var(--text-main); font-weight:650; font-variant-numeric:tabular-nums; }
+  @media(max-width:820px) {
+    #reader-activity [data-active] { font-size:0; }
+    #reader-activity [data-active]::before { margin:0; vertical-align:middle; }
+  }
 
   /* Extend the left edge of the print on wide screens, keeping the sun round. */
   .spring-width,.banner-words { width:min(calc(100% - 2 * var(--workspace-gutter)),1232px); margin-inline:auto; }

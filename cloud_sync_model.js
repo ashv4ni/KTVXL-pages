@@ -6,7 +6,8 @@
 })(typeof window === "object" ? window : globalThis, function () {
   "use strict";
   const subjects = ["ktvxl", "tthcm", "vldc", "xstk"];
-  const studySubjects = subjects.concat(["gdtc", "other"]);
+  // Term answers and stars are local. Only server-confirmed study time is shared.
+  const studySubjects = subjects.concat(["csdl","qtm","lsd","lttt","tcd","trr","ttattt","ta2","gdtc","other"]);
   const keys = subjects
     .flatMap((s) => [
       "kma_user_answers_" + s + "_v2",
