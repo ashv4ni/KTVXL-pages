@@ -98,7 +98,7 @@
 .choices label:focus-within { outline:2px solid var(--accent); }
 .choices label:has(input:checked),.choices label:hover { background:var(--accent-soft); border-color:var(--accent); }
 .choices label:has(input:disabled) { cursor:auto; }
-.choices label span:nth-child(2) { display:grid; place-items:center; width:25px; height:25px; border-radius:50%; flex:none; font-size:.77rem; font-weight:600; color:var(--text-muted); background:var(--soft); }
+.choices label > input + span { display:grid; place-items:center; width:25px; height:25px; border-radius:50%; flex:none; font-size:.77rem; font-weight:600; color:var(--text-muted); background:var(--soft); }
 .choices label.right:has(input),.choices label.wrong:has(input) { border-color:currentColor; color:var(--success); background:color-mix(in srgb,var(--success) 6%,var(--bg-card)); }
 .choices label.wrong:has(input) { color:var(--danger); background:color-mix(in srgb,var(--danger) 6%,var(--bg-card)); }
 .feedback { margin:14px 0; line-height:1.75; font-size:.91rem; }

@@ -4,6 +4,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const home = document.documentElement.classList.contains('spring-home');
   const banner = $(home ? '#spring-desk .spring-banner' : '.course-cover');
+  window.tetEffects?.mountBanner(banner);
   const petals = banner.querySelector('.blossoms');
   function scatter() {
     petals.replaceChildren();
@@ -129,7 +130,7 @@
     const choice=(id,i)=>{
       const state=!answered?'':id===0?'hit':id===picked?'miss':'';
       return `<button class="spring-choice ${state}" type="button" data-choice="${id}" ${answered?'disabled':''} aria-pressed="${id===picked}">
-        <b>${'ABCD'[i]}</b><span>${esc(q.choices[id])}</span>${state?`<em aria-hidden="true">${id===0?'✓':'×'}</em>`:''}</button>`;
+        <b>${i+1}</b><span>${esc(q.choices[id])}</span>${state?`<em aria-hidden="true">${id===0?'✓':'×'}</em>`:''}</button>`;
     };
     questions.innerHTML=`
       <div class="spring-meta">
@@ -139,7 +140,7 @@
       </div>
       <h3 id="prompt">${esc(q.prompt)}</h3>
       <div class="spring-options${q.choices.every(c=>c.length<38)?' paired':''}" role="group" aria-labelledby="prompt">${order.map(choice).join('')}</div>
-      ${answered?`<div class="spring-reason ${status(q)}" role="status"><strong>${picked===0?'Chính xác':'Chưa đúng'} · Đáp án ${'ABCD'[order.indexOf(0)]}</strong>
+      ${answered?`<div class="spring-reason ${status(q)}" role="status"><strong>${picked===0?'Chính xác':'Chưa đúng'} · Đáp án ${order.indexOf(0)+1}</strong>
         <p>${esc(q.reason)}</p><a href="hoc.html#${lesson.key}">Xem bài ${pad(lesson.number)} ${icon('arrow-up-right')}</a>
         <button type="button" data-act="retry">Thử lại</button></div>`:''}
       <div class="spring-paging">
@@ -267,6 +268,7 @@
       item.marked=!item.marked;
       save();render();
       $('[data-act="star"]').focus({preventScroll:true});
+      if (item.marked) window.tetEffects?.spark($('[data-act="star"]'));
     } else if (act==='retry') {
       item.picked=null;
       show(current,true);
@@ -274,7 +276,7 @@
       item.picked=Number(button.dataset.choice);
       progress.last=current.id;
       save();render();
-      if (item.picked===0) goldSpray($('.spring-choice.hit b'),39);
+      if (item.picked===0) window.tetEffects?.spark($('.spring-choice.hit b'));
       const reason=$('.spring-reason');
       reason.tabIndex=-1;
       reason.focus({preventScroll:true});
@@ -336,11 +338,17 @@
   archive.querySelectorAll('a').forEach(link=>link.onclick=()=>archive.close());
   document.addEventListener('keydown',event=>{
     if (event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.isComposing||event.repeat||
-        !event.target.closest('#spring-question')||document.querySelector('dialog[open]')||
+        document.querySelector('dialog[open]')||
         window.getSelection()?.toString().trim()) return;
     const key=event.key.toLowerCase();
+    const number=/^[1-4]$/.test(key);
+    if (!questions.contains(event.target)) {
+      if (!number||!event.target.matches('body,#main-content')) return;
+      const options=questions.querySelector('.spring-options')?.getBoundingClientRect();
+      if (!options||options.top>=innerHeight||options.bottom<=$('.app-header').offsetHeight) return;
+    }
     const target=key==='arrowright' ? $('[data-act="next"]') : key==='arrowleft' ? $('[data-act="prev"]') :
-      /^[a-d]$/.test(key) ? questions.querySelectorAll('.spring-choice')['abcd'.indexOf(key)] : null;
+      number ? questions.querySelectorAll('.spring-choice')[Number(key)-1] : null;
     if (target&&!target.disabled) { event.preventDefault();target.click(); }
   });
   selectCourse();

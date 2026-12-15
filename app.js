@@ -664,8 +664,8 @@
       if (key === 'Escape') setFocusMode(-1);
       else if (key === 'ArrowLeft') moveToQuestion(focusIndex - 1);
       else if (key === 'ArrowRight') moveToQuestion(focusIndex + 1);
-      else if (/^[a-d]$/i.test(key)) {
-        document.querySelector(`#questions-container .is-current [data-letter="${key.toUpperCase()}"]`)?.click();
+      else if (/^[1-4]$/.test(key)) {
+        document.querySelectorAll('#questions-container .is-current .option-btn')[Number(key) - 1]?.click();
       } else return;
       event.preventDefault();
     });
@@ -894,7 +894,7 @@
     const promptTitle = document.createElement('div');
     promptTitle.className = 'q-title';
     // Retain the leading space in the stored text-highlight anchors.
-    promptTitle.innerHTML = ' ' + formatMarkdownText(q.prompt);
+    promptTitle.innerHTML = ' ' + formatMarkdownText(numberAnswerReferences(q, q.prompt));
     promptBox.appendChild(promptTitle);
 
     // Extra lines / Code
@@ -944,7 +944,8 @@
       }
 
       q.options.forEach((optStr, optIdx) => {
-        const letter = String.fromCharCode(65 + optIdx); // A, B, C, D
+        // Keep bank keys, saved attempts and highlight anchors unchanged.
+        const letter = String.fromCharCode(65 + optIdx);
         const optBtn = document.createElement('button');
         optBtn.className = 'option-btn';
         optBtn.setAttribute('data-letter', letter);
@@ -956,8 +957,8 @@
         }
 
         optBtn.innerHTML = `
-          <span class="option-letter">${letter}</span>
-          <span class="q-option-text">${formatMarkdownText(cleanOptText)}</span>
+          <span class="option-letter">${optIdx + 1}</span>
+          <span class="q-option-text">${formatMarkdownText(numberAnswerReferences(q, cleanOptText))}</span>
         `;
         if (!isExamMode) optBtn.querySelector('.q-option-text').dataset.hlRoot = window.KMA_HIGHLIGHTS_STORE.key(currentSubject, 'practice', q.id, 'option-' + letter.toLowerCase());
 
@@ -1122,16 +1123,24 @@
     }
   }
 
+  // Only convert explicit choice references. A and B can also be registers or variables.
+  function numberAnswerReferences(q, text) {
+    if (q.type !== 'mcq' || !text) return text;
+    return text.replace(/((?:[Đđ]áp án|[Pp]hương án|[Cc]họn) )([A-D]\b(?:, [A-D]\b)*)/g,
+      (_, prefix, keys) => prefix + keys.replace(/[A-D]/g, key => 'ABCD'.indexOf(key) + 1));
+  }
+
   function renderInlineExplanationHTML(q) {
+    const index = q.type === 'mcq' ? 'ABCD'.indexOf(q.answer) : -1;
     const tip = currentSubject === 'tthcm' ? 'Mẹo ghi nhớ' : 'Mẹo làm nhanh';
     const section = (type, title, text) => text ? `
       <div class="inline-exp-section ${type}">
         <div class="inline-exp-sec-title">${title}</div>
-        <div class="inline-exp-sec-body">${formatMarkdownText(text)}</div>
+        <div class="inline-exp-sec-body">${formatMarkdownText(numberAnswerReferences(q, text))}</div>
       </div>` : '';
     return `
       <div class="inline-exp-body">
-        <div class="inline-exp-header">Đáp án đúng <strong>${escapeHtml(q.answer)}</strong></div>
+        <div class="inline-exp-header">Đáp án đúng <strong>${index < 0 ? escapeHtml(q.answer) : index + 1}</strong></div>
         ${section('exp-main', 'Lời giải', q.explanation || 'Chưa có lời giải chi tiết cho câu hỏi này.')}
         ${section('exp-method', 'Phương pháp', q.solution_method || q.methodology)}
         ${section('exp-casio', tip, q.casio_tip || q.tips_casio || q.tips)}
@@ -1271,7 +1280,7 @@
             <span>Phương pháp</span>
           </div>
           <div class="panel-text">
-            <p>${formatMarkdownText(methodContent)}</p>
+            <p>${formatMarkdownText(numberAnswerReferences(q, methodContent))}</p>
           </div>
         </div>
       `;
@@ -1286,7 +1295,7 @@
             <span>${tipHeader}</span>
           </div>
           <div class="panel-text">
-            <p>${formatMarkdownText(tipContent)}</p>
+            <p>${formatMarkdownText(numberAnswerReferences(q, tipContent))}</p>
           </div>
         </div>
       `;

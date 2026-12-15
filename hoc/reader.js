@@ -99,7 +99,7 @@ function article(c,l,print=false) {
     <section class="pitfall"><h3>${icon('lightbulb')} Điểm dễ nhầm</h3><p>${esc(l.trap)}</p></section>
     <h3>Tự làm trước khi xem lời giải</h3><p>${esc(l.task)}</p>
     <details class="answer" ${print?'open':''}><summary>Đối chiếu lời giải</summary>${prose(l.solutions)}</details>
-    ${print?l.quiz.map((q,i)=>`<section class="print-q"><h3>${esc(q.prompt)}</h3><ol type="A">${q.choices.map((v,j)=>`<li>${esc(q.choices[(j+i+l.number)%4])}</li>`).join('')}</ol><p><b>Đáp án ${'ABCD'[(4-(i+l.number)%4)%4]}.</b> ${esc(q.reason)}</p></section>`).join(''):`<h3>Kiểm tra nhanh</h3>${l.quiz.map(q=>card(q,false)).join('')}`}
+    ${print?l.quiz.map((q,i)=>`<section class="print-q"><h3>${esc(q.prompt)}</h3><ol>${q.choices.map((v,j)=>`<li>${esc(q.choices[(j+i+l.number)%4])}</li>`).join('')}</ol><p><b>Đáp án ${(4-(i+l.number)%4)%4+1}.</b> ${esc(q.reason)}</p></section>`).join(''):`<h3>Kiểm tra nhanh</h3>${l.quiz.map(q=>card(q,false)).join('')}`}
     ${print?'':c.id==='qtm'?networkRelated(l):c.id==='lttt'?signalRelated(l):c.id==='csdl'?databaseRelated(l):c.id==='lsd'?historyRelated(l):''}
     <p class="source-line">Đối chiếu · ${esc(l.chapter.source)}</p>
   </article>`;
@@ -137,7 +137,7 @@ let active,attempt;
 function card(q,exam) {
   const options=mix(q.choices);
   return `<fieldset class="question" data-q="${q.id}"><legend>${exam?`Câu ${attempt.questions.indexOf(q)+1}. `:''}${esc(q.prompt)}</legend>
-    <div class="choices">${options.map((option,i)=>`<label><input type="radio" name="${q.id}" value="${q.choices.indexOf(option)}"><span>${'ABCD'[i]}</span><span>${esc(option)}</span></label>`).join('')}</div>
+    <div class="choices">${options.map((option,i)=>`<label><input type="radio" name="${q.id}" value="${q.choices.indexOf(option)}"><span>${i+1}</span><span>${esc(option)}</span></label>`).join('')}</div>
     <div class="feedback" hidden></div></fieldset>`;
 }
 function review(box,q,exam) {
@@ -149,6 +149,7 @@ function review(box,q,exam) {
   box.querySelectorAll('input').forEach(input=>input.disabled=true);
   const field=box.querySelector('.feedback');
   field.hidden=false;
+  if (success&&!exam) window.tetEffects?.spark(correct.nextElementSibling);
   field.innerHTML=`<strong class="${success?'good':'bad'}">${!picked?'Chưa trả lời':success?'Chính xác':'Chưa đúng'}. Đáp án ${correct.nextElementSibling.textContent}.</strong> ${esc(q.reason)} ${exam?`<a href="#${active.id}/${q.lesson}">Xem bài ${q.lesson}</a>`:`<button type="button" data-retry="${q.id}">Thử lại</button>`}`;
   math(field);
   return success;
@@ -251,12 +252,14 @@ function go() {
       const mark=$('#mark');
       mark.textContent=progress[l.key]?'✓ Đã học':'Đánh dấu đã học';
       mark.setAttribute('aria-pressed', String(progress[l.key]));
+      if (progress[l.key]) window.tetEffects?.spark(mark);
       const item=selected.querySelector('span');
       item.textContent=progress[l.key]?'✓':pad(l.number);
       item.classList.toggle('done',progress[l.key]);
       $('.meter').innerHTML=completed(c);
     };
   }
+  window.tetEffects?.mountBanner($('.shelf-title'));
   main.focus({preventScroll:true});
   const exercise=route==='tuhoc' && Number.isInteger(+session) && main.querySelectorAll('.case')[Number(session)-1];
   if(exercise || (location.hash.endsWith('/minhhoa') && $('#experiment'))) {
@@ -266,6 +269,16 @@ function go() {
   }
   else window.scrollTo(0,0);
 }
+main.addEventListener('keydown',e=>{
+  if (e.defaultPrevented||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||!/^[1-4]$/.test(e.key)) return;
+  const choices=e.target.closest('.choices');
+  if (!choices) return;
+  const input=choices.querySelectorAll('input')[Number(e.key)-1];
+  if (!input||input.disabled) return;
+  e.preventDefault();
+  input.focus({preventScroll:true});
+  input.click();
+});
 main.addEventListener('change',e=>{
   const box=e.target.closest('[data-q]');
   if(!box)return;
@@ -336,10 +349,10 @@ function printExam(c) {
     // Stable key for the printed question sheet and its answer page.
     const offset=Array.from(q.prompt).reduce((n,ch)=>(n*31+ch.codePointAt(0))%65521,i)%4;
     const choices=q.choices.slice(offset).concat(q.choices.slice(0,offset));
-    return {q,choices,answer:'ABCD'[choices.indexOf(q.choices[0])]};
+    return {q,choices,answer:choices.indexOf(q.choices[0])+1};
   });
   return `<section class="paper exam-print"><h2>Đề tự kiểm tra</h2><p>Mỗi câu đúng được 1 điểm. Hãy chọn một phương án trước khi xem đáp án ở phần sau.</p>
-    ${questions.map(({q,choices},i)=>`<section class="print-q"><h3>${i+1}. ${esc(q.prompt)}</h3><ol type="A">${choices.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>`).join('')}</section>
+    ${questions.map(({q,choices},i)=>`<section class="print-q"><h3>${i+1}. ${esc(q.prompt)}</h3><ol>${choices.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>`).join('')}</section>
     <section class="paper exam-key"><h2>Đáp án và giải thích</h2>
-    ${questions.map(({q,answer},i)=>`<p><b>${i+1}. ${answer} · Bài ${q.lesson}.</b> ${esc(q.reason)}</p>`).join('')}</section>`;
+    ${questions.map(({q,answer},i)=>`<p><b>${i+1}. Đáp án ${answer} · Bài ${q.lesson}.</b> ${esc(q.reason)}</p>`).join('')}</section>`;
 }

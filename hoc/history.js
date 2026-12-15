@@ -463,13 +463,12 @@ const historyNotes={
 
 function historyWorkbook(c){
   const packs=c.packs.filter(p=>!p.alias);
-  const letters='ABCD';
   const shift=(i,n)=>(i*7+Math.floor(i/5)+n)%4;
   return `<div class="reading solo ls-book">
     <div class="print-actions"><button type="button" class="solid" id="print">In hoặc lưu PDF</button><a href="hoc/lsd-de.pdf" download>Tải PDF ${icon('arrow-down')}</a></div>
     <section class="titlepage">
       <div class="eyebrow">KTVXL · Lịch sử Đảng Cộng sản Việt Nam</div>
-      <h2>Luyện theo bộ đề</h2><p>${packs.reduce((a,p)=>a+p.items.length,0)} lượt câu hỏi, có nội dung lặp giữa các nguồn. Sau mỗi bộ có đáp án, giải thích và số bài để ôn lại. Chữ cái đáp án chỉ dùng trong bản này vì trên web các lựa chọn được đảo thứ tự.</p>
+      <h2>Luyện theo bộ đề</h2><p>${packs.reduce((a,p)=>a+p.items.length,0)} lượt câu hỏi, có nội dung lặp giữa các nguồn. Sau mỗi bộ có đáp án, giải thích và số bài để ôn lại. Số thứ tự đáp án chỉ dùng trong bản này vì trên web các lựa chọn được đảo thứ tự.</p>
       ${packs.map(p=>`<h3><a href="index.html?mon=lsd&amp;bo=${p.id}">${p.title} · ${p.items.length} câu</a></h3><p>${p.note}</p>`).join('')}
       <p>Đề giữa kỳ in theo thứ tự HTML. Trang web cũng hỗ trợ thứ tự trong PDF. Những câu thiếu lựa chọn, mơ hồ hoặc có đáp án không khớp giáo trình đã được biên tập để luyện tập. Điểm tự làm không thay thế điểm học phần.</p>
     </section>
@@ -477,8 +476,8 @@ function historyWorkbook(c){
       const rows=p.items.map((q,i)=>({...q,number:i+1,key:shift(i,q.lesson)}));
       return `<section class="paper" id="pack-${p.id}"><h2>${p.title}</h2>
         ${rows.map(({prompt,choices,number,key})=>`<div class="ls-item"><b>${number}. ${esc(prompt)}</b>
-          <ol type="A">${choices.map((_,j)=>`<li>${esc(choices[(4+j-key)%4])}</li>`).join('')}</ol></div>`).join('')}</section>
+          <ol>${choices.map((_,j)=>`<li>${esc(choices[(4+j-key)%4])}</li>`).join('')}</ol></div>`).join('')}</section>
         <section class="paper"><h2>${p.title} · Đáp án</h2>
-        ${rows.map(({number,key,lesson,reason})=>`<div class="ls-item"><b>${number}. ${letters[key]} · Bài ${pad(lesson)}.</b> ${esc(reason)}</div>`).join('')}</section>`;
+        ${rows.map(({number,key,lesson,reason})=>`<div class="ls-item"><b>${number}. Đáp án ${key+1} · Bài ${pad(lesson)}.</b> ${esc(reason)}</div>`).join('')}</section>`;
     }).join('')}${sources(c)}</div>`;
 }
