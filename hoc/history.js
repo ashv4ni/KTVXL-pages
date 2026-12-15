@@ -90,7 +90,7 @@ const historyCases=[
 ];
 function historyRelated(l){
   const links=historyCases.map((numbers,i)=>numbers.includes(l.number)?`<a href="#lsd/tuhoc/${i+1}">${esc(practicum.lsd[i][0])} ${icon('arrow-right')}</a>`:'').join('');
-  return `<div class="net-rel"><b>Thử viết một đoạn</b>${links||`<a href="#lsd/56">Lập luận từ chứng cứ ${icon('arrow-right')}</a>`}</div>`;
+  return `${historyQuestionLinks(l)}<div class="net-rel"><b>Thử viết một đoạn</b>${links||`<a href="#lsd/56">Lập luận từ chứng cứ ${icon('arrow-right')}</a>`}</div>`;
 }
 const historyTerms=[
   [2,'Đường lối','Hệ thống quan điểm, mục tiêu và phương hướng lớn cho một thời kỳ. Để phân tích, giải thích vấn đề mà đường lối ấy cần giải quyết.'],
@@ -124,6 +124,7 @@ function historyReference(print=false){
     ['Các kỳ đại hội I–XIII',historyCongresses.map(([n,k,t,place,name,why])=>[n,'Đại hội '+k,t+' · '+place,name+'. '+why]),'Tên người giữ chức Tổng Bí thư khi bắt đầu khóa, riêng khóa III là Bí thư thứ nhất.'],
     ['Niên biểu · '+historyMilestones.length+' mốc',historyMilestones,'Đọc từ trái sang phải. Thử che lời giải thích rồi nêu điều thay đổi sau mỗi sự kiện.']
   ];
+  if(print)groups.unshift(['Đọc kỹ tư liệu',Object.entries(historyNotes).map(([n,t])=>[+n,'Bài '+pad(n),termCourses.lsd.lessons[n-1].title,t]),'Đọc cùng bài tương ứng. Các mốc bổ sung dùng để phân biệt những phương án gần nhau trong bộ đề.']);
   return groups.map(([title,items,intro])=>`<details class="net-glossary ls-index" ${print?'open':''}><summary>${title}</summary>
     <p>${intro}</p><dl>${items.map(([n,date,label,why])=>`<div><dt>${date}</dt><dd>${label?'<b>'+label+'</b> · ':''}${why} <a href="#lsd/${n}">Bài ${pad(n)}</a></dd></div>`).join('')}</dl></details>`).join('');
 }
@@ -140,14 +141,14 @@ function historyMap(c){
     <div class="eyebrow">3 chương · ${c.lessons.length} bài học · ${Object.keys(historyLabs).length} hoạt động</div>
     <h2>Vì sao đường lối thay đổi?</h2><p>${esc(c.guide)}</p>
     <div class="actions"><a class="solid" href="#lsd/${next?.number||'tuhoc'}">${next?`Học bài ${pad(next.number)}`:'Làm bài tổng hợp'} ${icon('arrow-right')}</a>
-    <a href="index.html?mon=lsd">Luyện ${allQuiz(c).length} câu</a><a href="hoc/lsd.pdf" download>Tải sách tự học ${icon('arrow-down')}</a></div></header>
+    <a href="index.html?mon=lsd">Luyện ${allQuiz(c).length} câu theo bài</a><a href="index.html?mon=lsd&amp;bo=230">Bộ 230 câu</a><a href="hoc/lsd.pdf" download>Tải sách tự học ${icon('arrow-down')}</a></div></header>
     <section class="ls-chronicle" aria-label="Duyệt niên biểu">
       <div class="ls-nav"><label for="ls-event">Dòng thời gian</label><select id="ls-event">${historyMilestones.map(([,time,title],i)=>`<option value="${i}">${time} · ${title}</option>`).join('')}</select>
       <button type="button" aria-label="Mốc trước">${icon('arrow-left')}</button><button type="button" aria-label="Mốc sau">${icon('arrow-right')}</button></div>
       <div class="ls-cursor"></div><div class="ls-caption" aria-live="polite"></div>
     </section>
     <nav class="ls-shortcuts" aria-label="Hoạt động chọn lọc">${[[11,'Hai văn kiện 1930'],[18,'Tháng Tám ở ba đô thị'],[30,'Hai miền 1954–1975'],[43,'Hộ nông dân và khoán']].map(([n,t])=>`<a href="#lsd/${n}/minhhoa">${t} ${icon('arrow-up-right')}</a>`).join('')}</nav>
-    ${historyReference()}
+    ${historyPacks(c)}${historyReference()}
     <details><summary>${practicum.lsd.length} bài tự luận có thang điểm</summary><div class="net-series"><ol>${practicum.lsd.map(([title],i)=>`<li><a href="#lsd/tuhoc/${i+1}">${esc(title)}</a></li>`).join('')}</ol></div></details>
     <div class="net-paths"><p><b>Học từ đầu</b>Học <a href="#lsd/1">cách đọc chứng cứ</a> trước khi học thuộc ngày tháng. Cuối mỗi phần, tự kể lại một bước chuyển rồi chọn bài tự luận để kiểm tra.</p>
     <p><b>Ôn trước khi thi</b>Thử <a href="#lsd/56/minhhoa">xếp lại sự kiện</a>, <a href="#lsd/54/minhhoa">so hai đại hội</a> rồi làm <a href="#lsd/kiemtra">đề riêng 10 câu</a>. Phạm vi đến Đại hội XIII theo bài giảng.</p></div>
@@ -307,7 +308,7 @@ function historyCompare(n){
   };
 }
 function historyIllustration(n,print){
-  if(!print)return '';
+  if(!print)return historyNotes[n]?`<section class="ls-reading"><h3>Đọc kỹ tư liệu</h3><p>${esc(historyNotes[n])}</p></section>`:'';
   if(historySites[n])return `<figure class="ls-places">${historyPlaces(n)}<figcaption>Vị trí tương đối, không theo tỷ lệ.</figcaption></figure>`;
   return [11,21,26,30,49].includes(n)?`<div class="ls-sample">${historyPairView(n,1)}</div>`:'';
 }
@@ -374,4 +375,110 @@ const historyLabs={
 };
 function historyReviewLinks(i){
   return `<div class="net-rel"><b>Ôn lại</b>${historyCases[i].map(n=>`<a href="#lsd/${n}">Bài ${pad(n)} · ${esc(termCourses.lsd.lessons[n-1].title)}</a>`).join('')}</div>`;
+}
+function historyQuestions(n){
+  return termCourses.lsd.packs.filter(p=>!p.alias).flatMap(p=>p.items.map((q,i)=>({q,pack:p,number:i+1}))).filter(({q})=>q.lesson===n);
+}
+function historyQuestionLinks(l){
+  const items=historyQuestions(l.number);
+  if(!items.length)return '';
+  return `<details class="ls-bank"><summary>${items.length} câu từ tài liệu liên quan đến bài ${pad(l.number)}</summary>
+    ${items.map(({q,pack,number})=>`<a href="index.html?mon=lsd&amp;bo=${pack.id}&amp;cau=${number}">
+      <small>${pack.title} · Câu ${number}</small>${esc(q.prompt)}</a>`).join('')}</details>`;
+}
+function historyPacks(c){
+  return `<section class="ls-packs" aria-label="Luyện theo tài liệu">
+    <h3>Luyện theo tài liệu</h3>
+    <p>Số câu theo từng tệp. Các bộ có thể hỏi lại cùng sự kiện. Chọn số trong bảng câu hỏi để tra theo đề, hoặc lọc theo chương.</p>
+    <div>${c.packs.map(p=>`<a href="index.html?mon=lsd&amp;bo=${p.id}">${p.title} ${icon('arrow-up-right')}<b>${p.items.length} câu</b></a>`).join('')}</div>
+    <p><a href="#lsd/in-de">Xem bản in bộ đề</a> · <a href="hoc/lsd-de.pdf" download>Tải PDF câu hỏi và lời giải ${icon('arrow-down')}</a></p>
+    <details><summary>Đối chiếu 13 tệp và các chỗ đã hiệu đính</summary>
+      <p><b>Học lý thuyết.</b> 56 bài theo Giáo trình 2021–2022 và Bài giảng môn Lịch sử Đảng (PPT và PDF). GT và BG đánh số theo trang PDF. Đây là bài học biên soạn lại, các nhận định gắn với phạm vi giáo trình. Phần bổ sung đặt trong mục “Đọc kỹ tư liệu” của từng bài.</p>
+      <p><b>Bộ 230.</b> Đối chiếu cả hai bản 230-cau-Trac-nghiem-Su (DOCX và PDF) và Ôn-tập-trắc-nghiệm-Tham-khảo (DOC). Câu 147 lặp câu 101, được chuyển thành câu hỏi ngược. Câu 157 và 212 thiếu lựa chọn, câu 201 dính chữ và 206 trống một phương án. Các câu đã được biên tập để chọn được một đáp án khi đảo thứ tự.</p>
+      <p><b>Đề thi.</b> KIỂM TRA GIỮA KỲ (HTML) và giữa-kỳ.pdf có cùng 50 câu, khác thứ tự. Hai cách xem chia sẻ kết quả từng câu. TRAC-NGHIEP-LS_2.pdf có 50 câu khác theo thứ tự trên 45 trang. Nội dung từ ảnh được diễn đạt lại, có bổ sung phương án nhiễu.</p>
+      <p><b>Ghi chú.</b> Trắc nghiệm LSĐCSVN.docx gồm 36 câu chương I, 9 mục chương II và 10 mục chương III. Bộ “Ghi chú và Đại hội XI” chuyển 32 ý trong luu-y.pdf, 20 ý trong ôn tập.docx và phần so sánh trong Đại hội XI có điểm gì khác biệt.txt thành câu hỏi.</p>
+      <p><b>Những chỗ dễ học nhầm.</b> Chọn số để xem lời giải sau khi làm. Mốc <a href="index.html?mon=lsd&amp;bo=230&amp;cau=10">báo Thanh Niên</a>, <a href="index.html?mon=lsd&amp;bo=230&amp;cau=71">hai tên gọi 1944–1945</a>, <a href="index.html?mon=lsd&amp;bo=230&amp;cau=168">Trung ương 6 khóa IV</a>, <a href="index.html?mon=lsd&amp;bo=230&amp;cau=181">gia nhập WTO</a> và <a href="index.html?mon=lsd&amp;bo=230&amp;cau=222">hội nhập kinh tế quốc tế</a> có chỗ sai hoặc thiếu trong đáp án gốc. Dùng năm, chủ thể và văn bản để kiểm tra. Đáp án trên trang là bản hiệu đính phục vụ tự học.</p>
+    </details>
+  </section>`;
+}
+// Read alongside the text. These also form the study supplement in print.
+const historyNotes={
+  1:'BG tr. 1–5 giới thiệu cấu trúc học phần và tài liệu tham khảo. Hãy phân loại một dòng tư liệu trước khi trích. Nghị quyết giúp xác định chủ trương, luật xác định nội dung được thể chế hóa, thống kê cho biết kết quả theo chỉ tiêu. Một đáp án tô màu trong đề ôn chỉ là gợi ý cần kiểm tra lại. Chẳng hạn ngày công nhận tư cách thành viên phải tra hồ sơ của chính tổ chức đó.',
+  2:'Thử ghi nguồn theo bốn ô gồm tên văn kiện, cơ quan, thời điểm, phạm vi. Ví dụ Nghị quyết 10 của Bộ Chính trị tháng 4/1988 về nông nghiệp và Nghị quyết 10 của Trung ương khóa XII tháng 6/2017 về kinh tế tư nhân. Tìm cùng số 10 sẽ cho hai kết quả, thêm khóa và nội dung mới phân biệt được.',
+  3:'Khi đặt bối cảnh quốc tế cạnh Việt Nam, hãy dùng hai đường thời gian. Một đường có Cách mạng Nga năm 1917, Quốc tế Cộng sản năm 1919 và vấn đề dân tộc, thuộc địa năm 1920. Đường kia theo dõi hành trình và hoạt động của Nguyễn Ái Quốc. Điểm gặp nhau là việc tiếp cận và lựa chọn một cách giải thích mới cho vấn đề độc lập, thông qua báo chí và tổ chức chính trị.',
+  4:'Hãy tách ba câu hỏi về năm 1858, 1884 và 1897. Năm 1858 mở đầu cuộc xâm lược. Các hiệp ước năm 1862, 1874, 1883 và 1884 cho thấy quá trình nhà Nguyễn từng bước nhượng bộ. Hiệp ước Patenôtre ký ngày 6/6/1884. Từ 1897, mô hình khai thác thuộc địa tạo ra thay đổi về nghề nghiệp, đất đai và phân tầng xã hội. Một giai cấp có thể mới xuất hiện nhưng chưa đông nhất, như công nhân so với nông dân.',
+  5:'Đặt câu hỏi ai hưởng ứng và họ muốn bảo vệ điều gì. Ba Đình, Bãi Sậy, Hương Khê gắn với Cần Vương. Ở Yên Thế, nông dân bảo vệ cuộc sống và đất đai. Cách gọi “cốt cách phong kiến” trong bộ đề mô tả giới hạn về khuynh hướng, không biến Yên Thế thành một cuộc khởi nghĩa Cần Vương. Phan Bội Châu gắn với Đông Du, Phan Châu Trinh với cải cách. Nguyễn Thái Học gắn với Việt Nam Quốc dân Đảng và mốc Yên Bái năm 1930.',
+  6:'Đừng gộp bản Yêu sách năm 1919 với luận cương năm 1920. Văn bản đầu đặt yêu cầu quyền dân sự và pháp lý trước các nước thắng trận. Văn bản sau gợi cách giải quyết quan hệ giữa phong trào công nhân và phong trào giải phóng thuộc địa. Việc bỏ phiếu tại Tours là bằng chứng về lựa chọn tổ chức. Đánh giá về Cách mạng Nga trong Đường Kách mệnh là một nguồn xuất hiện muộn hơn, năm 1927.',
+  7:'Lập hai cột Paris và Quảng Châu. Ở Paris có Hội Liên hiệp thuộc địa năm 1921 và báo Le Paria năm 1922. Tại Quảng Châu, sự kiện Phạm Hồng Thái ở Sa Diện tháng 6/1924 có trước khi Nguyễn Ái Quốc đến từ Liên Xô tháng 11. Cộng sản đoàn là nhóm nòng cốt của Hội Thanh niên. Báo Thanh Niên số đầu ngày 21/6/1925 là mốc của báo chí cách mạng Việt Nam. Vô sản hóa cuối năm 1928 đưa cán bộ gần hơn với đời sống công nhân.',
+  8:'Theo GT tr. 26–28, tháng 6/1929 gắn với Đông Dương Cộng sản Đảng ở Hà Nội, tháng 9 với Tuyên đạt về Đông Dương Cộng sản Liên đoàn của những người cộng sản trong Tân Việt, tháng 11 với An Nam Cộng sản Đảng ở Khánh Hội. Tại hội nghị hợp nhất, ngoài Chánh cương và Sách lược còn có Chương trình tóm tắt và Điều lệ vắn tắt. Vì vậy số tổ chức xuất hiện, số tổ chức dự họp và số văn kiện là ba số khác nhau.',
+  9:'Trong đề 230, câu 16 hỏi ưu tiên, câu 18 hỏi nội dung, câu 61 hỏi phương hướng dài hạn. Câu trả lời về độc lập nêu ưu tiên. Một câu nêu đồng thời độc lập và ruộng đất có thể mô tả nhiều nhiệm vụ đúng nhưng chưa cho biết thứ tự. Khi hỏi phương hướng, cần nối cách mạng dân quyền và thổ địa với mục tiêu được Cương lĩnh xác định về sau.',
+  10:'Phân biệt nguyên nhân của sự bất mãn với nguyên nhân khiến nhiều cuộc đấu tranh kết nối. Khủng hoảng và thuế nặng gây khó khăn đời sống. Theo giáo trình, tổ chức và sự lãnh đạo của Đảng góp phần phối hợp hành động. Đó là cơ sở của cách gọi “tổng diễn tập đầu tiên”. Ngày 18/11/1930, chỉ thị về Hội Phản đế đồng minh nêu yêu cầu mở rộng tập hợp lực lượng.',
+  11:'Có thể kiểm tra cách hiểu bằng trường hợp một trí thức yêu nước không thuộc công nhân hay nông dân. Cách xác định hai động lực cơ bản chưa trả lời việc tranh thủ trí thức. Sách lược đầu năm đề cập trực tiếp đến nhóm này. Đó là lý do câu 62 hỏi về tập hợp lực lượng, dù các văn kiện có điểm chung về phương hướng.',
+  12:'Ở GT tr. 37–38 có ba tầng khôi phục. Lê Hồng Phong cùng các đồng chí tham gia khôi phục liên lạc và công bố Chương trình hành động ngày 15/6/1932. Đầu năm 1934 có Ban Chỉ huy ở ngoài. Tháng 3/1935 Đại hội I họp tại Ma Cao. Cách ghi tắt “ban lãnh đạo năm 1932” trong ôn tập.docx không đủ để suy ra ngày lập Ban Chỉ huy ở ngoài.',
+  13:'Đại hội VII Quốc tế Cộng sản khai mạc tháng 7/1935 tại Moskva. Thay đổi chính trị ở Pháp năm 1936 mở thêm khả năng công khai, nhưng tổ chức bí mật vẫn tồn tại. Tháng 7/1936 chủ trương lập Mặt trận thống nhất nhân dân phản đế Đông Dương. Tên Mặt trận Dân chủ Đông Dương được dùng từ tháng 3/1938. Năm 1939 Nguyễn Văn Cừ viết Tự chỉ trích để rút kinh nghiệm từ hoạt động thực tế.',
+  14:'Chỗ “11/1039” trong luu-y.pdf phải đọc là tháng 11/1939. Tại Bà Điểm, Trung ương 6 đặt vấn đề chính quyền cộng hòa dân chủ và Mặt trận thống nhất dân tộc phản đế Đông Dương. Khi Nhật vào Đông Dương tháng 9/1940, tình thế lại thay đổi. Thứ tự cần nhớ là Bắc Sơn 27/9, Trung ương 7 ở Đình Bảng tháng 11, Nam Kỳ 23/11 và Đô Lương 13/1/1941.',
+  15:'Hội nghị từ 10 đến 19/5/1941 do Nguyễn Ái Quốc chủ trì, bầu Trường Chinh làm Tổng Bí thư. Có ba cách ra câu hỏi. Giải phóng dân tộc là nhiệm vụ hàng đầu. Chuẩn bị khởi nghĩa là công tác trung tâm. Việt Minh là hình thức mặt trận, trong đó các hội quần chúng thường mang tên cứu quốc. Chủ trương thành lập nước Việt Nam Dân chủ Cộng hòa năm 1941 phải phân biệt với việc tuyên bố thành lập nước năm 1945.',
+  16:'Tách hoạt động văn hóa với tổ chức lực lượng. Lịch sử nước ta của Hồ Chí Minh dùng thơ để phổ biến lịch sử. Đề cương về văn hóa năm 1943 của Trường Chinh đặt vấn đề dân tộc, khoa học và đại chúng. Tiếp đến có chỉ thị Sửa soạn khởi nghĩa tháng 5/1944. Đội Việt Nam Tuyên truyền Giải phóng quân thành lập 22/12/1944, còn Việt Nam Giải phóng quân hình thành tháng 5/1945.',
+  17:'Hội nghị Ban Thường vụ Trung ương mở rộng tháng 3/1945 và chỉ thị ngày 12/3 phản ánh tình thế mới sau đảo chính. Ở Bắc Bộ và Bắc Trung Bộ, yêu cầu giải quyết nạn đói tạo ra sự hưởng ứng rộng rãi. Ban Thường vụ Trung ương triệu tập Hội nghị quân sự cách mạng Bắc Kỳ tại Hiệp Hòa tháng 4. Đề dễ đổi cơ quan triệu tập hội nghị này với Tổng bộ Việt Minh ở mốc tháng Tám.',
+  18:'Tân Trào thuộc Sơn Dương, Tuyên Quang theo địa danh lịch sử. Bản ghi chú đảo thành “Dương Sơn”. Tổng bộ Việt Minh triệu tập Quốc dân Đại hội, nơi các đại biểu tán thành chủ trương tổng khởi nghĩa. Khi gặp câu hỏi về chính quyền lúc ấy, cần phân biệt Pháp đã bị Nhật đảo chính tháng 3 với chính quyền thân Nhật trong tháng 8.',
+  19:'Dùng phép thử phản chứng. Nếu chỉ nêu Nhật đầu hàng, lập luận chưa giải thích vì sao có sẵn các tổ chức quần chúng. Nếu chỉ nêu nhiều năm chuẩn bị, lập luận chưa giải thích vì sao chọn tháng Tám. Đặt chuỗi 1941, tháng 3/1945 và tháng 8/1945 cạnh nhau để chỉ rõ điều kiện cần tích lũy và điều kiện mới xuất hiện.',
+  20:'Sáu việc phiên họp Chính phủ 3/9/1945 đề cập là chống đói, chống mù chữ, tổ chức tổng tuyển cử, giáo dục lại tinh thần nhân dân, xử lý các thứ thuế bất hợp lý và vấn đề thuốc phiện, bảo đảm tự do tín ngưỡng và đoàn kết lương giáo. Chống nạn mù chữ và xây dựng nếp sống mới thuộc lĩnh vực văn hóa. Cử tri bầu Quốc hội ngày 6/1/1946. Kỳ họp đầu tiên diễn ra ngày 2/3 tại Nhà hát Lớn Hà Nội. Hiến pháp ngày 9/11 có 7 chương, 70 điều.',
+  21:'Trong thời kỳ hòa hoãn với quân Trung Hoa Dân quốc, nhượng bộ có cả mặt chính trị và kinh tế, từ ghế đại biểu cho Việt Quốc, Việt Cách đến lương thực và tiền tệ. Sau Hiệp ước Trùng Khánh ngày 28/2/1946, Hiệp định Sơ bộ dùng cụm “quốc gia tự do”, có chính phủ, nghị viện, quân đội và tài chính riêng, trong Liên bang Đông Dương và Liên hiệp Pháp. Vì vậy không được diễn giải thành sự công nhận độc lập hoàn toàn.',
+  22:'BG tr. 72–74 chia chương II tại mốc 1954. Bên trong chặng đầu, hãy sắp ba văn bản theo chức năng. Chỉ thị tháng 12/1946 nêu chủ trương. Lời kêu gọi giải thích quyết định với nhân dân. Các bài viết của Trường Chinh in thành sách tháng 9/1947 hệ thống hóa thành lý luận. Một đề hỏi “tác giả” cần xác định đúng văn bản trước khi chọn tên.',
+  23:'Để nhớ ngày 15/10/1947, gắn chỉ thị về cuộc tiến công mùa đông của Pháp với Việt Bắc. Tháng 6/1950 mới có chủ trương mở chiến dịch Biên giới nhằm khắc phục thế bị bao vây và mở rộng liên lạc. Hòa Bình là mốc cuối 1951 đến đầu 1952. Ba tên này có thể xuất hiện cạnh nhau trong phương án dù cách nhau nhiều năm.',
+  24:'Điều lệ nói về tổ chức. Chính cương năm 1951 phân tích tính chất xã hội, đối tượng, nhiệm vụ và lực lượng. Chính cương nêu nền tảng đoàn kết gồm công nhân, nông dân và lao động trí thức. Tháng 3/1951 Việt Minh và Hội Liên hiệp quốc dân Việt Nam thống nhất thành Mặt trận Liên Việt. Phân biệt sự kiện này với quyết định mỗi nước Đông Dương có một đảng riêng tại Đại hội II.',
+  25:'Một phong trào có thể có hai ngày khởi đầu theo hai loại văn bản. Ngày 27/3/1948 Ban Thường vụ Trung ương ra chỉ thị về thi đua ái quốc. Ngày 11/6 Hồ Chí Minh ra lời kêu gọi. Tháng 7 có Hội nghị văn hóa toàn quốc lần hai. Bài Dân vận ngày 15/10/1949 mang bút danh X.Y.Z. Tháng 11/1953 Trung ương 5 khóa II thông qua Cương lĩnh ruộng đất trước khi Quốc hội thông qua luật.',
+  26:'Chiến dịch Điện Biên Phủ kéo dài 56 ngày đêm. Lấy 19 ngày còn lại của tháng 3 kể từ 13/3, cộng 30 ngày tháng 4 và 7 ngày tháng 5. Ngày 8/5 hội nghị quốc tế bắt đầu bàn về Đông Dương. Hiệp định đình chỉ chiến sự ở Việt Nam mang ngày 20/7, Tuyên bố cuối cùng mang ngày 21/7. Dự kiến tổng tuyển cử tháng 7/1956 thuộc nội dung về giải pháp chính trị.',
+  27:'Đề về ý nghĩa quốc tế hay có phương án quá rộng. “Góp phần làm tan rã” mô tả một tác động trong quá trình kéo dài ở nhiều thuộc địa. “Mọi thuộc địa đều giành độc lập vào năm 1954” là khẳng định khác, cần chứng minh cho từng nước. Khi gặp phương án tổng hợp, thử lần lượt từng mệnh đề theo đúng phạm vi thời gian.',
+  28:'Tiếp quản Hà Nội ngày 10/10/1954 và khôi phục sản xuất là hai nhiệm vụ khác nhau. Trong kế hoạch 1955–1957, nếu cơ sở tư nhân còn góp phần cung ứng hàng thiết yếu thì loại bỏ ngay có thể làm nguồn hàng giảm. Đây là lý do cần đọc riêng chính sách khôi phục kinh tế và giai đoạn cải tạo tiếp sau.',
+  29:'Ghép bốn mốc khác chức năng. Đề cương do Lê Duẩn soạn năm 1956 là bước nghiên cứu. Hội nghị 15 năm 1959 đưa ra chủ trương. Luật 10/59 của chính quyền Ngô Đình Diệm thuộc bối cảnh chính trị miền Nam. Phong trào Đồng khởi lan rộng trong năm 1960, trước khi Mặt trận Dân tộc Giải phóng miền Nam ra đời ngày 20/12/1960.',
+  30:'Đại hội III họp từ 5 đến 10/9/1960. Một nhóm đề hỏi mục tiêu công nghiệp hóa ở miền Bắc. Vấn đề là chuyển nền sản xuất nhỏ sang sản xuất có cơ sở kỹ thuật hiện đại hơn. Vì vậy văn kiện xác định công nghiệp hóa là nhiệm vụ trung tâm trong thời kỳ quá độ. Cụm “quyết định nhất” trong câu khác lại hỏi vai trò của miền Bắc đối với cả nước.',
+  31:'Tháng 1/1961 là mốc tổ chức lại Trung ương Cục miền Nam sau Genève. Cơ quan cùng tên đã từng tồn tại trong kháng chiến chống Pháp. Khi so chủ trương năm 1959 với các nghị quyết năm 1961 và 1962, chú ý sự thay đổi trong đánh giá quan hệ giữa đấu tranh chính trị và đấu tranh vũ trang sau Đồng khởi.',
+  32:'Nghị quyết của Bộ Chính trị tháng 12/1967 và việc Hội nghị Trung ương 14 thông qua vào tháng 1/1968 là hai khâu của một quá trình. Khi đề hỏi “quyết định” hay “thông qua nghị quyết của Bộ Chính trị”, hãy tìm đúng chủ thể trước khi chọn tháng. Trong phân tích kết quả, tách chuyển biến ngoại giao khỏi tổn thất thực tế.',
+  33:'Ba sẵn sàng là phong trào thanh niên từ năm 1964. Ba đảm đang của phụ nữ diễn ra từ 1965, ban đầu mang tên Ba đảm nhiệm. Những phong trào này minh họa thay đổi phân công lao động ở hậu phương. Với tháng 12/1972, 12 ngày đêm thường được tính 18–29/12, đến sáng 30/12 có tuyên bố ngừng ném bom từ vĩ tuyến 20 trở ra.',
+  34:'Hãy phân biệt thời điểm mở đàm phán, ký văn bản và thực hiện cam kết. Năm 1968 bắt đầu đàm phán, đầu 1973 ký hiệp định. Việc quân Mỹ và đồng minh rút làm thay đổi tương quan lực lượng. Sự tồn tại của hai chính quyền ở miền Nam sau ký kết giải thích vì sao chưa thể coi 27/1/1973 là ngày kết thúc chiến tranh trong nước.',
+  35:'Trong bộ LS 2, câu 25 hỏi điều kiện “nếu thời cơ đến”. Trước đó có dự kiến hai năm, sau Phước Long chủ trương tính cả khả năng hoàn thành trong năm 1975. Đến tháng 3 tình hình thay đổi, quyết định rút ngắn trở nên cụ thể. Phân biệt dự kiến có điều kiện với quyết định được đưa ra khi điều kiện đã hội đủ.',
+  36:'Đề giữa kỳ dùng hai kiểu chứng cứ. Câu hỏi về ý nghĩa trong nước có thể trả lời bằng thay đổi về lãnh thổ và điều kiện thống nhất. Câu trích diễn văn Đại hội IV lại yêu cầu nhận ra cách đánh giá hồi cố về năm 1975. Thời điểm của sự kiện và thời điểm văn bản tổng kết không trùng nhau.',
+  37:'Một quyết định chính trị cần được chuyển thành thủ tục để cử tri tham gia. Sau hiệp thương tháng 11/1975, Bộ Chính trị ra Chỉ thị 228 ngày 3/1/1976. Ngày 25/4 bầu Quốc hội. Kỳ họp thứ nhất diễn ra từ 24/6 đến 3/7, trong đó ngày 2/7 quyết định tên nước. Đề có thể đổi chỗ bốn thời điểm này.',
+  38:'GT tr. 120 nêu ba cuộc cách mạng về quan hệ sản xuất, khoa học kỹ thuật, tư tưởng và văn hóa. Khoa học và kỹ thuật được gọi là then chốt. Công nghiệp hóa là nhiệm vụ trung tâm. Một cụm nói về vị trí trong ba cuộc cách mạng, cụm kia nói về nhiệm vụ của cả thời kỳ. Kinh tế sản xuất nhỏ và hậu quả chiến tranh là bối cảnh để đánh giá tính khả thi của kế hoạch.',
+  39:'Lập hai cột cho năm 1979. Cột Tây Nam đặt ngày 7/1 trong tiến trình ở Campuchia. Cột phía Bắc đặt ngày 17/2 trong quan hệ Việt Nam và Trung Quốc. Ở cả hai, phân tích thêm tác động đến dân cư, nguồn lực tái thiết và quan hệ quốc tế. Tháng 3/1979 kết thúc một đợt giao tranh lớn, chưa phải lúc mọi căng thẳng biên giới chấm dứt.',
+  40:'Khi đọc Đại hội V, phân biệt nhiệm vụ chiến lược với ưu tiên kinh tế. Xây dựng chủ nghĩa xã hội và bảo vệ Tổ quốc là hai nhiệm vụ chiến lược. Coi nông nghiệp là mặt trận hàng đầu là ưu tiên trong chặng đầu công nghiệp hóa. Hai câu trả lời đúng cho hai cấp độ khác nhau.',
+  41:'Mốc “bung ra” trong ôn tập.docx đúng với Trung ương 6 khóa IV tháng 8/1979. Câu 168 tô Trung ương 7. Tách ý tưởng tháo gỡ rào cản năm 1979, công cụ khoán năm 1981, chủ trương điều chỉnh giá, lương, tiền năm 1985 và nhìn lại cơ cấu đầu tư tháng 8/1986. Chúng cùng giải quyết khó khăn quản lý ở những cấp độ khác nhau.',
+  42:'Tái hiện lựa chọn của một cơ sở sản xuất. Khi đầu vào được cấp, đầu ra được giao và lỗ được bù, động lực tiết kiệm chi phí có thể yếu. Hạch toán khiến chi phí và kết quả gắn hơn với trách nhiệm đơn vị. Việc thừa nhận nhiều thành phần kinh tế mở thêm khả năng sản xuất hàng tiêu dùng ngoài khu vực quốc doanh.',
+  43:'Có ba thay đổi về phạm vi. Luật Đầu tư nước ngoài thông qua cuối 1987, có hiệu lực ngày 9/1/1988, mở kênh huy động vốn. Nghị quyết 10 tháng 4/1988 thay đổi quyền chủ động sản xuất của hộ. Trung ương 6 khóa VI tháng 3/1989 sử dụng khái niệm hệ thống chính trị khi bàn về đổi mới tổ chức. Không phải mọi thay đổi đều diễn ra trong nông nghiệp.',
+  44:'Một câu về Đại hội VII có thể hỏi phương châm, văn kiện hoặc đối ngoại. Phương châm gắn với trí tuệ, đổi mới, dân chủ, kỷ cương, đoàn kết. Hai văn kiện có tầm thời gian khác nhau là Cương lĩnh 1991 và Chiến lược đến năm 2000. Trên phương diện đối ngoại, cụm “muốn là bạn” giúp phân biệt với Đại hội IX.',
+  45:'Ba mốc cho thấy vì sao phải đọc đủ tên hội nghị. Trung ương 2 khóa VII tháng 11/1991 đã nêu thuật ngữ Nhà nước pháp quyền. Hội nghị giữa nhiệm kỳ tháng 1/1994 phát triển chủ trương này. Trung ương 7 khóa VII tháng 7/1994 bàn về công nghiệp và công nghệ, làm rõ khái niệm công nghiệp hóa, hiện đại hóa. Hai hội nghị năm 1994 không diễn ra cùng tháng.',
+  46:'Trung ương 2 khóa VIII tháng 12/1996 coi giáo dục, đào tạo và khoa học, công nghệ là các lĩnh vực cần ưu tiên. Người lao động có kỹ năng giúp sử dụng và tạo công nghệ, nên chỉ mua máy móc chưa đủ. Trung ương 5 khóa VIII năm 1998 tập trung vào văn hóa. Ngày 16/7/1999 Hà Nội được UNESCO vinh danh Thành phố vì hòa bình.',
+  47:'Chiến lược 2001–2010 đặt mục tiêu ra khỏi tình trạng kém phát triển và tạo nền tảng cho công nghiệp hóa. Với chỉ tiêu tăng gấp đôi GDP, cần hỏi so với năm gốc nào, theo giá nào. Kinh tế tri thức đề cập khả năng tạo, phổ biến và dùng tri thức để tăng năng suất. Nhập thiết bị mà chưa làm chủ quy trình không tự bảo đảm kết quả.',
+  48:'Phân biệt ba nấc hội nhập qua GT tr. 149, 157 và phần Đại hội XI. Đại hội IX nói chủ động hội nhập kinh tế quốc tế. Đại hội X thêm yêu cầu tích cực. Đại hội XI mở rộng từ kinh tế sang hội nhập quốc tế. WTO thông qua hồ sơ gia nhập ngày 7/11/2006, tư cách thành viên có hiệu lực 11/1/2007. Trong nước, Đại hội X cho phép đảng viên làm kinh tế tư nhân theo quy định. Trung ương 7 khóa X có Nghị quyết 26 về nông nghiệp, nông dân, nông thôn năm 2008.',
+  49:'Đại hội XI diễn ra từ 12 đến 19/1/2011. Khi so với Đại hội X, đừng viết rằng cả tám đặc trưng đều xuất hiện lần đầu năm 2011. Đến Đại hội X đã có mục tiêu tổng quát và nội dung Nhà nước pháp quyền trong danh mục. Bản 2011 đặt dân chủ trước công bằng. Khi so với bản 1991, điểm dễ thấy hơn là số đặc trưng tăng từ sáu lên tám.',
+  50:'Theo tài liệu so sánh Đại hội X và XI, hãy đọc Chiến lược 2011–2020 ở ba cấp. Quan điểm là phát triển nhanh gắn với bền vững và tự chủ. Đột phá là giải quyết hạn chế về thể chế, nhân lực và hạ tầng. Định hướng triển khai là cơ cấu lại kinh tế, cải cách hành chính, chống lãng phí, phát huy quyền làm chủ. Khi rút kinh nghiệm, xét hiệu quả tăng trưởng, công bằng, xây dựng tổ chức và khả năng điều chỉnh chỉ đạo.',
+  51:'Đại hội XII dùng phương châm đoàn kết, dân chủ, kỷ cương, đổi mới. Vai trò kinh tế tư nhân được diễn đạt là một động lực quan trọng. Chỉ thị 05 ngày 15/5/2016 nêu cả tư tưởng, đạo đức và phong cách Hồ Chí Minh. Nghị quyết 05 cùng năm có nội dung về tăng trưởng. Với câu hỏi quốc phòng và an ninh, nhận diện mục tiêu bảo vệ độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ, Đảng, Nhà nước và nhân dân.',
+  52:'Đọc số văn bản theo ba phần. Hai chữ số đầu của 34/2018/QH14 là số thứ tự, 2018 là năm ban hành, QH14 chỉ khóa Quốc hội. Luật 34 sửa đổi, bổ sung một số điều của Luật Giáo dục đại học. Luật 24/2018/QH14 là Luật An ninh mạng, hiệu lực từ 1/1/2019. Hai luật khác thường đi thành cặp trong đề là Luật Sở hữu trí tuệ 50/2005/QH11 và Luật Phòng, chống tham nhũng 55/2005/QH11.',
+  53:'GT tr. 199 dùng mốc năm 2018 khi ghi Việt Nam có quan hệ ngoại giao với 188 trong 193 thành viên Liên hợp quốc. BG tr. 202 nêu thu nhập bình quân trên 2.500 USD và mức tăng GDP 7,08% cùng năm. Ba số có mẫu số và đơn vị khác nhau. Số nước có quan hệ ngoại giao chỉ phản ánh bề rộng quan hệ, chưa đo được hiệu quả hợp tác.',
+  54:'Đề ghi chú phân biệt ba đột phá chiến lược với ba nội dung đột phá xây dựng Đảng gồm hoàn thiện thể chế và công tác cán bộ, dân chủ gắn kỷ cương và sáng tạo, chống tham nhũng và tiêu cực. Nghị quyết đặt mục tiêu tăng năng suất lao động xã hội bình quân trên 6,5% mỗi năm trong 2021–2025. Nhiệm vụ ứng phó COVID-19 trong văn kiện năm 2021 gắn với phục hồi kinh tế và xã hội. Nhận định về cơ đồ, tiềm lực, vị thế và uy tín là tổng kết 35 năm Đổi mới.',
+  55:'So sánh hai bằng chứng về vai trò nhân dân. Năm 1946, bỏ phiếu tạo cơ sở đại diện của cơ quan lập pháp. Những năm trước Đổi mới, sáng kiến khoán giúp bộc lộ hạn chế của cách tổ chức sản xuất. Dẫn chứng đầu giải thích một thiết chế chính trị, dẫn chứng sau giải thích quá trình điều chỉnh chính sách từ thực tiễn.',
+  56:'Với mỗi phương án dễ nhầm, thử viết một câu hỏi khác mà phương án đó sẽ trả lời đúng. Chẳng hạn ngày 7/11/2006 trả lời khi WTO thông qua hồ sơ, còn 11/1/2007 trả lời khi tư cách thành viên có hiệu lực. Đổi động từ là cách tự kiểm tra xem mình hiểu nội dung của mốc hay chỉ nhận ra con số.'
+};
+
+function historyWorkbook(c){
+  const packs=c.packs.filter(p=>!p.alias);
+  const letters='ABCD';
+  const shift=(i,n)=>(i*7+Math.floor(i/5)+n)%4;
+  return `<div class="reading solo ls-book">
+    <div class="print-actions"><button type="button" class="solid" id="print">In hoặc lưu PDF</button><a href="hoc/lsd-de.pdf" download>Tải PDF ${icon('arrow-down')}</a></div>
+    <section class="titlepage">
+      <div class="eyebrow">KTVXL · Lịch sử Đảng Cộng sản Việt Nam</div>
+      <h2>Luyện theo bộ đề</h2><p>${packs.reduce((a,p)=>a+p.items.length,0)} lượt câu hỏi, có nội dung lặp giữa các nguồn. Sau mỗi bộ có đáp án, giải thích và số bài để ôn lại. Chữ cái đáp án chỉ dùng trong bản này vì trên web các lựa chọn được đảo thứ tự.</p>
+      ${packs.map(p=>`<h3><a href="index.html?mon=lsd&amp;bo=${p.id}">${p.title} · ${p.items.length} câu</a></h3><p>${p.note}</p>`).join('')}
+      <p>Đề giữa kỳ in theo thứ tự HTML. Trang web cũng hỗ trợ thứ tự trong PDF. Những câu thiếu lựa chọn, mơ hồ hoặc có đáp án không khớp giáo trình đã được biên tập để luyện tập. Điểm tự làm không thay thế điểm học phần.</p>
+    </section>
+    ${packs.map(p=>{
+      const rows=p.items.map((q,i)=>({...q,number:i+1,key:shift(i,q.lesson)}));
+      return `<section class="paper" id="pack-${p.id}"><h2>${p.title}</h2>
+        ${rows.map(({prompt,choices,number,key})=>`<div class="ls-item"><b>${number}. ${esc(prompt)}</b>
+          <ol type="A">${choices.map((_,j)=>`<li>${esc(choices[(4+j-key)%4])}</li>`).join('')}</ol></div>`).join('')}</section>
+        <section class="paper"><h2>${p.title} · Đáp án</h2>
+        ${rows.map(({number,key,lesson,reason})=>`<div class="ls-item"><b>${number}. ${letters[key]} · Bài ${pad(lesson)}.</b> ${esc(reason)}</div>`).join('')}</section>`;
+    }).join('')}${sources(c)}</div>`;
 }

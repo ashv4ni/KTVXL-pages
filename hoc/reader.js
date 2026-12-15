@@ -53,9 +53,10 @@ function mix(data) {
 }
 function library() {
   const all = courses.flatMap(c=>c.lessons);
+  const extra = courses.flatMap(c=>c.packs||[]).reduce((n,p)=>p.alias?n:n+p.items.length,0);
   const last = all.find(l=>l.key===progress.last);
   return `<div class="shelf-title"><div class="width"><div><div class="eyebrow">Năm thứ hai · Xuân Đinh Mùi 2027</div>
-    <h1>Học kỳ hai</h1><p>8 môn học &nbsp;·&nbsp; ${all.length} bài &nbsp;·&nbsp; ${courses.reduce((n,c)=>n+allQuiz(c).length+c.assessment.length,0)} câu trắc nghiệm</p>
+    <h1>Học kỳ hai</h1><p>8 môn học &nbsp;·&nbsp; ${all.length} bài &nbsp;·&nbsp; ${courses.reduce((n,c)=>n+allQuiz(c).length+c.assessment.length,0)} câu trắc nghiệm &nbsp;·&nbsp; ${extra} lượt luyện theo tài liệu</p>
     ${last?`<a class="solid resume" href="#${last.key}">Học tiếp &nbsp; ${esc(last.title)} ${icon('arrow-right')}</a>`:''}</div>
     </div></div>
     <section class="width catalog"><h2>Chọn môn học</h2><div class="course-list">
@@ -210,7 +211,7 @@ function go() {
   const route = slug || '1';
   const l=c?.lessons.find(x=>x.number===Number(route))||c?.lessons[0];
   document.title=(c?c.name:'Năm 2 · Kỳ 2')+' | KTVXL';
-  document.body.classList.toggle('book',route==='in'&&!!c);
+  document.body.classList.toggle('book',(route==='in'&&!!c)||(route==='in-de'&&c?.id==='lsd'));
   document.body.classList.toggle('network',!!experiments(c));
   document.body.classList.toggle('signals',c?.id==='lttt');
   document.body.classList.toggle('history-course',c?.id==='lsd');
@@ -229,6 +230,7 @@ function go() {
     else if(route==='kiemtra')section=testPanel(c);
     else if(route==='tuhoc')section=tasks(c);
     else if(route==='in')section=fullBook(c);
+    else if(route==='in-de'&&c.id==='lsd')section=historyWorkbook(c);
     else {
       progress.last=l.key;progress[c.id+'/last']=l.key;save();
       section=lessonPage(c,l);
@@ -293,7 +295,7 @@ const corpus = courses.flatMap(c=>c.lessons.map(l=>({
   label:c.name,lesson:l,
   text:normalize([c.name,c.id,l.chapter.title,l.title,l.source,
     ...(c.id==='qtm'?networkTerms.filter(([,n])=>n===l.number).flat():[]),
-    ...(c.id==='lsd'?[historyLabs[l.number]?.[0],...historyMilestones.filter(([n])=>n===l.number).flat(),...historyTerms.filter(([n])=>n===l.number).flat()]:[]),
+    ...(c.id==='lsd'?[historyLabs[l.number]?.[0],...historyMilestones.filter(([n])=>n===l.number).flat(),...historyTerms.filter(([n])=>n===l.number).flat(),...historyQuestions(l.number).flatMap(({q})=>[q.prompt,q.choices[0],q.reason]),historyNotes[l.number]]:[]),
     ...(c.id==='csdl'?[databaseLabs[l.number]?.[0],...dbReference.filter(([n])=>n===l.number).flat()]:[]),...l.body,...l.examples,l.trap,l.task,...l.solutions,...l.quiz.map(q=>q.prompt)].join(' '))
 })));
 function results() {

@@ -35,8 +35,10 @@
   const pad = n => String(n).padStart(2,'0');
   const esc = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   const icon = id => `<svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#${id}"/></svg>`;
-  let course, bank, progress, current;
-  const storeKey = () => 'kma_term_practice_v1_'+course.id;
+  const packSelect=$('#history-pack');
+  let course, bank, progress, current, pack;
+  const packParam=()=>new URLSearchParams(location.search).get('bo')||'';
+  const storeKey = () => 'kma_term_practice_v1_'+course.id+(pack?'_'+(pack.alias||pack.id):'');
   function storageWarning() {
     $('#spring-storage').textContent='Trình duyệt không cho lưu. Tiến độ chỉ giữ trong trang này.';
   }
@@ -153,7 +155,16 @@
   }
   function show(q,scroll=false) {
     current=q;
-    if (q) { progress.last=q.id; save(); }
+    if (q) {
+      progress.last=q.id; save();
+      if(pack){
+        const url=new URL(location.href);
+        if(url.searchParams.has('cau')){
+          url.searchParams.set('cau',bank.indexOf(q)+1);
+          history.replaceState(null,'',url);
+        }
+      }
+    }
     render(true);
     if (scroll) {
       questions.focus({preventScroll:true});
@@ -166,7 +177,19 @@
   function selectCourse() {
     const id=new URLSearchParams(location.search).get('mon');
     course=termCourses[label(id)?id:'csdl'];
-    bank=course.lessons.flatMap(l=>l.quiz);
+    const lessonQuiz=course.lessons.flatMap(l=>l.quiz);
+    pack=course.packs?.find(p=>p.id===packParam());
+    bank=pack?.items||lessonQuiz;
+    packSelect.hidden=!course.packs;
+    const note=$('#history-note');
+    note.hidden=!course.packs;
+    if(course.packs){
+      packSelect.replaceChildren(new Option('Câu theo bài · '+lessonQuiz.length,''));
+      for(const item of course.packs)packSelect.add(new Option(item.id==='230'?item.title:item.title+' · '+item.items.length,item.id));
+      packSelect.value=pack?.id||'';
+      const total=course.packs.reduce((n,p)=>p.alias?n:n+p.items.length,0);
+      note.textContent=pack?.note||`Có thêm ${total} lượt luyện theo tài liệu. Chọn bộ đề để xem số câu gốc. Hai bản giữa kỳ dùng chung kết quả.`;
+    }
     const title=label(course.id);
     document.title=title+' · KTVXL';
     for (const link of subjects) {
@@ -182,7 +205,7 @@
     $('#network-study a').href='hoc.html#'+course.id+'/lotrinh';
     chapter.replaceChildren(new Option(network?'Tất cả chương và phụ lục':'Tất cả chương',''));
     if (expanded) for(const ch of course.chapters) chapter.add(new Option(ch.title,ch.number));
-    $('#spring-meta').innerHTML=`${icon('squares-four')}${network?'7 chương · 3 phụ lục':course.id==='lsd'?'3 chương · 2 phần':course.chapters.length+' chương'} <i></i>${icon('book-open-text-fill')}${course.lessons.length} bài học <i></i>${icon('cards')}${bank.length} câu hỏi`;
+    $('#spring-meta').innerHTML=`${icon('squares-four')}${network?'7 chương · 3 phụ lục':course.id==='lsd'?'3 chương · 2 phần':course.chapters.length+' chương'} <i></i>${icon('book-open-text-fill')}${course.lessons.length} bài học <i></i>${icon('cards')}${bank.length} ${course.packs&&!pack?'câu theo bài':'câu hỏi'}`;
     const reader=read('kma_term_2_2_reader_v1');
     if (expanded && typeof reader==='object') course.upgrade(reader);
     const last=course.lessons.find(l=>l.key===(reader[course.id+'/last']||reader.last));
@@ -195,6 +218,8 @@
     }
     filter.value='all';
     restore();
+    const requested=Number(new URLSearchParams(location.search).get('cau'));
+    if(pack&&bank[requested-1])current=bank[requested-1];
     render(true);
     if (!reduced.matches) $('.banner-words').animate([{opacity:.55,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.17,.85,.21,1)'});
   }
@@ -206,9 +231,17 @@
     history.pushState(null,'',link.href);
     selectCourse();
   };
+  packSelect.onchange=()=>{
+    const url=new URL(location.href);
+    if(packSelect.value)url.searchParams.set('bo',packSelect.value);
+    else url.searchParams.delete('bo');
+    url.searchParams.delete('cau');
+    history.pushState(null,'',url);
+    selectCourse();
+  };
   window.addEventListener('popstate',()=>{
     const id=new URLSearchParams(location.search).get('mon');
-    if ((label(id)?id:'csdl')!==course.id) selectCourse();
+    if (course.packs||(label(id)?id:'csdl')!==course.id) selectCourse();
   });
   window.addEventListener('pageshow',e=>{ if (e.persisted) selectCourse(); });
   chapter.onchange=filter.onchange=()=>show(matching()[0]);
@@ -249,7 +282,8 @@
     }
   };
   $('#spring-reset').onclick=()=>{
-    if (!confirm('Xóa đáp án luyện tập môn '+label(course.id)+' và giữ lại các câu gắn sao?')) return;
+    const target=pack?(pack.alias||pack.id)==='giuaky'?'cả hai bản đề giữa kỳ':pack.title:course.packs?'phần câu hỏi theo bài':'môn '+label(course.id);
+    if (!confirm('Xóa đáp án luyện tập của '+target+' và giữ lại các câu gắn sao?')) return;
     for (const q of bank) Object.assign(progress[q.id],{picked:null,order:permute()});
     chapter.value='';filter.value='all';
     show(bank[0],true);
