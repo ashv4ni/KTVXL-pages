@@ -57,3 +57,10 @@
   .signals .titlepage li { line-height:1.28; font-size:9pt; margin-bottom:4pt; }
   .signals .sig-formulas dd b { display:inline; }
 }
+
+.signals :is(.qn-case,.qn-item,.qn-links,.qn-related) { overflow-wrap:anywhere; }
+.signals .qn-case > p,.signals .qn-item { white-space:pre-line; }
+.signals .qn-case > p { line-height:1.75; }
+@media print {
+  .signals .qn-book .qn-item { font-size:9.5pt; line-height:1.32; }
+}
