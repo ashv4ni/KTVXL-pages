@@ -6,90 +6,125 @@
   const originalTitle = document.title;
   const returnKey = 'kma_signin_page';
   let account, loading, unlocked = false, revision = 0, watchdog;
-  document.title = 'Đăng nhập · KTVXL';
-  const ornament = name => `<svg class="tet-${name}" aria-hidden="true" focusable="false"><use href="assets/tet-motifs.svg#${name}"/></svg>`;
-  const corner = (name, ...layers) => `<div class="gate-corner tet-${name}" data-motif="${name}">${[name, ...layers].map(ornament).join('')}</div>`;
-  gate.innerHTML = `
-    <div class="gate-stage">
-      <div class="gate-decor" aria-hidden="true">
-        <div class="gate-drum"></div>
-        ${ornament('cloud')}${ornament('cloud')}
-        ${corner('mai')}${corner('lantern')}${corner('lantern')}
-        ${corner('cakes','slice','garnish')}${corner('peach','vase','oranges','melon')}
-        <div class="gate-petals"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
-      <div class="gate-top">
-        <div class="gate-brand"><img src="assets/xuan.svg" width="42" height="42" alt="">
-          <div>KTVXL<small>Ôn luyện KMA</small></div>
-        </div>
-        <button type="button" id="gate-theme"><svg aria-hidden="true"><use href="vendor/phosphor.svg#moon"/></svg></button>
-      </div>
-      <div class="gate-envelope">
-        <div class="gate-pocket" aria-hidden="true">
-          <div class="gate-note">${ornament('cloud')}Vạn sự như ý${ornament('cloud')}</div>
-        </div>
-        ${ornament('flap')}${ornament('seal')}
-        <div class="gate-body">
-          <h1 id="gate-title">Đăng nhập</h1>
-          <button type="button" id="gate-action" disabled>Đang kiểm tra tài khoản…</button>
-          <p id="gate-status" role="status"></p>
-          <button type="button" id="gate-out" hidden>Đăng xuất</button>
-          <div class="gate-club">Thành viên câu lạc bộ
-            <a href="https://kcsc.vn/" target="_blank" rel="noopener noreferrer">KCSC<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3H13V12"/></svg></a>
-          </div>
-        </div>
-        ${ornament('waves')}
-      </div>
-      <footer class="gate-footer">
-        <span>Biên soạn &amp; Phát triển: <strong>ashv4ni</strong> &amp; <strong>henise</strong></span>
-        <a class="gate-privacy" href="privacy.html" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
-          Quyền riêng tư và dữ liệu học tập
-        </a>
-      </footer>
+  // A restored session must never paint the guest form, even on a slow connection.
+  gate.hidden = true;
+  const waiting = document.createElement('div');
+  waiting.id = 'study-loading';
+  waiting.innerHTML = `
+    <div class="study-progress" aria-hidden="true"></div>
+    <div class="study-loading-body">
+      <div id="loading-label" role="status"></div>
+      <button type="button" id="gate-action" hidden></button>
+      <p id="gate-status" role="status"></p>
+      <button type="button" id="gate-out" hidden>Đăng xuất</button>
     </div>`;
-  // Only animate near the five illustrations. No document-wide pointer tracking.
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  for (const spot of gate.querySelectorAll('.gate-corner')) {
-    const flowers = ['mai','peach'].includes(spot.dataset.motif);
-    let lastX, lastY, lastTime;
-    const scatter = event => {
-      if (event.pointerType === 'touch' || !motion.matches) return;
-      const {offsetX:x,offsetY:y,timeStamp:now} = event;
-      const entering = event.type === 'pointerenter';
-      if (!entering && (now - lastTime < 80 || Math.hypot(x - lastX, y - lastY) < 14)) return;
-      lastX = x; lastY = y; lastTime = now;
-      const count = entering ? 7 : 2;
-      for (let i = 0; i < count; i++) {
-        const petal = flowers && i % 3 !== 0;
-        const bit = document.createElement('i');
-        bit.className = petal ? 'falling-petal' : 'gold-spark';
-        bit.style.left = x + 'px';
-        bit.style.top = y + 'px';
-        spot.append(bit);
-        const angle = (i + Math.random()) * Math.PI * 2 / count;
-        const dx = Math.cos(angle) * (50 + Math.random() * 58);
-        const dy = Math.sin(angle) * 60 - 32;
-        const flight = bit.animate([
-          { transform:'scale(.25)', opacity:0 },
-          { transform:`translate(${dx * .58}px,${dy}px) rotate(50deg)`, opacity:1, offset:.3 },
-          { opacity:.95, offset:.56 },
-          { transform:`translate(${dx}px,${dy + (petal ? 135 : -48)}px) rotate(240deg) scale(.45)`, opacity:0 }
-        ], {duration:(petal ? 1480 : 860) + Math.random() * 450, easing:'ease-out'});
-        flight.onfinish = flight.oncancel = () => bit.remove();
-      }
-    };
-    spot.addEventListener('pointerenter', scatter);
-    spot.addEventListener('pointermove', scatter);
+  gate.before(waiting);
+  const label = waiting.querySelector('#loading-label');
+  const action = waiting.querySelector('#gate-action');
+  const status = waiting.querySelector('#gate-status');
+  const logout = waiting.querySelector('#gate-out');
+
+  function initGuest() {
+    if (gate.querySelector('.gate-stage')) return;
+    const ornament = name => `<svg class="tet-${name}" aria-hidden="true" focusable="false"><use href="assets/tet-motifs.svg#${name}"/></svg>`;
+    const corner = (name, ...layers) => `<div class="gate-corner tet-${name}" data-motif="${name}">${[name, ...layers].map(ornament).join('')}</div>`;
+    gate.innerHTML = `
+      <div class="gate-stage">
+        <div class="gate-decor" aria-hidden="true">
+          <div class="gate-drum"></div>
+          ${ornament('cloud')}${ornament('cloud')}
+          ${corner('mai')}${corner('lantern')}${corner('lantern')}
+          ${corner('cakes','slice','garnish')}${corner('peach','vase','oranges','melon')}
+          <div class="gate-petals"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="gate-top">
+          <div class="gate-brand"><img src="assets/xuan.svg" width="42" height="42" alt="">
+            <div>KTVXL<small>Ôn luyện KMA</small></div>
+          </div>
+          <button type="button" id="gate-theme"><svg aria-hidden="true"><use href="vendor/phosphor.svg#moon"/></svg></button>
+        </div>
+        <div class="gate-envelope">
+          <div class="gate-pocket" aria-hidden="true">
+            <div class="gate-note">${ornament('cloud')}Vạn sự như ý${ornament('cloud')}</div>
+          </div>
+          ${ornament('flap')}${ornament('seal')}
+          <div class="gate-body">
+            <h1 id="gate-title">Đăng nhập</h1>
+            <div class="gate-controls"></div>
+            <div class="gate-club">Thành viên câu lạc bộ
+              <a href="https://kcsc.vn/" target="_blank" rel="noopener noreferrer">KCSC<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3H13V12"/></svg></a>
+            </div>
+          </div>
+          ${ornament('waves')}
+        </div>
+        <footer class="gate-footer">
+          <span>Biên soạn &amp; Phát triển: <strong>ashv4ni</strong> &amp; <strong>henise</strong></span>
+          <a class="gate-privacy" href="privacy.html" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+            Quyền riêng tư và dữ liệu học tập
+          </a>
+        </footer>
+      </div>`;
+    // Only animate near the five illustrations. No document-wide pointer tracking.
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    for (const spot of gate.querySelectorAll('.gate-corner')) {
+      const flowers = ['mai','peach'].includes(spot.dataset.motif);
+      let lastX, lastY, lastTime;
+      const scatter = event => {
+        if (event.pointerType === 'touch' || !motion.matches) return;
+        const {offsetX:x,offsetY:y,timeStamp:now} = event;
+        const entering = event.type === 'pointerenter';
+        if (!entering && (now - lastTime < 80 || Math.hypot(x - lastX, y - lastY) < 14)) return;
+        lastX = x; lastY = y; lastTime = now;
+        const count = entering ? 7 : 2;
+        for (let i = 0; i < count; i++) {
+          const petal = flowers && i % 3 !== 0;
+          const bit = document.createElement('i');
+          bit.className = petal ? 'falling-petal' : 'gold-spark';
+          bit.style.left = x + 'px';
+          bit.style.top = y + 'px';
+          spot.append(bit);
+          const angle = (i + Math.random()) * Math.PI * 2 / count;
+          const dx = Math.cos(angle) * (50 + Math.random() * 58);
+          const dy = Math.sin(angle) * 60 - 32;
+          const flight = bit.animate([
+            { transform:'scale(.25)', opacity:0 },
+            { transform:`translate(${dx * .58}px,${dy}px) rotate(50deg)`, opacity:1, offset:.3 },
+            { opacity:.95, offset:.56 },
+            { transform:`translate(${dx}px,${dy + (petal ? 135 : -48)}px) rotate(240deg) scale(.45)`, opacity:0 }
+          ], {duration:(petal ? 1480 : 860) + Math.random() * 450, easing:'ease-out'});
+          flight.onfinish = flight.oncancel = () => bit.remove();
+        }
+      };
+      spot.addEventListener('pointerenter', scatter);
+      spot.addEventListener('pointermove', scatter);
+    }
+    const theme = gate.querySelector('#gate-theme');
+    window.KMA_THEME.bind(theme, dark => {
+      theme.setAttribute('aria-label', dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối');
+      theme.querySelector('use').setAttribute('href', 'vendor/phosphor.svg#' + (dark ? 'sun' : 'moon'));
+    });
   }
-  const action = gate.querySelector('#gate-action');
-  const status = gate.querySelector('#gate-status');
-  const logout = gate.querySelector('#gate-out');
-  const theme = gate.querySelector('#gate-theme');
-  window.KMA_THEME.bind(theme, dark => {
-    theme.setAttribute('aria-label', dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối');
-    theme.querySelector('use').setAttribute('href', 'vendor/phosphor.svg#' + (dark ? 'sun' : 'moon'));
-  });
+
+  function showGuest() {
+    initGuest();
+    document.title = 'Đăng nhập · KTVXL';
+    gate.querySelector('.gate-controls').append(action, status);
+    waiting.hidden = true;
+    gate.hidden = false;
+    action.hidden = false;
+  }
+
+  function showLoading(text) {
+    document.title = originalTitle;
+    gate.hidden = true;
+    if (!waiting.contains(action)) label.after(action, status);
+    action.hidden = logout.hidden = true;
+    status.textContent = '';
+    label.textContent = text;
+    waiting.classList.remove('load-error');
+    waiting.hidden = false;
+  }
 
   function rememberPage() {
     try {
@@ -118,16 +153,19 @@
     action.onclick = run || null;
   }
   function pending(text) {
-    setAction(text);
+    clearTimeout(watchdog);
+    showLoading(text);
     watchdog = setTimeout(() => retry('Kết nối mất nhiều thời gian hơn dự kiến.'), 18000);
   }
   function retry(message) {
+    showLoading(message);
+    waiting.classList.add('load-error');
+    action.hidden = false;
     setAction('Thử lại', async () => {
       if (!account || loading) return location.reload();
       pending('Đang kiểm tra tài khoản…');
       await account.checkSession();
     });
-    status.textContent = message;
     logout.hidden = !window.KMA_ACCOUNT?.getState().authenticated;
   }
   function googleIcon() {
@@ -163,9 +201,10 @@
     return s;
   }
   function login() {
-    logout.hidden = true;
+    showGuest();
     setAction('Tiếp tục với Google', async () => {
-      pending('Đang mở Google…');
+      setAction('Đang mở Google…');
+      watchdog = setTimeout(() => retry('Chưa mở được Google. Hãy thử lại.'), 18000);
       try { await account.signIn(); }
       catch {
         login();
@@ -193,8 +232,7 @@
     if (unlocked || loading) {
       document.documentElement.classList.add('study-locked');
       for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
-      gate.hidden = false;
-      setAction('Đang kiểm tra tài khoản…');
+      showLoading('Đang kiểm tra tài khoản…');
     }
   }
   function current(id) {
@@ -271,7 +309,7 @@
     if (!current(id)) return;
     clearTimeout(watchdog);
     unlocked = true;
-    gate.hidden = true;
+    waiting.hidden = gate.hidden = true;
     window.dispatchEvent(new Event('resize'));
   }
   function update(state, error) {
@@ -290,7 +328,10 @@
         retry('Chưa tải được học liệu. Hãy kiểm tra kết nối và thử lại.');
       });
     } else if (state === 'guest') login();
-    else if (state === 'username') setAction('Chọn biệt danh để tiếp tục');
+    else if (state === 'username') {
+      clearTimeout(watchdog);
+      showLoading('Chọn biệt danh để tiếp tục');
+    }
     else if (error) retry('Chưa xác nhận được tài khoản. Hãy kiểm tra kết nối rồi thử lại.');
   }
   window.KMA_GATE = {
@@ -302,6 +343,7 @@
   pending('Đang kiểm tra tài khoản…');
   if (!window.KMA_ACCOUNT) {
     if (!window.KMA_CLOUD_CONFIG && ['localhost','127.0.0.1'].includes(location.hostname)) {
+      showGuest();
       setAction('Tiếp tục với Google', () => {
         status.textContent = 'Bản xem trước trên máy không kết nối với Google. Hãy đăng nhập trên trang KTVXL chính thức.';
       });
