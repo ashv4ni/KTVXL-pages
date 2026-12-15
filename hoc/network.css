@@ -107,3 +107,43 @@
   .net-glossary dl div { font-size:10pt; line-height:1.4; padding:5pt 0; }
   .net-workshop li { break-inside:avoid; }
 }
+.qn-preview { margin:26px 0; padding-block:22px; border-block:1px solid var(--line-strong); }
+.qn-preview h3,.qn-groups h3 { font:600 1.55rem/1.32 var(--display); margin-bottom:8px; }
+.qn-preview p,.qn-audit p { max-width:85ch; font-size:.92rem; margin-top:10px; }
+.qn-preview .actions { margin:16px 0; }
+.qn-audit summary,.qn-related summary { padding:10px 0; font-size:.92rem; font-weight:650; color:var(--accent); cursor:pointer; }
+.qn-find,.qn-tools { display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-block:20px 10px; }
+.qn-find input[type=search],.qn-tools select { padding:12px; min-width:0; max-width:100%; border-radius:7px; border:1px solid var(--line-strong); background:var(--bg-card); color:var(--text-main); font:inherit; font-size:.92rem; }
+.qn-find input[type=search] { flex:1 1 280px; }
+.qn-find label,.qn-case label { display:inline-flex; gap:9px; align-items:center; cursor:pointer; font-size:.9rem; margin:6px 0; }
+.qn-find input[type=checkbox],.qn-case input { width:18px; height:18px; accent-color:var(--accent); }
+#qn-count,.qn-exercises .qn-score { font-size:.85rem; color:var(--text-muted); }
+.qn-groups section { margin:28px 0; }
+.qn-links:not([hidden]) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(365px,100%),1fr)); gap:0 42px; }
+.qn-links a,.qn-related a { padding:12px 0; border-top:1px solid var(--border-color); font-size:.9rem; line-height:1.65; }
+.qn-groups a { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+.qn-groups small { font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--text-muted); }
+#qn-hits a,.term .qn-related a { display:block; color:var(--text-main); font-weight:450; text-decoration:none; }
+#qn-hits b,.qn-related b { color:var(--accent); display:block; }
+.qn-related a:hover b { text-decoration:underline; }
+.qn-note { border-left:3px solid var(--accent); padding-left:16px; margin:22px 0 10px; }
+.qn-note h3 { margin-top:0; color:var(--accent); }
+.qn-note p { font-size:.95rem; }
+.qn-case { scroll-margin-top:var(--top); }
+.qn-case label { margin-top:16px; }
+.qn-case:has(input:checked) h3 { color:var(--success); }
+.qn-exercises .paper > a { display:inline-flex; gap:8px; align-items:center; font-size:.86rem; margin-bottom:16px; }
+.qn-exercises output { font-weight:700; font-variant-numeric:tabular-nums; }
+.qn-print-set { margin-bottom:26px; }
+.qn-print-set > p:first-of-type { color:var(--text-muted); font-size:.88rem; break-after:avoid; }
+.qn-item { break-inside:avoid; }
+.qn-item b { color:var(--accent); }
+@media print {
+  .qn-note { border:0; padding-left:0; margin:5pt 0; }
+  .network article.paper:has(.qn-note) .source-line { margin-top:5pt; font-size:8pt; line-height:1.2; }
+  .network article.paper:has(.qn-note) :is(p,li) { line-height:1.35; }
+  .network article.paper:has(.qn-note) h3 { margin-top:5pt; }
+  .qn-book .qn-audit p,.qn-book .qn-print-set p { font-size:10pt; line-height:1.44; }
+  .qn-book .qn-print-set h3 { font-size:14pt; }
+  .qn-book .qn-audit summary { list-style:none; }
+}
