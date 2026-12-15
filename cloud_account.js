@@ -4,6 +4,8 @@
     P = window.KMA_ACCOUNT_POLICY,
     config = window.KMA_CLOUD_CONFIG;
   if (!M || !P || !config || !window.supabase) return;
+  // Capture the return before the PKCE client removes its one-time URL parameter.
+  const returning = new URLSearchParams(location.search).has("code");
   const client = window.supabase.createClient(
     config.url,
     config.publishableKey,
@@ -35,7 +37,6 @@
     authResolved = false,
     profileReady = false,
     profileRevision = 0,
-    answerRequested = false,
     busy = false,
     ready = false,
     remote = {},
@@ -53,7 +54,6 @@
     modalBody,
     toast,
     toastTimer,
-    guestNotice,
     initializedAccount;
   const bucket = () => (user ? ns + user + ":data:" : "");
   const outboxPrefix = () => ns + user + ":op:";
@@ -199,7 +199,7 @@
       const result = batch.length
         ? await rpc("study_sync", { p_operations: batch })
         : await rpc("study_snapshot");
-      if (user !== syncingUser) return;
+      if (!authenticated || user !== syncingUser) return;
       for (const id of result.accepted || []) remove(outboxPrefix() + id);
       remote = result.records || {};
       if (result.profile && syncingProfileRevision === profileRevision) {
@@ -244,37 +244,6 @@
     if (fn) n.addEventListener("click", fn);
     return n;
   };
-  function googleIcon() {
-    const s = el("span", "sync-google-icon");
-    s.setAttribute("aria-hidden", "true");
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    for (const [color, path] of [
-      [
-        "#4285F4",
-        "M22 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.6a4.8 4.8 0 0 1-2.1 3.2v2.6h3.4c2-1.8 3.1-4.5 3.1-7.7z",
-      ],
-      [
-        "#34A853",
-        "M12 22c2.8 0 5.1-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10.4 10.4 0 0 0 12 22z",
-      ],
-      [
-        "#FBBC05",
-        "M6.2 13.6a6.4 6.4 0 0 1 0-3.2V7.7H2.7a10.4 10.4 0 0 0 0 8.6l3.5-2.7z",
-      ],
-      [
-        "#EA4335",
-        "M12 6.1c1.5 0 2.9.5 4 1.6l3-3A10 10 0 0 0 12 2a10.4 10.4 0 0 0-9.3 5.7l3.5 2.7C7 7.9 9.3 6.1 12 6.1z",
-      ],
-    ]) {
-      const p = document.createElementNS(svg.namespaceURI, "path");
-      p.setAttribute("fill", color);
-      p.setAttribute("d", path);
-      svg.append(p);
-    }
-    s.append(svg);
-    return s;
-  }
   function notify(message) {
     if (!toast) return;
     toast.textContent = message;
@@ -318,7 +287,7 @@
       authButton.replaceChildren(
         user
           ? el("span", "sync-avatar", profile.nickname?.slice(0, 1) || "B")
-          : googleIcon(),
+          : window.KMA_GATE.googleIcon(),
         el("span", "", user ? "Tài khoản" : "Đăng nhập"),
       );
     }
@@ -329,8 +298,6 @@
       : "Lưu tự động trong máy";
     if (studyCaption && studyCaption.textContent !== captionText)
       studyCaption.textContent = captionText;
-    guestNotice.hidden =
-      !!user || get(ns + "guest-notice-dismissed") === "true";
   }
   function heading(kicker, title, copy) {
     modalBody.replaceChildren();
@@ -348,19 +315,16 @@
   }
   function requireLearningAccount() {
     if (accessState() === "ready") return true;
-    answerRequested = true;
     if (ready) openAccount();
     return false;
   }
   function reconcileAccess() {
     if (!ready) return;
+    window.KMA_GATE.update(accessState(), error);
     if (accessState() === "username") {
       // Never rebuild an in-progress name form during a background sync.
       if (dialog.dataset.view !== "username") showUsername();
       if (!dialog.open) dialog.showModal();
-    } else if (dialog.open && dialog.dataset.view === "checking") {
-      if (accessState() === "guest") showWelcome();
-      else if (accessState() === "ready") dialog.close();
     } else if (dialog.open && dialog.dataset.view === "username" && accessState() === "ready" &&
                !modalBody.querySelector('[aria-busy="true"]')) {
       // Another device may have supplied the missing name while this form was open.
@@ -368,87 +332,38 @@
       offerImport();
     }
   }
-  function showCheckingAccount() {
-    dialog.dataset.view = "checking";
-    heading("TÀI KHOẢN CỦA BẠN", "Đang kiểm tra tài khoản", "Vui lòng chờ xác nhận đăng nhập và tên của bạn trước khi chọn đáp án.");
-    const status = el("p", "sync-info", error ? "Chưa tải được tài khoản. Tiến trình đã lưu vẫn được giữ nguyên." : "Đang tải thông tin tài khoản…");
-    status.setAttribute("role", "status");
-    const retry = button("Thử lại", "sync-btn", async () => {
-      retry.disabled = true;
-      try {
-        const { data, error: failure } = await client.auth.getSession();
-        if (failure) throw failure;
-        await resumeAuth(data.session);
-        if (accessState() === "checking") throw new Error();
-      } catch (_) {
-        status.textContent = "Chưa tải được tài khoản. Hãy thử lại khi kết nối ổn định.";
-      } finally { retry.disabled = false; }
-    });
-    modalBody.append(status, retry);
-  }
   function openAccount() {
-    if (accessState() === "checking") showCheckingAccount();
-    else if (accessState() === "username") showUsername();
-    else if (conflicts.length) showConflicts();
-    else if (user) showProfile();
-    else showWelcome();
+    if (accessState() !== "ready") return reconcileAccess();
+    if (conflicts.length) showConflicts();
+    else showProfile();
     if (!dialog.open) dialog.showModal();
   }
-  function showWelcome() {
-    dialog.dataset.view = "welcome";
-    heading(
-      "MỘT TÀI KHOẢN · MỌI THIẾT BỊ",
-      answerRequested ? "Đăng nhập để bảo vệ tiến trình" : "Góc học đi cùng bạn",
-      document.documentElement.classList.contains("spring-home")
-        ? "Đăng nhập Google để đồng bộ thư mục Môn cũ. Tiến độ học kỳ này lưu trên trình duyệt."
-        : "Đăng nhập Google để chọn đáp án và lưu tiến trình theo tài khoản trên máy tính hoặc điện thoại.",
-    );
-    const list = el("ul", "sync-benefits");
-    for (const text of [
-      "Câu đã làm và câu gắn sao theo tài khoản",
-      "Ghi chú đủ màu, giữ nguyên trên thiết bị khác",
-      "Lịch sử học, chuỗi học và bảng xếp hạng",
-    ])
-      list.append(el("li", "", "✓ " + text));
-    modalBody.append(list);
-    const login = button(
-      "Tiếp tục với Google",
-      "sync-btn sync-google-button",
-      async () => {
-        login.disabled = true;
-        try {
-          const redirect = new URL("./", location.href).href;
-          try {
-            sessionStorage.setItem("kma_signin_course", new URLSearchParams(location.search).get("mon") || "csdl");
-          } catch { /* Sign-in can return to the default course. */ }
-          const { error: failure } = await client.auth.signInWithOAuth({
-            provider: "google",
-            options: {
-              redirectTo: redirect,
-              queryParams: { prompt: "select_account" },
-            },
-          });
-          if (failure) throw failure;
-        } catch (_) {
-          login.disabled = false;
-          notify("Chưa mở được đăng nhập Google. Hãy thử lại.");
-        }
+  async function signIn() {
+    window.KMA_GATE.rememberPage();
+    const { error: failure } = await client.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: new URL("./", location.href).href,
+        queryParams: { prompt: "select_account" },
       },
-    );
-    login.prepend(googleIcon());
-    modalBody.append(login);
-    const footer = el("div", "sync-welcome-footer");
-    footer.append(button("Để sau", "sync-text-button", () => dialog.close()));
-    const privacy = el(
-      "a",
-      "sync-text-button sync-privacy-link",
-      "Quyền riêng tư và dữ liệu học tập",
-    );
-    privacy.href = "privacy.html";
-    privacy.target = "_blank";
-    privacy.rel = "noopener";
-    footer.append(privacy);
-    modalBody.append(footer);
+    });
+    if (failure) throw failure;
+  }
+  async function checkSession() {
+    try {
+      const { data, error: failure } = await client.auth.getSession();
+      if (failure) throw failure;
+      await resumeAuth(data.session);
+    } catch (_) {
+      error = true;
+      reconcileAccess();
+    }
+  }
+  async function downloadMaterial(path) {
+    if (accessState() !== "ready") throw new Error("Learning account required");
+    const {data, error: failure} = await client.storage.from("ktvxl-study").download(path);
+    if (failure || accessState() !== "ready") throw new Error("Không tải được học liệu.");
+    return data;
   }
   async function saveNickname(value) {
     const validation = P.nicknameError(value);
@@ -515,6 +430,7 @@
       try {
         await saveNickname(input.value);
         dialog.close();
+        reconcileAccess();
         notify("Đã lưu tên của bạn");
         await offerImport();
       } catch (failure) {
@@ -735,7 +651,8 @@
     });
   }
   async function offerImport() {
-    if (accessState() !== "ready" || get(ns + user + ":guest-decision")) return;
+    if (document.body.classList.contains("term") || accessState() !== "ready" ||
+        get(ns + user + ":guest-decision")) return;
     const guest = records(""),
       counts = M.counts(guest);
     if (!Object.values(counts).some(Boolean)) {
@@ -1158,16 +1075,42 @@
       body: JSON.stringify({ p_client: clientId, p_subject: subject, p_idle_seconds: 900, p_sequence: ++activitySequence, p_claim: false, p_stop: true }),
     }).catch(() => {});
   }
+  let expiryTimer;
+  function watchExpiry(session) {
+    clearTimeout(expiryTimer);
+    const expires = session?.expires_at * 1000;
+    if (!Number.isFinite(expires) || session.user?.is_anonymous) return;
+    expiryTimer = setTimeout(async () => {
+      if (!authenticated) return;
+      // A suspended tab may have missed an automatic refresh.
+      try {
+        const {data, error: failure} = await client.auth.getSession();
+        const active = data?.session;
+        if (!failure && active?.user?.id === user && !active.user.is_anonymous &&
+            active.expires_at * 1000 > Date.now()) {
+          watchExpiry(active);
+          return;
+        }
+      } catch { /* Recheck from the locked screen. */ }
+      window.KMA_GATE.lock();
+      location.reload();
+    }, Math.min(2147483647, Math.max(0, expires - Date.now())));
+  }
   async function resumeAuth(session) {
+    watchExpiry(session);
     // Supabase anonymous sessions do not satisfy the Google account requirement.
-    const next = session?.user?.is_anonymous ? null : session?.user?.id || null;
+    const expired = session?.expires_at != null && session.expires_at * 1000 <= Date.now();
+    const next = session?.user?.is_anonymous || expired ? null : session?.user?.id || null;
     authResolved = true;
     authenticated = !!next;
     activityToken = authenticated ? session.access_token || null : null;
-    if (next !== user) {
+    const destination = next && returning && window.KMA_GATE.returnPage();
+    if (next !== user || destination) {
+      window.KMA_GATE.lock();
       if (next) set(ownerKey, next);
       else remove(ownerKey);
-      location.reload();
+      if (destination) location.replace(destination);
+      else location.reload();
       return;
     }
     if (!next) {
@@ -1178,7 +1121,7 @@
     }
     await sync();
     if (!profileReady) return;
-    if (initializedAccount === next) return;
+    if (initializedAccount === next || document.body.classList.contains("term")) return;
     initializedAccount = next;
     try {
       await restoreFocus();
@@ -1195,11 +1138,14 @@
     streakButton.id = "study-streak-trigger";
     streakButton.hidden = true;
     streakButton.setAttribute("aria-haspopup", "dialog");
-    const headerGroup = document.querySelector(".header-utility-group") || document.querySelector(".stats-bar");
-    if (headerGroup) {
-      headerGroup.prepend(streakButton);
-      headerGroup.append(authButton);
-    }
+    window.addEventListener("kma:workspace-mounted", () => {
+      const header = document.querySelector(".header-utility-group");
+      if (header) {
+        header.prepend(streakButton);
+        header.append(authButton);
+        renderStatus();
+      }
+    }, {once:true});
     initStreakDialog();
     dialog = el("dialog", "sync-account-dialog");
     dialog.id = "sync-account-dialog";
@@ -1231,21 +1177,9 @@
     toast.hidden = true;
     toast.setAttribute("role", "status");
     document.body.append(toast);
-    guestNotice = el("aside", "sync-guest-notice");
-    guestNotice.id = "sync-guest-notice";
-    const copy = el("div", "sync-guest-copy");
-    const login = button("Đăng nhập", "guest-login", openAccount);
-    copy.append(login, " để chọn đáp án và lưu tiến độ học.");
-    const dismiss = button("✕", "sync-guest-dismiss", () => {
-      set(ns + "guest-notice-dismissed", "true");
-      renderStatus();
-    });
-    dismiss.setAttribute("aria-label", "Ẩn lời nhắc đăng nhập");
-    guestNotice.append(googleIcon(), copy, dismiss);
-    document.getElementById("practice-account-notice").append(guestNotice);
     ready = true;
+    window.KMA_GATE.connect({ signIn, checkSession, signOut, downloadMaterial });
     renderStatus();
-    if (answerRequested) openAccount();
     new MutationObserver((mutations) => {
       if (
         mutations.some((m) =>
@@ -1262,16 +1196,20 @@
       childList: true,
       subtree: true,
     });
-    const { data, error: failure } = await client.auth.getSession();
-    if (failure) {
-      error = true;
-      renderStatus();
-    } else await resumeAuth(data.session);
     client.auth.onAuthStateChange((event, session) => {
       activityToken = session?.user?.is_anonymous ? null : session?.access_token || null;
-      if (event === "SIGNED_OUT" || event === "SIGNED_IN")
+      if (event === "INITIAL_SESSION") return; // getSession below owns initialization.
+      if (event === "TOKEN_REFRESHED") watchExpiry(session);
+      if (event === "SIGNED_OUT" || !session?.user || session.user.is_anonymous ||
+          (user && session.user.id !== user)) {
+        authenticated = false;
+        profileReady = false;
+        window.KMA_GATE.lock();
+      }
+      if (event === "SIGNED_OUT" || event === "SIGNED_IN" || event === "USER_UPDATED" || !authenticated)
         setTimeout(() => resumeAuth(session), 0);
     });
+    await checkSession();
     setInterval(() => {
       renderStreakTrigger();
       if (document.visibilityState === "visible" && authenticated) sync();
@@ -1293,7 +1231,10 @@
   document.addEventListener("visibilitychange", renderStreakTrigger);
   window.addEventListener("storage", (event) => {
     if (event.key === "kma_study_logs_v1") renderStreakTrigger();
-    if (event.key === ownerKey && event.newValue !== user) location.reload();
+    if (event.key === ownerKey && event.newValue !== user) {
+      window.KMA_GATE.lock();
+      location.reload();
+    }
     if (user && event.key?.startsWith(ns + user + ":op:")) scheduleSync();
     const prefix = bucket();
     if (!user || !event.key?.startsWith(prefix)) return;

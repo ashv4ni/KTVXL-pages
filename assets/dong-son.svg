@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-500 -500 1000 1000">
+  <!-- One sector of each band, repeated around the drum face. -->
+  <defs>
+    <g id="rim">
+      <path d="M-12 -476 0 -455 12 -476Z M-6 -473 0 -462 6 -473Z" fill-rule="evenodd"/>
+      <circle cy="-447" r="4.2"/>
+      <path d="M-10 -349 0 -332 10 -349Z M0 -320l6 6 -6 6 -6 -6Z"/>
+      <path d="M-7 -245 0 -230 7 -245Z M-7 -220 0 -227 7 -220Z"/>
+    </g>
+    <g id="row">
+      <use xlink:href="#rim"/><use xlink:href="#rim" transform="rotate(3)"/>
+      <use xlink:href="#rim" transform="rotate(6)"/><use xlink:href="#rim" transform="rotate(9)"/>
+      <use xlink:href="#rim" transform="rotate(12)"/>
+    </g>
+    <g id="sun">
+      <circle cy="-273" r="12" stroke="black" stroke-width="3.8" fill="none"/>
+      <circle cy="-273" r="4.6"/>
+      <path d="M12 -273l25 1.5" stroke="black" stroke-width="3.5"/>
+      <path d="M-24 -197 0 -105 24 -197 0 -213Z M-17 -193 0 -126 17 -193 0 -204Z" fill-rule="evenodd"/>
+      <path d="M-12 -189 0 -143 12 -189 0 -198Z"/>
+    </g>
+    <g id="sector">
+      <use xlink:href="#row"/><use xlink:href="#row" transform="rotate(15)"/>
+      <use xlink:href="#sun"/><use xlink:href="#sun" transform="rotate(7.5)"/>
+      <use xlink:href="#sun" transform="rotate(15)"/><use xlink:href="#sun" transform="rotate(22.5)"/>
+    </g>
+    <!-- Long-beaked chim Lạc with a swept crest, stepped wing and trailing legs. -->
+    <g id="bird" transform="translate(0 -395)" fill-rule="evenodd">
+      <path d="M-96 7 -55 -5 -49 -12 -36 -14 -12 -14 -32 -8 -17 -6
+       -41 -2 -17 1 -5 -11 21 -33 64 -28 34 -24 55 -20 28 -19 45 -14 21 -14 36 -10 14 -6
+       23 0 63 -9 91 -3 76 0 96 7 61 3 31 12 -8 11 -26 7 -44 5 -48 0Z
+       M-48 -6a3.8 3.8 0 1 0 7.6 0 3.8 3.8 0 1 0 -7.6 0
+       M-14 2 22 -28 28 -28 0 2 30 5 47 1 31 9 -5 7Z"/>
+      <path d="M-5 9 21 23H54M11 9 32 18H65M-37 -11 -21 -24 -8 -25 -19 -20 -28 -11
+       M-29 -11 -9 -21 3 -22 -9 -17 -17 -11" stroke="black" stroke-width="3.5" fill="none"/>
+    </g>
+    <g id="pair">
+      <use xlink:href="#bird"/>
+      <use xlink:href="#bird" transform="rotate(30)"/>
+      <use xlink:href="#sector"/><use xlink:href="#sector" transform="rotate(30)"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="black">
+    <g stroke-width="6">
+      <circle r="492"/><circle r="437"/><circle r="359"/><circle r="327"/><circle r="295"/><circle r="252"/><circle r="215"/>
+    </g>
+    <g stroke-width="2.6">
+      <circle r="482"/><circle r="453"/><circle r="430"/><circle r="366"/><circle r="353"/><circle r="303"/><circle r="288"/><circle r="258"/>
+    </g>
+    <circle r="393" stroke-dasharray="1 204.77" stroke-width="44" opacity=".5"/>
+  </g>
+  <use xlink:href="#pair"/><use xlink:href="#pair" transform="rotate(60)"/>
+  <use xlink:href="#pair" transform="rotate(120)"/><use xlink:href="#pair" transform="rotate(180)"/>
+  <use xlink:href="#pair" transform="rotate(240)"/><use xlink:href="#pair" transform="rotate(300)"/>
+</svg>

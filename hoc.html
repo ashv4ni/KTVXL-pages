@@ -10,58 +10,31 @@
   <link rel="stylesheet" href="vendor/fonts/be-vietnam-pro.css?v=64620ee3a752">
   <link rel="stylesheet" href="vendor/fonts/study-type.css?v=1d5913ac97c5">
   <link rel="stylesheet" href="vendor/katex/katex.min.css?v=505d5f829022">
+  <link rel="stylesheet" href="cloud_account.css?v=387064649c5e">
+  <script src="vendor/supabase/supabase.js?v=d6a5c4414a5d"></script>
+  <script src="cloud_config.js?v=24688d280825"></script>
+  <script src="cloud_sync_model.js?v=9c1b456db713"></script>
+  <script src="account_policy.js?v=5aab8608f629"></script>
+  <script src="cloud_account.js?v=ff7d358917fe"></script>
   <link rel="stylesheet" href="workspace.css?v=9381e6fc7f36">
   <link rel="stylesheet" href="hoc/reader.css?v=5d3193446d98">
   <script defer src="vendor/katex/katex.min.js?v=dc84b296ec3e"></script>
   <script defer src="vendor/katex/auto-render.min.js?v=9cb8dacfc086"></script>
-  <script defer src="hoc/library.js?v=754b8a17dbfe"></script>
-  <script defer src="hoc/tcd.js?v=b596663c1f92"></script>
-  <script defer src="hoc/trr.js?v=2c7ac01fc941"></script>
-  <script defer src="hoc/csdl.js?v=d83191d4252a"></script>
-  <script defer src="hoc/lttt.js?v=5010ebf01cfa"></script>
-  <script defer src="hoc/ttattt.js?v=8f783556eb85"></script>
-  <script defer src="hoc/qtm.js?v=6759d77e70ef"></script>
-  <script defer src="hoc/ta2.js?v=87d54ed67c18"></script>
-  <script defer src="hoc/lsd.js?v=bfa26ca28ebe"></script>
-  <script defer src="hoc/history-packs.js?v=00674cce00b1"></script>
-  <script defer src="hoc/assessment.js?v=73b9cf7f6b0e"></script>
-  <script defer src="hoc/practicum.js?v=40606121833a"></script>
-  <script defer src="hoc/labs.js?v=b1320af80eb8"></script>
   <link rel="stylesheet" href="hoc/network.css?v=523133c6ffc9">
-  <script defer src="hoc/network-practice.js?v=7f6a243c12f2"></script>
-  <script defer src="hoc/network.js?v=f9e13bcb6b8b"></script>
   <link rel="stylesheet" href="hoc/signals.css?v=9a6f6f052091">
-  <script defer src="hoc/signals.js?v=b3e58ab9dc34"></script>
   <link rel="stylesheet" href="hoc/history.css?v=dcdec03545a7">
-  <script defer src="hoc/history.js?v=a4db5ccf33ab"></script>
   <link rel="stylesheet" href="hoc/database.css?v=1aba65b8676e">
-  <script defer src="hoc/database.js?v=19e4b06f6aff"></script>
-  <script defer src="tet-effects.js?v=b98014d40a54"></script>
-  <script defer src="hoc/reader.js?v=0ab5e39f24c8"></script>
   <meta name="theme-color" content="#9d111e">
   <link rel="stylesheet" href="tet.css?v=a9a3fed01597">
+  <link rel="stylesheet" href="learning_gate.css?v=709f4d279144">
 </head>
 <body class="term">
   <script>window.KMA_THEME.render();</script>
-  <a class="skip-link" href="#content">Đến nội dung</a>
-  <header class="shelf-top">
-    <div class="width">
-      <a href="index.html" class="workspace-brand" aria-label="KTVXL · Trang chủ">
-        <img class="brand-mark" src="assets/xuan.svg" alt="" width="44" height="44">
-        <span class="brand-name"><strong>KTVXL</strong><small>Ôn luyện KMA</small></span>
-      </a>
-      <a class="back" href="index.html">Trang chủ</a>
-      <a class="here" href="hoc.html">Thư viện</a>
-      <button type="button" id="find" aria-label="Tìm bài trong 8 môn"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#magnifying-glass"/></svg><span>Tìm bài</span></button>
-      <button type="button" id="theme" aria-label="Đổi giao diện sáng tối"><svg class="icon" aria-hidden="true"><use href="vendor/phosphor.svg#moon"/></svg></button>
-    </div>
-  </header>
-  <main id="content" tabindex="-1"><noscript>Bật JavaScript để đọc bài và làm bài tập.</noscript></main>
-  <footer class="width"><span id="storage">Dấu hoàn thành và kết quả ôn tập chỉ lưu trên trình duyệt này.</span><button id="clear" type="button">Xóa tiến độ đọc và tự kiểm tra</button></footer>
-  <dialog id="lookup" aria-labelledby="lookup-name">
-    <div class="search-head"><strong id="lookup-name">Tìm trong học kỳ</strong><button type="button" id="close">Đóng</button></div>
-    <input id="search" aria-label="Tìm theo môn, chủ đề, nội dung" placeholder="Thử “bao đóng”, “Huffman”, “hội nghị”…" type="search" autocomplete="off">
-    <div id="hits" aria-live="polite"></div>
-  </dialog>
+  <main id="login-gate" data-reader="cc212444d130076fd1d7f2640e8a58df482e2c37b3620977ff0ccdf000a59f2d" data-page="reader" aria-labelledby="gate-title">
+    <noscript>Bật JavaScript để đăng nhập vào KTVXL.</noscript>
+  </main>
+  <script src="tet-effects.js?v=b98014d40a54"></script>
+  <script src="learning_gate.js?v=0f497e08e30a"></script>
+
 </body>
 </html>
