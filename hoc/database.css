@@ -35,9 +35,19 @@
   .database .db-figure .db-art { max-height:36mm; margin:auto; }
   .database .db-figure figcaption { font-size:8pt; line-height:1.28; }
   .database article.paper :is(p,li) { font-size:9.25pt; line-height:1.34; }
+  .database article.paper:has(.qn-note) :is(p,li) { line-height:1.29; }
   .database .katex { font-size:1.02em; }
   .database article.paper .print-q { margin:5pt 0; }
   .database .titlepage li { line-height:1.28; font-size:9pt; margin-bottom:4pt; }
   .database .sig-formulas dd b { display:inline; }
   .database .db-art { max-height:27mm; margin:4pt auto; }
+}
+.db-scan { display:block; width:100%; height:auto; margin:12px 0; background:white; border-radius:5px; }
+.db-picks { display:flex; gap:10px; margin:14px 0; }
+.db-picks button { min-width:44px; min-height:44px; border:1px solid var(--border-color); border-radius:10px; color:var(--text-main); font-weight:650; background:transparent; cursor:pointer; }
+.db-picks button:hover,.db-picks button:focus-visible { border-color:var(--accent); }
+.db-picks button[aria-pressed=true] { color:white; background:var(--accent); border-color:transparent; }
+@media print {
+  .qn-item .db-scan { width:88%; margin:3pt auto 0; }
+  .database .qn-book .qn-item { overflow-wrap:anywhere; }
 }
