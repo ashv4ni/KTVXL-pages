@@ -25,7 +25,6 @@
 
   // 3. STORAGE KEYS
   const STORAGE_KEY_STUDY_LOGS = 'kma_study_logs_v1';
-  const STORAGE_KEY_THEME = 'kma_theme_mode_v1';
   const STORAGE_KEY_DRAWER_PINNED = 'kma_drawer_pinned_v1';
 
   const pomodoroState = { selectedSubject: 'ktvxl' };
@@ -449,46 +448,13 @@
   }
 
   // 13. DARK MODE TOGGLE & PERSISTENCE
-  function toggleDarkMode(event) {
-    const apply = () => {
-      const isDark = document.body.classList.toggle('dark-mode');
-      localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
-      updateDarkModeBtn();
-    };
-    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      apply();
-      return;
-    }
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = rect.x + rect.width / 2;
-    const y = rect.y + rect.height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    const transition = document.startViewTransition(apply);
-    transition.ready.then(() => {
-      document.documentElement.animate(
-        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { pseudoElement: '::view-transition-new(root)', duration: 390, easing: 'cubic-bezier(.3,.7,.24,1)' }
-      );
-    }).catch(() => {}); // A rapid second click supersedes the old transition.
-  }
-
-  function updateDarkModeBtn() {
-    const isDark = document.body.classList.contains('dark-mode');
+  function initTheme() {
     const btn = document.getElementById('btn-toggle-dark-mode');
-    if (btn) {
+    window.KMA_THEME.bind(btn, isDark => {
       btn.querySelector('.theme-label').textContent = isDark ? 'Sáng' : 'Tối';
       btn.setAttribute('aria-pressed', String(isDark));
       btn.title = isDark ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối (Dark Mode)';
-    }
-  }
-
-  function initTheme() {
-    const saved = localStorage.getItem(STORAGE_KEY_THEME);
-    const requested = new URLSearchParams(location.search).get('theme');
-    if (requested === 'dark' || (requested !== 'light' && saved === 'dark')) {
-      document.body.classList.add('dark-mode');
-    }
-    updateDarkModeBtn();
+    });
 
     const pinned = localStorage.getItem(STORAGE_KEY_DRAWER_PINNED);
     if (pinned === 'true') {
@@ -506,8 +472,6 @@
   // 14. SETUP CÁC NÚT ĐIỀU KHIỂN & SỰ KIỆN
   function setupEventListeners() {
     // Dark mode toggle
-    const btnTheme = document.getElementById('btn-toggle-dark-mode');
-    if (btnTheme) btnTheme.addEventListener('click', toggleDarkMode);
 
     // Floating trigger & Header drawer button
     const btnFloat = document.getElementById('btn-floating-planner');
@@ -605,7 +569,7 @@
     setStudySubject: selectPomodoroSubject,
     jumpToSubjectPractice,
     toggleSideDrawer,
-    toggleDarkMode
+    toggleDarkMode: window.KMA_THEME.toggle
   };
 
 })();

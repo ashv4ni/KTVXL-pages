@@ -4,7 +4,6 @@ const $ = selector => document.querySelector(selector);
 const main = $('#content');
 const courses = Object.values(termCourses);
 const storeKey = 'kma_term_2_2_reader_v1';
-const themeKey = 'kma_theme_mode_v1';
 function storageError() {
   $('#storage').textContent = 'Bộ nhớ trình duyệt không khả dụng. Tiến độ chỉ giữ trong trang đang mở.';
 }
@@ -19,17 +18,10 @@ try { progress = JSON.parse(read(storeKey)); } catch { /* Ignore damaged local d
 if (!progress || typeof progress !== 'object' || Array.isArray(progress)) progress = {};
 for (const c of courses) c.upgrade?.(progress);
 function save() { write(storeKey,JSON.stringify(progress)); }
-function theme(dark) {
-  document.body.classList.toggle('dark-mode',dark);
+window.KMA_THEME.bind($('#theme'),dark => {
   $('#theme use').setAttribute('href','vendor/phosphor.svg#'+(dark?'sun':'moon'));
   $('#theme').setAttribute('aria-label',dark?'Chế độ sáng':'Chế độ tối');
-}
-theme(read(themeKey)==='dark');
-$('#theme').onclick = () => {
-  const dark = !document.body.classList.contains('dark-mode');
-  write(themeKey,dark?'dark':'light');
-  theme(dark);
-};
+});
 function esc(v) {
   return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 }
