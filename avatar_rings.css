@@ -31,10 +31,50 @@ body.dark-mode .rg{--cd:#2A2147}
 .rg[data-motion-paused="true"],.rg[data-motion-paused="true"]::before,.rg[data-motion-paused="true"]::after,.rg[data-motion-paused="true"] *,
 .streak-motion-paused .rg,.streak-motion-paused .rg::before,.streak-motion-paused .rg::after,.streak-motion-paused .rg *{animation-play-state:paused!important}
 .ring-picker{border-top:2px solid var(--border-color,#111);margin-top:24px;padding-top:20px;color:var(--text-main,#111)}
-.ring-picker h3{font-size:17px;margin:0 0 16px}.ring-picker-preview{display:flex;align-items:center;gap:20px;padding:12px 16px 24px;min-height:112px}
+.ring-picker h3{font-size:17px;margin:0 0 16px}.ring-picker-preview{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;padding:44px 24px;text-align:center;min-height:220px;overflow:visible}
 .ring-picker-preview strong{font-size:14px}.ring-picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ring-choice{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px 10px;border:2px solid var(--border-color,#111);border-radius:12px;background:var(--bg-card,#fff);color:inherit;cursor:pointer;min-height:112px;min-width:0;font:inherit;font-size:11px;line-height:1.5}
-.ring-choice .rg{pointer-events:none}.ring-choice.is-locked{opacity:.45;cursor:default}.ring-choice.is-selected{outline:3px solid #FFC833;outline-offset:2px}.ring-choice-lock,.ring-choice-check{position:absolute;right:5px;top:3px;font-size:14px}.ring-choice-check{color:var(--text-main,#111);font-weight:900}
+.ring-choice{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;padding:0 8px 14px;border:2px solid var(--border-color,#111);border-radius:12px;background:var(--bg-card,#fff);color:inherit;cursor:pointer;min-height:196px;min-width:0;font:inherit;font-size:11px;line-height:1.5}
+.ring-choice-art{display:flex;align-items:center;justify-content:center;width:100%;height:114px;padding-top:12px;flex:none}
+.ring-choice-name{padding:0 6px;min-height:23px;text-align:center;overflow-wrap:anywhere}
+.ring-choice .rg{pointer-events:none}.ring-choice.is-locked:disabled{cursor:not-allowed}.ring-choice.is-locked .ring-choice-name{opacity:.7}.ring-choice.is-selected{outline:3px solid #FFC833;outline-offset:2px}.ring-choice-lock,.ring-choice-check{position:absolute;right:8px;top:7px;font-size:14px;z-index:4}.ring-choice-check{color:var(--text-main,#111);font-weight:900}
+.sync-account-dialog:has(.ring-picker){width:min(760px,calc(100vw - 30px))}
+@media(max-width:600px){.ring-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ring-choice .rg{--s:56px!important}.ring-choice-art{height:103px}.ring-choice{min-height:174px;padding-left:4px;padding-right:4px}.ring-choice-name{font-size:10px}}
 .ring-choice-name::before{content:"";display:inline-block;width:7px;height:7px;margin-right:5px;border:1px solid #111;border-radius:50%;background:var(--ring-color);vertical-align:middle}
 .ring-help{font-size:12px;line-height:1.7;color:var(--text-muted,#665c73);margin:16px 0}.ring-feedback{font-size:12px;line-height:1.7;min-height:1em}.ring-profile-name{font-size:12px;color:var(--text-muted,#665c73)}
 @media(prefers-reduced-motion:reduce){.rg,.rg::before,.rg::after,.rg .o,.rg .e,.rg .st,.rg .fc{animation:none!important}.rg .e{opacity:0}.rg .st{transform:none;opacity:1}}
+
+/* Daylight variants retain every moving layer, with edges in place of bloom. */
+body:not(.dark-mode) .rg{--cd:var(--bg-card,#fffefa)}
+body:not(.dark-mode) .rg.r2::before{background:conic-gradient(#275ccc,#2499d1,#275ccc);box-shadow:0 0 0 1px #205a9930,0 2px 5px #2163a52b}
+body:not(.dark-mode) .rg.r3::before{box-shadow:0 0 0 1px #7940b433,0 2px 6px #7940b433}
+body:not(.dark-mode) .rg:is(.r4,.streak6)::before{box-shadow:0 0 0 1px #9b4f8b40,0 2px 6px #9b4f8b33}
+body:not(.dark-mode) .rg:is(.r5,.streak7)::before{background:conic-gradient(#382e8c,#3264c1,#298ab3,#b8dfed,#298ab3,#3264c1,#382e8c);box-shadow:0 0 0 1px #356a9c40,0 2px 6px #356a9c33}
+body:not(.dark-mode) .rg .o::before{background:#7a3cc1;box-shadow:0 0 3px #b98be4}
+body:not(.dark-mode) .rg .st{filter:drop-shadow(0 .5px .5px #765682)}
+body:not(.dark-mode) .rg .ar path{stroke:#386bad}
+body:not(.dark-mode) .rg.nr-art > :is(.nr-e-db,.nr-e-df){filter:drop-shadow(0 .7px .6px #51416460)}
+body:not(.dark-mode) .rg[data-ring="d3"] .nr-e-df :is(g,line)[stroke="#fff"]{stroke:#786387}
+body:not(.dark-mode) .rg[data-ring="d5"] polygon[stroke="#E6FBFF"]{stroke:#77a8cb}
+@keyframes rg-day-glow{from{filter:drop-shadow(0 0 1px var(--ring-day-glow,#b24b9860))}to{filter:drop-shadow(0 0 3px var(--ring-day-glow,#b24b9860))}}
+body:not(.dark-mode) .rg.r4{animation-name:rg-day-glow}
+body:not(.dark-mode) .rg.r5{--ring-day-glow:#477eb760;animation:rg-day-glow 2.4s ease-in-out infinite alternate}
+
+body:not(.dark-mode) .rg.nr-art.nr-l-x6{filter:drop-shadow(0 1px 1px #7286b090)}
+body:not(.dark-mode) .rg.nr-art.nr-l-x6::before{background:conic-gradient(#9ab4d8,#ecd38c,#b6cce5,#91b0d9,#9ab4d8);box-shadow:0 0 0 1px #8197bd66,0 2px 5px #718bb333}
+body:not(.dark-mode) .rg.nr-art.nr-l-x6 .nr-l-wl{background:repeating-linear-gradient(160deg,#708bb055 0 1px,transparent 1px 7px),linear-gradient(to left,#e6edfb,#c4d8f5 55%,#8ba9d2)}
+body:not(.dark-mode) .rg.nr-art.nr-l-x6 .nr-l-wr{background:repeating-linear-gradient(200deg,#708bb055 0 1px,transparent 1px 7px),linear-gradient(to right,#e6edfb,#c4d8f5 55%,#8ba9d2)}
+body:not(.dark-mode) .rg.nr-art.nr-l-x6 .nr-l-hl{border-color:#b58a24;box-shadow:0 1px 3px #b58a2440}
+body:not(.dark-mode) .rg.nr-art.nr-l-x8{--gl:178,84,19}
+body:not(.dark-mode) .rg.nr-art.nr-l-x8::before{box-shadow:0 0 0 1px #be702a44,0 2px 5px #be702a30}
+body:not(.dark-mode) .rg.nr-art.nr-l-x8{--ring-day-glow:#ba681d50;animation:rg-day-glow 1.8s ease-in-out infinite alternate}
+body:not(.dark-mode) .rg.nr-art.nr-l-x7::before,body:not(.dark-mode) .rg.nr-art.nr-l-x7::after{box-shadow:0 1px 4px #5b489740}
+
+.ring-picker h3 { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.ring-picker h3 small { font-size:.76rem; color:var(--text-muted); font-weight:500 }
+#sync-account-dialog .ring-picker-preview { padding:28px 12px 18px; gap:22px }
+.ring-picker-actions:not([hidden]) { position:sticky; bottom:0; z-index:5; background:var(--bg-card); display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px; border:1px solid var(--border-color); border-radius:12px; box-shadow:0 6px 22px #18061018 }
+.ring-picker-actions [hidden] { display:none }
+.ring-picker-actions .sync-btn { flex:none }
+.ring-picker-actions .ring-feedback { font-size:.82rem; margin:0; color:var(--text-main) }
+.ring-choice-lock { width:11px; height:9px; top:15px; right:12px; border:1.5px solid currentColor; border-radius:2px; opacity:.56 }
+.ring-choice-lock::before { content:""; position:absolute; left:50%; transform:translateX(-50%); bottom:100%; width:5px; height:6px; border:1.5px solid currentColor; border-radius:6px 6px 0 0; border-bottom:0 }

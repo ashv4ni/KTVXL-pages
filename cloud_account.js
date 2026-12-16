@@ -1264,6 +1264,13 @@
     timerStorageKey,
     activityPulse,
     activityLeave,
+    shopRequest: async (action, args = {}) => {
+      const names={snapshot:'study_shop_snapshot',purchase:'study_shop_purchase',equip:'study_shop_equip'};
+      if(!names[action]||accessState()!=='ready')throw new Error('Đăng nhập bằng tài khoản được phép để dùng cửa hàng.');
+      let request=client.rpc(names[action],args);
+      if(typeof request.abortSignal==='function'&&typeof AbortSignal.timeout==='function')request=request.abortSignal(AbortSignal.timeout(20000));
+      const {data,error}=await request;if(error)throw error;return data;
+    },
     togetherRequest: async (action, args = {}) => {
       const names = {snapshot:'study_together_snapshot',heartbeat:'study_together_heartbeat',invite:'study_together_invite',accept:'study_together_accept'};
       if (!names[action] || accessState() !== 'ready') throw new Error('Đăng nhập để học cùng bạn bè.');

@@ -6,11 +6,11 @@
 .study-tools-grip:hover { background: var(--accent-soft); }
 .study-tools-frame.is-dragging .study-tools-grip { cursor: grabbing; }
 .study-tools-body { display: flex; align-items: stretch; gap: 3px; padding: 3px; }
-#study-tools .study-tools-body :is(#btn-floating-planner,#leaderboard-trigger,#btn-floating-notes) { display: inline-flex; gap: 5px; align-items: center; justify-content: center; min-height: 38px; padding: 5px 8px; border: 0; border-radius: 6px; background: var(--bg-card); color: var(--text-main); box-shadow: none; text-align: start; cursor: pointer; }
-#study-tools .study-tools-body :is(#btn-floating-planner,#leaderboard-trigger,#btn-floating-notes):hover { background: var(--accent-soft); }
-#study-tools :is(.planner-trigger-text,.leaderboard-trigger-text,.notes-trigger-text) { display: grid; gap: 2px; font: 650 .68rem/1.15 var(--font); white-space: nowrap; }
+#study-tools .study-tools-body :is(#btn-floating-planner,#leaderboard-trigger,#btn-floating-notes,#study-shop-trigger) { display: inline-flex; gap: 5px; align-items: center; justify-content: center; min-height: 38px; padding: 5px 8px; border: 0; border-radius: 6px; background: var(--bg-card); color: var(--text-main); box-shadow: none; text-align: start; cursor: pointer; }
+#study-tools .study-tools-body :is(#btn-floating-planner,#leaderboard-trigger,#btn-floating-notes,#study-shop-trigger):hover { background: var(--accent-soft); }
+#study-tools :is(.planner-trigger-text,.leaderboard-trigger-text,.notes-trigger-text,.shop-trigger-text) { display: grid; gap: 2px; font: 650 .68rem/1.15 var(--font); white-space: nowrap; }
 #study-tools :is(.planner-trigger-text,.leaderboard-trigger-text,.notes-trigger-text) small { display: none; }
-#floating-pomo-digits { color: var(--accent); font: 750 .64rem var(--mono); }
+#shop-balance-mini, #floating-pomo-digits { color: var(--accent); font: 750 .64rem var(--mono); }
 #study-tools .icon { width: 19px; height: 19px; color: var(--accent); transition: transform .33s var(--spring); }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   #study-tools:not(.is-dragging) .study-tools-body button:hover .icon { transform: translateY(-2px) scale(1.22); }
@@ -24,6 +24,10 @@
   #study-tools .study-tools-grip svg { display: none; }
   #study-tools .study-tools-grip::before { display: block; width: 24px; height: 2px; border-radius: 10px; background: currentColor; content: ''; }
   #study-tools .study-tools-body { padding: 5px; justify-content: center; }
+  #study-tools .study-tools-body :is(#btn-floating-planner,#leaderboard-trigger,#btn-floating-notes,#study-shop-trigger) {
+    flex:1 1 0; min-width:0; flex-direction:column; min-height:52px; padding:5px 2px;
+  }
+  #study-tools :is(#shop-balance-mini,#floating-pomo-digits) { display:none; }
   #study-tools.is-collapsed { width: 100%; max-width: none; background: transparent; border: 0; border-radius: 0; box-shadow: none; pointer-events: none; }
   #study-tools.is-collapsed .study-tools-grip { width: 34px; min-height: 48px; align-self: end; border-radius: 13px 0 0 13px; border: 1px solid var(--border-color); border-right: 0; box-shadow: 0 4px 10px #203d8422; background: var(--bg-card); pointer-events: auto; }
   #study-tools.is-collapsed .study-tools-grip .icon { display: block; width: 22px; height: 22px; }

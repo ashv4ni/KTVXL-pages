@@ -216,6 +216,7 @@ body.dark-mode .lb-eyebrow {
   text-align: center;
   min-width: 0;
   height: 210px;
+  min-height: max-content;
   box-sizing: border-box;
   padding: 20px 8px 12px;
   background: var(--lb-card);
@@ -342,15 +343,15 @@ body.dark-mode .lb-streak-podium {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.lb-podium-name {
-  font-size: 12px;
-  line-height: 1.3;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  word-break: break-word;
+.lb-podium-name,.lb-podium-name.lb-member-link {
+  font-size: 20px;
+  line-height: 1.55;
+  flex-shrink: 0;
+  display: block;
+  white-space: normal;
+  overflow: visible;
+  word-break: normal;
+  overflow-wrap: anywhere;
   max-width: 100%;
 }
 .lb-podium-time {
@@ -691,9 +692,9 @@ body.dark-mode .lb-dialog :is(button, select, summary):focus-visible {
   .lb-podium-card[data-place="3"] {
     height: 200px;
   }
-  .lb-podium-name {
-    font-size: 10px;
-    line-height: 1.25;
+  .lb-podium-name,.lb-podium-name.lb-member-link {
+    font-size: 16px;
+    line-height: 1.55;
   }
   .lb-podium-avatar {
     width: 36px;
@@ -779,8 +780,8 @@ body.dark-mode .lb-dialog :is(button, select, summary):focus-visible {
   .lb-podium {
     gap: 6px;
   }
-  .lb-podium-name {
-    font-size: 9px;
+  .lb-podium-name,.lb-podium-name.lb-member-link {
+    font-size: 14px;
   }
   .lb-podium-time {
     font-size: 12px;
@@ -809,3 +810,37 @@ body.dark-mode .lb-dialog :is(button, select, summary):focus-visible {
     display: inline-block;
   }
 }
+
+.lb-name-line>.lb-member-link{min-width:0;max-width:100%}
+.lb-personal-copy .lb-personal-name{display:block;max-width:100%;font-size:16px;line-height:1.5}
+
+/* Stagger the podium tops while sharing name/time tracks, including wrapped names. */
+.lb-caption{margin-bottom:12px}
+.lb-podium{grid-template-rows:28px 28px auto 96px auto 30px auto;row-gap:6px;align-items:stretch}
+.lb-podium .lb-podium-card{display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;align-content:stretch;height:auto;min-height:0;gap:6px;padding-top:12px}
+.lb-podium .lb-podium-card[data-place="1"]{grid-row:1/-1}
+.lb-podium .lb-podium-card[data-place="2"]{grid-row:2/-1}
+.lb-podium .lb-podium-card[data-place="3"]{grid-row:3/-1}
+.lb-podium-rank{grid-row:1}
+.lb-podium-name{grid-row:-4}
+.lb-podium-time{grid-row:-3}
+.lb-podium-card .lb-asset-value{grid-row:-2}
+.lb-podium .lb-podium-empty{display:flex;justify-content:center}
+.lb-podium-name{align-self:start;width:100%}
+.lb-podium-card .lb-podium-time,.lb-podium-card[data-place="1"] .lb-podium-time{font-size:20px;line-height:1.3}
+.lb-podium-card .lb-asset-value{max-width:100%;align-self:stretch;display:grid;place-items:center;text-align:center}
+.lb-podium-avatar-slot{display:grid;grid-row:2/-4;place-items:center;width:100%;align-self:stretch;min-height:96px;min-width:0}
+.lb-avatar-slot{display:grid;place-items:center;flex:none;width:78px;height:60px;position:relative}
+:is(.lb-avatar-slot,.lb-podium-avatar-slot)>.rg{margin:0!important}
+.lb-row{min-height:82px}
+@media(max-width:640px){
+ .lb-podium{grid-template-rows:24px 24px auto 84px auto 24px auto}
+ .lb-podium .lb-podium-card{padding-top:8px}
+ .lb-podium-avatar-slot{min-height:84px}
+ .lb-podium-avatar-slot>.rg{--s:48px!important}
+ .lb-podium-avatar-slot .nr-l-x6 .nr-l-wl{left:-38%;top:12%;width:48%;height:64%}
+ .lb-podium-avatar-slot .nr-l-x6 .nr-l-wr{left:90%;top:12%;width:48%;height:64%}
+ .lb-avatar-slot{width:72px}
+ .lb-podium-card .lb-podium-time,.lb-podium-card[data-place="1"] .lb-podium-time{font-size:15px}
+}
+@media(max-width:360px){.lb-podium-avatar-slot>.rg{--s:40px!important}.lb-avatar-slot{width:68px}.lb-podium-card .lb-podium-time,.lb-podium-card[data-place="1"] .lb-podium-time{font-size:13px}}
