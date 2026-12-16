@@ -181,8 +181,8 @@ html:not(.spring-home) .home-only,
   .spring-choice b { flex:none; display:grid; place-items:center; width:33px; height:33px; background:var(--soft); color:var(--text-muted); font-size:.87rem; border-radius:50%; transition:color .23s,background-color .23s; }
   .spring-choice em { margin-left:auto; font:600 1.3rem var(--font); }
   .spring-choice:disabled { cursor:default; opacity:1; }
-  .spring-layout .hit { --result:var(--success); --wash:var(--neo-green); }
-  .spring-layout .miss { --result:var(--danger); --wash:var(--neo-red); }
+  :is(.spring-layout,.lesson-quiz) .hit { --result:var(--success); --wash:var(--neo-green); }
+  :is(.spring-layout,.lesson-quiz) .miss { --result:var(--danger); --wash:var(--neo-red); }
   .spring-choice:is(.hit,.miss) { border-color:var(--result); color:var(--result); background:var(--wash); }
   .spring-choice:is(.hit,.miss) b { color:var(--accent-ink); background:var(--result); }
   @media (hover:hover) {

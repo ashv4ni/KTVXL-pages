@@ -71,10 +71,6 @@
 .ls-packs > div a { border-bottom:1px solid var(--border-color); padding:12px 0; font-size:.9rem; display:flex; align-items:center; gap:6px; }
 .ls-packs a b { margin-left:auto; white-space:nowrap; color:var(--text-muted); font-size:.8rem; }
 .ls-bank { margin-top:24px; }
-.ls-bank summary { cursor:pointer; font-weight:650; color:var(--accent); padding-block:12px; }
-.ls-bank a { display:block; padding:12px 4px; font-size:.91rem; color:var(--text-main); line-height:1.6; border-top:1px solid var(--border-color); }
-.ls-bank small { display:block; color:var(--accent); font-weight:650; }
-.ls-bank a:hover { text-decoration:underline; }
 .ls-reading { margin-top:18px; border-left:3px solid var(--success); padding:0 0 0 18px; }
 .ls-reading h3 { color:var(--success); }
 .ls-reading p { font-size:.95rem; }
