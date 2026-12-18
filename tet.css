@@ -1,6 +1,6 @@
 /* Đinh Mùi 2027. The print reader keeps its own monochrome palette. */
 html:not(.spring-home) .home-only,
-.spring-home :is(.nav-tabs,.course-band,.tab-pane,#global-exam-ticker,#co-study-chip) { display:none!important; }
+.spring-home :is(.nav-tabs,.course-band,.tab-pane,#co-study-chip) { display:none!important; }
 @media screen {
   :root {
     --bg-main:#f8f5ee; --bg-card:#fffefa; --soft:#f5efe4; --border-color:#e7dfd1;
@@ -505,4 +505,34 @@ html:not(.spring-home) .home-only,
 }
 @media screen and (max-width:700px) {
   #network-study:not([hidden]) { align-items:stretch; flex-direction:column; }
+}
+
+/* Lịch thi */
+.ticker-text { color:var(--text-main); line-height:1.65; }
+.ticker-countdown { margin-left:6px; color:var(--accent); font-weight:650; white-space:nowrap; }
+.exam-plan-header,.exam-plan-note { font-size:.8rem; line-height:1.6; color:var(--text-muted); }
+.exam-plan-header { margin:6px 2px 14px; }
+.exam-plan-header h2 { font:750 1rem/1.45 var(--heading); color:var(--text-main); }
+.exam-plan-header p:first-of-type { color:var(--accent); font-weight:650; margin-block:3px 5px; }
+.exam-plan-list { display:grid; gap:10px; grid-template-columns:minmax(0,1fr); }
+.plan-exam time { font-size:.76rem; font-weight:600; font-variant-numeric:tabular-nums; }
+.plan-exam.is-next { border-color:var(--accent); }
+.plan-exam.is-next .neo-badge,.plan-exam .btn-jump-subject-practice { color:var(--accent); background:var(--accent-soft); border-color:transparent; }
+.plan-exam .exam-card-actions > * { flex:1; text-decoration:none; }
+.exam-plan-note { margin:16px 2px; }
+.exam-plan-note p + p { margin-top:6px; font-size:.74rem; }
+.exam-plan-archive { border-top:1px solid var(--border-color); }
+.exam-plan-archive summary { cursor:pointer; font-size:.86rem; font-weight:650; padding:14px 0; }
+@media (max-width:680px) {
+  .ticker-content { display:grid; grid-template-columns:minmax(0,1fr) auto; font-size:.76rem; }
+  .ticker-badge { display:none; }
+}
+#exam-schedule-list { container-type:inline-size; }
+@container (min-width:580px) {
+  .exam-plan-header + .exam-grid-container { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@container (min-width:1120px) {
+  .exam-plan-header + .exam-grid-container { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .exam-plan-header + .exam-grid-container .plan-exam { padding:14px; gap:12px; justify-content:flex-start; }
+  .exam-plan-header + .exam-grid-container .exam-card-actions { margin-top:auto; }
 }
