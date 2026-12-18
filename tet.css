@@ -508,16 +508,33 @@ html:not(.spring-home) .home-only,
 }
 
 /* Lịch thi */
+[data-exam="passport"] {
+  --exam-tone:#e50032; --exam-ink:#b20028; --exam-edge:#e50032; --exam-soft:#ffe8ed;
+}
+[data-exam="final"] {
+  --exam-tone:#1563c6; --exam-ink:#114fa5; --exam-edge:#2775db; --exam-soft:#e6f0ff;
+}
+body.dark-mode [data-exam="passport"] {
+  --exam-ink:#ffa0ae; --exam-edge:#ff506b; --exam-soft:#401e30;
+}
+body.dark-mode [data-exam="final"] {
+  --exam-ink:#9ccaff; --exam-edge:#529fff; --exam-soft:#162f54;
+}
 .ticker-text { color:var(--text-main); line-height:1.65; }
-.ticker-countdown { margin-left:6px; color:var(--accent); font-weight:650; white-space:nowrap; }
+.ticker-countdown { margin-left:6px; color:var(--exam-ink); font-weight:650; white-space:nowrap; }
 .exam-plan-header,.exam-plan-note { font-size:.8rem; line-height:1.6; color:var(--text-muted); }
 .exam-plan-header { margin:6px 2px 14px; }
 .exam-plan-header h2 { font:750 1rem/1.45 var(--heading); color:var(--text-main); }
 .exam-plan-header p:first-of-type { color:var(--accent); font-weight:650; margin-block:3px 5px; }
 .exam-plan-list { display:grid; gap:10px; grid-template-columns:minmax(0,1fr); }
-.plan-exam time { font-size:.76rem; font-weight:600; font-variant-numeric:tabular-nums; }
-.plan-exam.is-next { border-color:var(--accent); }
-.plan-exam.is-next .neo-badge,.plan-exam .btn-jump-subject-practice { color:var(--accent); background:var(--accent-soft); border-color:transparent; }
+.exam-category {
+  justify-self:start;
+  padding:3px 8px; border-radius:6px; font:650 .72rem/1.4 var(--font);
+  color:white; background:var(--exam-tone);
+}
+.plan-exam time { display:block; margin-bottom:3px; color:var(--text-muted); font-size:.76rem; font-weight:600; font-variant-numeric:tabular-nums; }
+.plan-exam.is-next { border-color:var(--exam-edge); }
+.plan-exam.is-next .neo-badge,.plan-exam .btn-jump-subject-practice { color:var(--exam-ink); background:var(--exam-soft); border-color:transparent; }
 .plan-exam .exam-card-actions > * { flex:1; text-decoration:none; }
 .exam-plan-note { margin:16px 2px; }
 .exam-plan-note p + p { margin-top:6px; font-size:.74rem; }
@@ -539,7 +556,7 @@ html:not(.spring-home) .home-only,
 .contest-schedule { padding-bottom:16px; }
 .contest-schedule:first-child { border-bottom:1px solid var(--border-color); margin-bottom:16px; }
 .contest-schedule .plan-exam { justify-content:flex-start; gap:9px; }
-.contest-hours { display:grid; gap:3px; margin-top:6px; font-size:.86rem; font-weight:650; font-variant-numeric:tabular-nums; color:var(--accent); }
+.contest-hours { display:grid; gap:3px; margin-top:6px; font-size:.86rem; font-weight:650; font-variant-numeric:tabular-nums; color:var(--exam-ink); }
 .contest-schedule .exam-notes-text { border-top:1px solid var(--border-color); margin-top:9px; padding-top:8px; }
 @container (min-width:860px) {
   .contest-schedule .exam-plan-header + .exam-grid-container { grid-template-columns:repeat(3,minmax(0,1fr)); }
