@@ -536,3 +536,11 @@ html:not(.spring-home) .home-only,
   .exam-plan-header + .exam-grid-container .plan-exam { padding:14px; gap:12px; justify-content:flex-start; }
   .exam-plan-header + .exam-grid-container .exam-card-actions { margin-top:auto; }
 }
+.contest-schedule { padding-bottom:16px; }
+.contest-schedule:first-child { border-bottom:1px solid var(--border-color); margin-bottom:16px; }
+.contest-schedule .plan-exam { justify-content:flex-start; gap:9px; }
+.contest-hours { display:grid; gap:3px; margin-top:6px; font-size:.86rem; font-weight:650; font-variant-numeric:tabular-nums; color:var(--accent); }
+.contest-schedule .exam-notes-text { border-top:1px solid var(--border-color); margin-top:9px; padding-top:8px; }
+@container (min-width:860px) {
+  .contest-schedule .exam-plan-header + .exam-grid-container { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
