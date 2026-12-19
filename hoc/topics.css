@@ -68,3 +68,27 @@
   .term .shelf-tabs nav:has(a:nth-child(6)) { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr); gap:0 6px; }
   .term .shelf-tabs nav:has(a:nth-child(6)) a { justify-content:center; font-size:.73rem; padding-top:2px; border-width:2px; }
 }
+
+.track .paper .path-goal { font-size:1.04rem; line-height:1.7; color:var(--text-muted); }
+.track .part-index { display:flex; gap:2px 12px; flex-wrap:wrap; margin:18px 0 24px; padding:10px 0; border-block:1px solid var(--line-strong); }
+.term .track button[data-jump] { font-size:.84rem; font-weight:560; border:0; padding:7px 5px; line-height:1.5; text-align:left; justify-content:flex-start; }
+.term .track button[data-jump^="part-"] { width:100%; }
+.track .part-index button span { min-width:2em; font-variant-numeric:tabular-nums; color:var(--text-muted); }
+.track :is(.path-part,.part-index,#unit-lab) { scroll-margin-top:var(--top); outline-offset:4px; }
+.track .path-part { margin-top:32px; padding-top:20px; border-top:1px solid var(--line-strong); }
+.track .part-index + .path-part { border:0; padding-top:0; }
+.track .path-part > h3:first-of-type { font:610 clamp(1.28rem,2vw,1.63rem)/1.35 var(--display); letter-spacing:-.025em; margin:6px 0 15px; }
+.track .path-part .path-note { font-size:.93rem; padding-inline-start:16px; border-left:2px solid var(--accent); }
+.track .path-part pre { overflow:auto; margin-block:15px; padding:16px; font:500 .88rem/1.6 monospace; background:var(--soft); }
+.track #exam-clock { color:var(--accent); font-weight:650; font-variant-numeric:tabular-nums; }
+.track .revisit { padding-left:1.2rem; line-height:1.65; font-size:.9rem; margin-block:18px; }
+.track .revisit li+li { margin-top:6px; }
+.term .track .test-tools { flex-wrap:wrap; }
+.track :is(.katex,.db-table,.ls-sample) { max-width:100%; }
+.track .katex { overflow:auto hidden; padding:3px 0; vertical-align:middle; }
+@media(max-width:540px){
+  .term .track .topic-toolbar { font-size:.78rem; gap:8px; }
+  .track .path-part { margin-top:20px; padding-top:12px; }
+  .term .track .part-index button { font-size:.8rem; }
+  .track .test-tools span { white-space:nowrap; }
+}
