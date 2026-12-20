@@ -146,3 +146,61 @@
   .qn-book .qn-print-set h3 { font-size:14pt; }
   .qn-book .qn-audit summary { list-style:none; }
 }
+/* Unified Computer Networking rich lesson blocks */
+.net-toc { display:flex; flex-wrap:wrap; gap:4px 12px; margin:16px 0 24px; padding:10px 0; border-block:1px solid var(--line-strong); }
+.term .net-toc button { font-size:.82rem; font-weight:560; border:0; padding:6px 6px; line-height:1.45; text-align:left; justify-content:flex-start; }
+.net-toc button span { min-width:1.8em; font-variant-numeric:tabular-nums; color:var(--text-muted); }
+.paper .net-subhead { font:620 clamp(1.2rem,2vw,1.48rem)/1.35 var(--display); letter-spacing:-.022em; margin:30px 0 12px; padding-top:18px; border-top:1px solid var(--border-color); scroll-margin-top:var(--top); color:var(--text-main); }
+.net-toc + .net-subhead { border-top:0; padding-top:0; margin-top:10px; }
+.net-intuition { margin:18px 0; padding:15px 18px; background:var(--paper); border-left:3px solid var(--accent); border-radius:0 9px 9px 0; color:var(--paper-ink); }
+.net-intuition > strong { display:block; font-size:.82rem; letter-spacing:.025em; text-transform:uppercase; color:var(--accent); margin-bottom:5px; }
+.net-intuition p { margin:0; font-size:.95rem; line-height:1.75; }
+.net-intuition p strong { color:var(--text-main); font-weight:650; }
+.net-list { margin:12px 0 16px; padding-left:22px; line-height:1.8; }
+.net-list li { margin-bottom:7px; font-size:.98rem; }
+.net-list li.net-sub { margin-left:18px; list-style-type:circle; font-size:.95rem; }
+.net-list li b,.net-list li strong { color:var(--text-main); font-weight:640; }
+.net-olist { margin:12px 0 16px; padding-left:24px; line-height:1.8; }
+.net-olist li { margin-bottom:7px; font-size:.98rem; }
+.net-table-wrap { overflow-x:auto; margin:16px 0 20px; }
+.net-table-wrap table { width:100%; border-collapse:collapse; font-size:.92rem; line-height:1.6; }
+.net-table-wrap th,.net-table-wrap td { padding:9px 11px; border:1px solid var(--border-color); text-align:left; vertical-align:top; }
+.net-table-wrap th { background:var(--soft); font-weight:650; color:var(--text-main); }
+.net-table-wrap tr:nth-child(even) td { background:color-mix(in srgb,var(--soft) 45%,transparent); }
+.net-code { overflow-x:auto; margin:14px 0 18px; padding:14px 16px; border-radius:8px; background:var(--soft); border:1px solid var(--border-color); font:500 .86rem/1.65 ui-monospace,"Cascadia Mono","DejaVu Sans Mono",monospace; color:var(--text-main); }
+.net-ic { padding:1px 5px; border-radius:4px; background:var(--soft); font:550 .88em ui-monospace,"Cascadia Mono","DejaVu Sans Mono",monospace; color:var(--accent); }
+.net-diagram { margin:22px 0; padding:16px 14px 12px; border:1px solid var(--border-color); border-radius:10px; background:var(--paper); }
+.net-diagram svg { display:block; width:100%; max-width:680px; height:auto; margin:0 auto; font-family:var(--font,sans-serif); }
+.net-diagram figcaption { margin-top:10px; text-align:center; font-size:.82rem; line-height:1.55; color:var(--text-muted); }
+.net-diagram .d-box { fill:var(--bg-card); stroke:var(--line-strong); stroke-width:1.4; }
+.net-diagram .d-hi { fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.6; }
+.net-diagram .d-ok { fill:var(--neo-green); stroke:var(--success); stroke-width:1.5; }
+.net-diagram .d-warn { fill:var(--neo-red); stroke:var(--danger); stroke-width:1.5; }
+.net-diagram .d-soft { fill:var(--soft); stroke:var(--border-color); stroke-width:1.2; }
+.net-diagram .d-solid { fill:var(--accent); }
+.net-diagram .d-txt { fill:var(--text-main); font-size:12px; font-weight:600; }
+.net-diagram .d-sub { fill:var(--text-muted); font-size:10.5px; font-weight:500; }
+.net-diagram .d-inv { fill:var(--accent-ink); font-size:12px; font-weight:650; }
+.net-diagram .d-acc { fill:var(--accent); font-size:11.5px; font-weight:650; }
+.net-diagram .d-line { stroke:var(--line-strong); stroke-width:1.6; fill:none; }
+.net-diagram .d-arrow { stroke:var(--accent); stroke-width:1.8; fill:none; }
+.net-diagram .d-dash { stroke:var(--text-muted); stroke-width:1.3; stroke-dasharray:5 4; fill:none; }
+.net-blueprint { margin:18px 0; }
+#exam-clock { color:var(--accent); font-weight:650; font-variant-numeric:tabular-nums; }
+.revisit { padding-left:1.2rem; line-height:1.65; font-size:.9rem; margin-block:18px; }
+.revisit li+li { margin-top:6px; }
+@media (max-width:600px) {
+  .net-intuition { padding:12px 13px; }
+  .net-diagram { padding:10px 8px; }
+  .net-code { padding:11px; font-size:.8rem; }
+  .net-list li { font-size:.93rem; }
+}
+@media print {
+  .net-toc { display:none; }
+  .net-subhead { margin:12pt 0 5pt; padding-top:8pt; font-size:12pt; break-after:avoid; }
+  .net-intuition { padding:6pt 10pt; margin:7pt 0; break-inside:avoid; border-left-width:2pt; }
+  .net-diagram { padding:6pt; margin:8pt 0; break-inside:avoid; border:0.6pt solid #cbd5e1; }
+  .net-code { font-size:8.5pt; line-height:1.32; padding:6pt 8pt; break-inside:avoid; }
+  .net-list { margin:5pt 0 8pt; }
+  .net-list li { margin-bottom:2pt; font-size:9.5pt; line-height:1.38; }
+}
