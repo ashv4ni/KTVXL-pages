@@ -478,6 +478,7 @@ html:not(.spring-home) .home-only,
   .term .catalog h2 { font-size:1.6rem; }
 }
 @media screen and (max-width:380px) {
+  .spring-nav a[href="passport.html#cntt"] { max-width:5em; white-space:normal; text-align:center; line-height:1.2; }
   .term .shelf-top .brand-name { display:none; }
   .spring-subjects a,#open-archive { padding:4px; gap:4px; font-size:.65rem; }
   .spring-subjects a:last-of-type span { max-width:calc(100% - 19px); }

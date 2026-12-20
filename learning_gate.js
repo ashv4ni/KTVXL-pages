@@ -1,8 +1,9 @@
 (() => {
   'use strict';
   const gate = document.getElementById('login-gate');
-  const reader = gate.dataset.page === 'reader';
-  const variant = reader ? 'reader' : document.documentElement.classList.contains('spring-home') ? 'home' : 'archive';
+  const pages = {index:'index.html', reader:'hoc.html', passport:'passport.html'};
+  const page = gate.dataset.page;
+  const variant = page === 'index' ? (document.documentElement.classList.contains('spring-home') ? 'home' : 'archive') : page;
   const originalTitle = document.title;
   const returnKey = 'kma_signin_page';
   let account, loading, unlocked = false, revision = 0, watchdog;
@@ -130,8 +131,7 @@
     try {
       const params = new URLSearchParams(location.search);
       for (const key of ['code', 'error', 'error_code', 'error_description']) params.delete(key);
-      const page = reader ? 'hoc.html' : 'index.html';
-      sessionStorage.setItem(returnKey, page + (params.size ? '?' + params : '') + location.hash);
+      sessionStorage.setItem(returnKey, pages[page] + (params.size ? '?' + params : '') + location.hash);
     } catch { /* The registered root is also a valid destination. */ }
   }
   function returnPage() {
@@ -140,7 +140,7 @@
       sessionStorage.removeItem(returnKey);
       if (!saved) return;
       const url = new URL(saved, location.href);
-      const allowed = ['index.html', 'hoc.html'].map(name => new URL(name, location.href).pathname);
+      const allowed = Object.values(pages).map(name => new URL(name, location.href).pathname);
       if (url.origin === location.origin && allowed.includes(url.pathname) && !url.searchParams.has('code'))
         return url.pathname + url.search + url.hash;
     } catch {}
@@ -239,7 +239,7 @@
     return id === revision && window.KMA_ACCOUNT?.getLearningAccess() === 'ready';
   }
   function localScripts() {
-    const groups = reader ? ['reader'] : ['base',variant,'shared'];
+    const groups = page === 'index' ? ['base',variant,'shared'] : [variant];
     return groups.flatMap(name => Array.from(document.getElementById(name+'-files').content.querySelectorAll('script')));
   }
   function loadScript(entry) {
