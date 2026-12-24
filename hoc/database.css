@@ -47,7 +47,31 @@
 .db-picks button { min-width:44px; min-height:44px; border:1px solid var(--border-color); border-radius:10px; color:var(--text-main); font-weight:650; background:transparent; cursor:pointer; }
 .db-picks button:hover,.db-picks button:focus-visible { border-color:var(--accent); }
 .db-picks button[aria-pressed=true] { color:white; background:var(--accent); border-color:transparent; }
+.db-media-figure { margin:10px 0 14px; padding:10px 12px; border:1px solid var(--border-color); border-radius:10px; background:#fff; text-align:center; }
+.db-media-img { display:block; max-width:100%; width:auto; height:auto; margin:0 auto; }
+.db-media-choices { display:grid; gap:10px; margin:12px 0 14px; }
+.db-media-choice { display:flex; align-items:center; gap:12px; width:100%; padding:9px 12px; text-align:left; border:1px solid var(--border-color); border-radius:10px; background:transparent; color:var(--text-main); cursor:pointer; transition:border-color .2s,background-color .2s; }
+.db-media-choice:hover,.db-media-choice:focus-visible { border-color:var(--accent); background:color-mix(in srgb,var(--accent-soft) 35%,transparent); }
+.db-media-choice b { flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:var(--soft); color:var(--text-muted); font-size:.86rem; }
+.db-media-frame { flex:1; min-width:0; display:flex; align-items:center; padding:6px 8px; border-radius:7px; background:#fff; border:1px solid color-mix(in srgb,var(--border-color) 65%,transparent); }
+.db-media-choice-img { display:block; max-width:100%; width:auto; height:auto; }
+.db-media-choice.hit { border-color:var(--success); background:var(--neo-green); }
+.db-media-choice.hit b { background:var(--success); color:var(--accent-ink); }
+.db-media-choice.miss { border-color:var(--danger); background:var(--neo-red); }
+.db-media-choice.miss b { background:var(--danger); color:var(--accent-ink); }
+@media (max-width:640px) {
+  .db-media-figure { padding:8px; }
+  .db-media-choice { padding:8px 9px; gap:8px; }
+  .db-media-choice b { width:28px; height:28px; font-size:.78rem; }
+  .db-media-frame { padding:5px; }
+}
 @media print {
   .qn-item .db-scan { width:88%; margin:3pt auto 0; }
   .database .qn-book .qn-item { overflow-wrap:anywhere; }
+  .db-media-figure { margin:4pt 0 7pt; padding:0; border:0; background:#fff; break-inside:avoid; }
+  .db-media-img { max-width:84%; max-height:36mm; width:auto; height:auto; }
+  .db-media-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6pt; margin:4pt 0 8pt; break-inside:avoid; }
+  .db-media-print-choice { display:flex; align-items:flex-start; gap:5pt; padding:4pt; border:0.6pt solid #bbb; border-radius:4pt; background:#fff; break-inside:avoid; }
+  .db-media-print-choice b { font-size:8.5pt; flex:none; }
+  .db-media-choice-img { max-width:100%; max-height:24mm; width:auto; height:auto; }
 }

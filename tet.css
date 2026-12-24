@@ -190,12 +190,18 @@ html:not(.spring-home) .home-only,
   .spring-peek a:hover { text-decoration:underline; }
   .spring-question,.spring-choice { overflow-wrap:anywhere; }
   .spring-question .katex { font-size:1.08em; white-space:normal; }
+  .spring-q-figure { margin:0 0 18px; padding:12px 14px; border:1px solid var(--border-color); border-radius:12px; background:#fff; text-align:center; }
+  .spring-q-img { display:block; max-width:100%; width:auto; height:auto; margin:0 auto; }
   .spring-options { display:grid; gap:11px; }
+  .spring-options.visual { grid-template-columns:1fr; }
   @media (min-width:1100px) {
     .spring-options.paired { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .spring-options.paired .spring-choice { min-height:72px; }
   }
   .spring-choice { display:flex; gap:14px; text-align:left; align-items:center; padding:12px 16px; min-height:59px; color:var(--text-main); background:transparent; border-radius:11px; border:1px solid var(--option-border); font-size:.99rem; line-height:1.6; transition:border-color .2s,background-color .23s,transform .3s var(--ease); }
+  .spring-choice.visual { padding:10px 14px; }
+  .spring-choice-media { flex:1; min-width:0; display:flex; align-items:center; justify-content:flex-start; padding:8px 10px; border-radius:8px; background:#fff; border:1px solid color-mix(in srgb,var(--border-color) 70%,transparent); }
+  .spring-choice-img { display:block; max-width:100%; width:auto; height:auto; }
   .spring-choice b { flex:none; display:grid; place-items:center; width:33px; height:33px; background:var(--soft); color:var(--text-muted); font-size:.87rem; border-radius:50%; transition:color .23s,background-color .23s; }
   .spring-choice em { margin-left:auto; font:600 1.3rem var(--font); }
   .spring-choice:disabled { cursor:default; opacity:1; }
@@ -465,7 +471,10 @@ html:not(.spring-home) .home-only,
   .spring-meta button { font-size:1.25rem; width:34px; height:34px; margin-right:-5px; }
   #prompt { font-size:1.04rem; line-height:1.52; margin:11px 0 16px; }
   .spring-options { gap:9px; }
+  .spring-q-figure { padding:8px; margin-bottom:14px; }
   .spring-choice { gap:10px; font-size:.89rem; padding:10px; min-height:50px; }
+  .spring-choice.visual { padding:8px 9px; gap:8px; }
+  .spring-choice-media { padding:5px 6px; }
   .spring-choice b { width:29px; height:29px; font-size:.77rem; }
   .spring-paging { margin-top:15px; font-size:.75rem; }
   .spring-paging :is(button,a) { padding:8px 11px; font-size:.75rem; gap:6px; }
