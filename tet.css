@@ -140,36 +140,54 @@ html:not(.spring-home) .home-only,
   }
   .spring-subjects a[aria-current],.spring-subjects a:hover,#open-archive:hover { color:var(--accent); }
   .spring-subjects a[aria-current] { font-weight:700; }
-  .spring-subjects svg:not(.icon),#spring-shuffle svg { flex:none; width:23px; height:23px; stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.7; transition:transform .32s var(--ease); }
+  .spring-subjects svg:not(.icon),#spring-shuffle svg,#spring-view-all svg { flex:none; width:23px; height:23px; stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.7; transition:transform .32s var(--ease); }
   .spring-subjects :is(a,button):hover svg:first-child { transform:translateY(-2px); }
   #open-archive { color:var(--text-muted); background:none; border:0; }
   #open-archive::before { content:''; height:21px; width:1px; margin-right:clamp(5px,1.8vw,30px); background:var(--line-strong); }
   #open-archive .icon { width:15px; }
-  .practice-row,.practice-controls,.spring-filter,#spring-shuffle { display:flex; align-items:center; gap:10px; }
-  .practice-row { justify-content:space-between; padding:28px 0 17px; }
+  .practice-row,.practice-controls,.spring-filter,#spring-shuffle,#spring-view-all { display:flex; align-items:center; gap:10px; }
+  .practice-row { justify-content:space-between; padding:28px 0 17px; flex-wrap:wrap; }
   .practice-row h2,.catalog h2 { font:620 2.1rem/1.2 var(--display); letter-spacing:-.038em; }
-  .spring-filter,#spring-shuffle { min-height:40px; border:1px solid var(--border-color); border-radius:9px; color:var(--text-main); font-size:.81rem; font-weight:550; background:var(--bg-card); padding:0 13px; gap:8px; }
+  .spring-filter,#spring-shuffle,#spring-view-all { min-height:40px; border:1px solid var(--border-color); border-radius:9px; color:var(--text-main); font-size:.81rem; font-weight:550; background:var(--bg-card); padding:0 13px; gap:8px; cursor:pointer; }
   .spring-filter { position:relative; padding:0; }
   .spring-filter .icon { position:absolute; left:13px; font-size:1.08rem; pointer-events:none; }
   .spring-filter .icon:last-child { left:auto; right:11px; font-size:.9rem; }
   .spring-filter select { cursor:pointer; appearance:none; background:transparent; padding:8px 34px 8px 39px; border:0; min-height:38px; }
   .spring-filter option { background:var(--bg-card); }
-  #spring-shuffle svg { width:18px; height:18px; }
-  #spring-shuffle:disabled { opacity:.55; }
-  .spring-filter:hover,#spring-shuffle:hover { border-color:var(--line-strong); color:var(--accent); }
+  #spring-shuffle svg,#spring-view-all svg { width:18px; height:18px; }
+  #spring-shuffle:disabled,#spring-view-all:disabled { opacity:.55; }
+  .spring-filter:hover,#spring-shuffle:hover,#spring-view-all:hover { border-color:var(--line-strong); color:var(--accent); }
+  #spring-view-all[aria-pressed=true] { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  #spring-view-all[aria-pressed=true]:hover { color:var(--accent-ink); filter:brightness(.94); }
   .spring-layout { display:grid; grid-template-columns:minmax(0,1fr) clamp(325px,28vw,362px); align-items:start; gap:clamp(20px,2vw,32px); }
   .spring-question,.spring-progress,.paper,.titlepage,.question-card,.practice-index {
     background:var(--bg-card); border:1px solid var(--border-color); border-radius:17px; box-shadow:var(--paper-shadow);
   }
   .spring-question { padding:22px clamp(20px,2.4vw,34px) 24px; scroll-margin-top:6px; }
   .spring-question:focus,.spring-reason:focus { outline:none; }
-  .spring-meta { display:flex; align-items:center; gap:14px; font-size:.84rem; }
+  .spring-meta { display:flex; align-items:center; gap:12px; font-size:.84rem; flex-wrap:wrap; }
   .spring-meta strong { color:var(--accent); white-space:nowrap; font-size:.9rem; }
-  .spring-meta a { color:var(--text-muted); text-decoration:none; border-left:1px solid var(--border-color); padding-left:14px; }
+  .spring-pack-tag { display:inline-flex; align-items:center; padding:2px 9px; border-radius:99px; background:var(--soft); color:var(--text-muted); font-size:.74rem; font-weight:600; max-width:100%; }
+  .spring-meta a { color:var(--text-muted); text-decoration:none; border-left:1px solid var(--border-color); padding-left:12px; }
   .spring-meta a:hover { text-decoration:underline; }
   .spring-meta button { display:grid; place-items:center; flex:none; margin-left:auto; width:40px; height:40px; border-radius:50%; border:0; background:transparent; color:var(--text-muted); font-size:1.42rem; }
   .spring-meta button:hover,.spring-meta button[aria-pressed=true] { color:var(--star); background:var(--soft); }
-  #prompt { margin:10px 0 22px; font-size:clamp(1.08rem,1.5vw,1.36rem); letter-spacing:-.025em; line-height:1.55; font-weight:600; }
+  #prompt,.spring-list-item h3 { margin:10px 0 18px; font-size:clamp(1.06rem,1.42vw,1.3rem); letter-spacing:-.022em; line-height:1.55; font-weight:600; }
+  .spring-question.view-all { padding:18px clamp(16px,2vw,26px) 22px; }
+  .spring-list-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-bottom:14px; margin-bottom:18px; border-bottom:1px solid var(--border-color); font-size:.86rem; color:var(--text-muted); }
+  .spring-list-bar strong { color:var(--text-main); }
+  .spring-list-bar button { min-height:36px; padding:6px 13px; border-radius:9px; border:1px solid var(--border-color); background:var(--soft); color:var(--text-main); font-size:.8rem; font-weight:600; cursor:pointer; }
+  .spring-list-bar button:hover { border-color:var(--accent); color:var(--accent); }
+  .spring-list-bar button[aria-pressed=true] { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); }
+  .spring-list-stack { display:grid; gap:20px; }
+  .spring-list-item { padding-bottom:20px; border-bottom:1px solid var(--border-color); scroll-margin-top:86px; border-radius:10px; transition:background-color .4s; }
+  .spring-list-item:last-child { border-bottom:0; padding-bottom:4px; }
+  .spring-list-item.flash { background:color-mix(in srgb,var(--accent-soft) 55%,transparent); padding:12px; margin:-12px -12px 8px; }
+  .spring-peek { margin-top:12px; padding:12px 15px; border-radius:11px; border:1px dashed var(--border-color); background:var(--soft); font-size:.9rem; line-height:1.6; }
+  .spring-peek strong { display:block; color:var(--success); margin-bottom:4px; font-size:.86rem; }
+  .spring-peek p { margin:0 0 6px; }
+  .spring-peek a { color:var(--accent); font-size:.82rem; font-weight:600; text-decoration:none; margin-right:14px; display:inline-flex; align-items:center; gap:4px; }
+  .spring-peek a:hover { text-decoration:underline; }
   .spring-question,.spring-choice { overflow-wrap:anywhere; }
   .spring-question .katex { font-size:1.08em; white-space:normal; }
   .spring-options { display:grid; gap:11px; }
@@ -430,13 +448,14 @@ html:not(.spring-home) .home-only,
   .spring-subjects svg:not(.icon) { width:18px; height:18px; }
   #open-archive { padding-inline:9px; }
   .spring-subjects a:last-of-type span { max-width:12ch; text-wrap:balance; }
-  .practice-controls { gap:6px; }
-  #spring-shuffle { padding:0 10px; }
+  .practice-controls { gap:6px; flex-wrap:wrap; }
+  #spring-shuffle,#spring-view-all { padding:0 10px; }
   #spring-shuffle span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  #spring-view-all { font-size:.73rem; gap:6px; }
   .spring-filter select { padding-inline:30px 26px; font-size:.73rem; min-height:36px; }
   .spring-filter .icon { left:9px; }
   .spring-filter .icon:last-child { right:8px; }
-  .spring-filter,#spring-shuffle { min-height:38px; }
+  .spring-filter,#spring-shuffle,#spring-view-all { min-height:38px; }
   .practice-row { padding:16px 0 11px; }
   .practice-row h2 { font-size:1.57rem; }
   .spring-question,.spring-progress { border-radius:14px; padding:14px 15px 17px; }
