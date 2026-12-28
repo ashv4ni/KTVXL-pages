@@ -61,6 +61,26 @@
 .signals :is(.qn-case,.qn-item,.qn-links,.qn-related) { overflow-wrap:anywhere; }
 .signals .qn-case > p,.signals .qn-item { white-space:pre-line; }
 .signals .qn-case > p { line-height:1.75; }
+.sig-playbook { overflow-x:clip; }
+.sig-playbook .net-table-wrap { margin:14px 0 6px; width:100%; overflow-x:auto; }
+.sig-playbook td:first-child { font-weight:650; color:var(--accent); white-space:nowrap; }
+.sig-playbook .sig-pb-links { display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:4px; font-size:.8rem; }
+.signals .reading,.signals article.paper,.signals .net-map,.signals .net-map details { min-width:0; max-width:100%; }
+.signals .net-toc button { display:block; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+.signals .net-toc button > span:first-child { display:inline-block; margin-right:6px; }
+.signals .paper .net-subhead,.signals .paper h2,.signals .paper h3,.signals .paper p,.signals .paper li { overflow-wrap:anywhere; }
+.signals .net-table-wrap,.signals .net-code { position:relative; max-width:100%; min-width:0; }
+.signals .net-table-wrap td,.signals .net-table-wrap th { overflow-wrap:break-word; }
+.signals .net-intuition,.signals .worked,.signals .pitfall { overflow-wrap:anywhere; min-width:0; }
+@media screen and (max-width:480px) {
+  .signals .net-table-wrap table { font-size:.8rem; }
+  .signals .net-table-wrap :is(th,td) { padding:6px 7px; }
+  .sig-playbook td:first-child { white-space:normal; }
+}
 @media print {
   .signals .qn-book .qn-item { font-size:9.5pt; line-height:1.32; }
+  .sig-playbook { break-before:page; }
+  .sig-playbook summary { font-size:15pt; list-style:none; }
+  .sig-playbook table { font-size:8.5pt; line-height:1.32; }
+  .sig-playbook tr { break-inside:avoid; }
 }
