@@ -62,7 +62,44 @@
     rankingRequests = new Set(),
     rankingTimes = new Map(),
     rankingRevision = 0;
-  const appKey = (key) => M.keys.includes(key);
+  const appKey = (key) => M.keys.includes(key) || !!M.termBank(key);
+  // Old term banks were shared by every login in this browser. Retain the
+  // original keys untouched and bind the import to the pre-upgrade owner.
+  const legacyOwner = ns + "term-owner";
+  const termKeys = prefix => Object.keys(localStorage)
+    .filter(key => key.startsWith(prefix) && M.termBank(key.slice(prefix.length)))
+    .map(key => key.slice(prefix.length));
+  if (!previewNamespace && !get(legacyOwner) && termKeys("").length)
+    set(legacyOwner, user || "unclaimed");
+  function importPractice() {
+    const done = ns + user + ":term-imported";
+    if (previewNamespace || get(done) || accessState() !== "ready" || get(ownerKey) !== user) return;
+    if (get(legacyOwner) === "unclaimed") {
+      if (!confirm("Trình duyệt này có bài luyện tập chưa gắn tài khoản. Gộp vào tài khoản " +
+          profile.nickname + " và giữ bản gốc trên máy?")) {
+        set(done, "skipped");
+        return;
+      }
+      set(legacyOwner, user);
+    }
+    if (get(legacyOwner) !== user) return;
+    const pending = new Set(queue().map(op => op.rid));
+    const imports = [];
+    for (const key of termKeys("")) {
+      const raw = get(key);
+      const bank = M.parse(raw, null);
+      if (!bank || typeof bank !== "object" || Array.isArray(bank)) continue;
+      if (get(bucket() + key) === null) set(bucket() + key, raw);
+      for (const op of M.diff(key, null, raw, {})) {
+        if (!pending.has(op.rid)) imports.push({ ...op, legacy: true });
+      }
+    }
+    // Only mark complete after all requests are durable. A closed tab, a
+    // dropped response or >200 records must not lose the unsent remainder.
+    addOperations(imports);
+    set(done, "queued");
+  }
+
   let historySource = null, historyJSON = "{}", appliedHistory = null;
   function confirmedHistory() {
     if (historySource !== remote) {
@@ -86,7 +123,7 @@
   }
   function records(prefix = bucket()) {
     const all = {};
-    for (const key of M.keys) {
+    for (const key of user && prefix === bucket() ? M.keys.concat(termKeys(prefix)) : M.keys) {
       if (key === "kma_study_logs_v1") continue;
       Object.assign(all, M.flatten(key, get(prefix + key)));
     }
@@ -97,16 +134,17 @@
     operations = operations.filter(op => op.kind !== "study");
     if (!operations.length) return;
     const pending = queue();
+    const latest = new Map(pending.map(op => [op.rid, op]));
     let sequence = Math.max(
       Date.now(),
       ...pending.map((op) => op.createdAt || 0),
     );
     for (const op of operations) {
-      const prev = pending.filter((p) => p.rid === op.rid).at(-1);
+      const prev = latest.get(op.rid);
       if (prev) op.baseVersion = prev.baseVersion + 1;
       op.createdAt = ++sequence;
       set(outboxPrefix() + op.opId, JSON.stringify(op));
-      pending.push(op);
+      latest.set(op.rid, op);
     }
     scheduleSync();
     renderStatus();
@@ -128,8 +166,8 @@
       return nativeSet.call(this, key, value);
     if (key === "kma_study_logs_v1") return;
     const previous = get(bucket() + key);
-    set(bucket() + key, value);
     capture(key, previous, String(value));
+    set(bucket() + key, value);
     if (key === "kma_study_logs_v1") renderStreakTrigger();
   };
   Storage.prototype.removeItem = function (key) {
@@ -151,7 +189,7 @@
     if (user && authenticated) syncTimer = setTimeout(sync, 650);
   }
   function apply(data) {
-    const payload = M.project(data, queue()),
+    const payload = M.project(data, queue(), key => get(bucket() + key)),
       changed = [];
     for (const [key, value] of Object.entries(payload)) {
       // The view starts without trusted history on every page load. Comparing
@@ -189,7 +227,10 @@
       // that note until the user resolves it; queued operations never change after send.
       const blocked = new Set(conflicts.map((c) => c.op.rid)),
         picked = new Set();
-      const batch = queue()
+      // A pending practice upload must not prevent initial profile loading
+      // if the new database migration has not reached this host yet.
+      const outbox = queue();
+      const batch = !profileReady && outbox.some(op => !M.subjects.includes(op.subject)) ? [] : outbox
         .filter((op) => {
           if (blocked.has(op.rid) || picked.has(op.rid)) return false;
           picked.add(op.rid);
@@ -200,14 +241,24 @@
         ? await rpc("study_sync", { p_operations: batch })
         : await rpc("study_snapshot");
       if (!authenticated || user !== syncingUser) return;
+      if (!result?.records || typeof result.records !== "object" || Array.isArray(result.records))
+        throw new Error("Missing study snapshot");
       for (const id of result.accepted || []) remove(outboxPrefix() + id);
-      remote = result.records || {};
+      remote = result.records;
       if (result.profile && syncingProfileRevision === profileRevision) {
         profile = result.profile;
         profileReady = true;
       }
-      for (const [key, value] of Object.entries(remote))
-        versions[key] = value.version;
+      importPractice();
+      // Another tab may already have applied a newer response.
+      const savedVersions = M.parse(get(ns + user + ":versions"), {});
+      for (const [key, value] of Object.entries(remote)) {
+        if (!M.subjects.includes(value.subject) && value.kind !== "study" &&
+            (savedVersions[key] || 0) > value.version) {
+          delete remote[key];
+        } else savedVersions[key] = value.version;
+      }
+      versions = savedVersions;
       set(ns + user + ":versions", JSON.stringify(versions));
       conflicts = conflicts.filter((c) =>
         queue().some((op) => op.rid === c.op.rid),
@@ -292,6 +343,11 @@
       );
     }
     renderStreakTrigger();
+    const practiceCaption = document.getElementById("spring-storage");
+    if (practiceCaption && !practiceCaption.dataset.storageError) {
+      const status = "Đáp án và dấu sao · " + stateLabel();
+      if (practiceCaption.textContent !== status) practiceCaption.textContent = status;
+    }
     const studyCaption = document.getElementById("study-storage-caption");
     const captionText = user
       ? "Lưu theo tài khoản · Tự đồng bộ"
@@ -377,6 +433,7 @@
     profileRevision++;
     profile = saved;
     profileReady = true;
+    importPractice();
     rankingCache.clear();
     refreshRanking();
     renderStatus();
@@ -1228,7 +1285,10 @@
       avatar.classList.add('account-profile-avatar');previous.replaceWith(avatar);
     }
   });
-  document.addEventListener("visibilitychange", renderStreakTrigger);
+  document.addEventListener("visibilitychange", () => {
+    renderStreakTrigger();
+    if (document.visibilityState === "visible") scheduleSync();
+  });
   window.addEventListener("storage", (event) => {
     if (event.key === "kma_study_logs_v1") renderStreakTrigger();
     if (event.key === ownerKey && event.newValue !== user) {

@@ -6,8 +6,8 @@
 })(typeof window === "object" ? window : globalThis, function () {
   "use strict";
   const subjects = ["ktvxl", "tthcm", "vldc", "xstk"];
-  // Term answers and stars are local. Only server-confirmed study time is shared.
-  const studySubjects = subjects.concat(["csdl","qtm","lsd","lttt","tcd","trr","ttattt","ta2","gdtc","other"]);
+  const termSubjects = ["csdl","qtm","lsd","lttt","tcd","trr","ttattt","ta2"];
+  const studySubjects = subjects.concat(termSubjects, ["gdtc","other"]);
   const keys = subjects
     .flatMap((s) => [
       "kma_user_answers_" + s + "_v2",
@@ -44,7 +44,63 @@
   function rid(kind, subject, id) {
     return kind + "|" + subject + "|" + encodeURIComponent(id);
   }
+  // A pack can contain the same source question as another pack. Aliases
+  // already use the original pack's key. Lesson IDs can also contain "/".
+  const termPrefix = "kma_term_practice_v1_";
+  function termBank(key) {
+    if (typeof key !== "string" || !key.startsWith(termPrefix)) return null;
+    const match = /^([a-z0-9]+)(?:_([\w-]{1,40}))?$/.exec(key.slice(termPrefix.length));
+    return match && termSubjects.includes(match[1])
+      ? { subject: match[1], pack: match[2] || "" }
+      : null;
+  }
+  const validOrder = (order) => Array.isArray(order) && order.length === 4 &&
+    [0, 1, 2, 3].every(i => order.includes(i));
+  function termRecords(bank, data) {
+    const records = {};
+    if (!plain(data)) return records;
+    const { subject, pack } = bank;
+    for (const [question, item] of Object.entries(data)) {
+      if (!plain(item) || question === "last" || !/^[\w./-]+$/.test(question) ||
+          !idOK(question.replaceAll("/", "-"))) continue;
+      const id = pack + "." + question.replaceAll("_", "__").replaceAll("/", "_s");
+      if (!idOK(id)) continue;
+      if ([0, 1, 2, 3].includes(item.picked)) {
+        const value = { isCorrect: item.picked === 0, answer: item.picked };
+        if (validOrder(item.order)) value.order = item.order;
+        records[rid("answer", subject, id)] = { kind: "answer", subject, id, value };
+      }
+      if (item.marked === true)
+        records[rid("star", subject, id)] = { kind: "star", subject, id, value: true };
+    }
+    return records;
+  }
+  function projectTerm(banks, entry, read) {
+    const { id, kind, value, subject } = entry;
+    if (!idOK(id) || !["answer", "star"].includes(kind)) return;
+    const split = id.indexOf(".");
+    if (split < 0) return;
+    const key = termPrefix + subject + (split ? "_" + id.slice(0, split) : "");
+    const question = id.slice(split + 1).replace(/__|_s/g, s => s === "__" ? "_" : "/");
+    if (!termBank(key) || !idOK(question.replaceAll("/", "-")) || question === "last") return;
+    if (kind === "answer" && value !== null && ![0, 1, 2, 3].includes(value?.answer)) return;
+    if (!banks[key]) {
+      const cached = parse(read?.(key), {});
+      banks[key] = plain(cached) ? cached : {};
+    }
+    const bank = banks[key];
+    if (!Object.hasOwn(bank, question) || !plain(bank[question]))
+      bank[question] = { picked: null, marked: false };
+    const item = bank[question];
+    if (kind === "star") item.marked = value === true;
+    else {
+      item.picked = value?.answer ?? null;
+      if (validOrder(value?.order)) item.order = value.order;
+    }
+  }
   function flatten(key, raw) {
+    const bank = termBank(key);
+    if (bank) return termRecords(bank, parse(raw, null));
     const records = {};
     if (!keys.includes(key)) return records;
     const data = parse(raw, null);
@@ -220,7 +276,7 @@
       acknowledged: [...acknowledged].slice(-15000),
     };
   }
-  function project(records, queue) {
+  function project(records, queue, read) {
     const merged = { ...records };
     for (const op of queue) merged[op.rid] = { ...op };
     const payload = {};
@@ -231,6 +287,10 @@
     payload.kma_question_notes_v1 = { version: 1, notes: [] };
     payload.kma_study_logs_v1 = {};
     for (const entry of Object.values(merged)) {
+      if (termSubjects.includes(entry?.subject) && entry.kind !== "study") {
+        projectTerm(payload, entry, read);
+        continue;
+      }
       if (
         !entry ||
         entry.value === null ||
@@ -292,6 +352,7 @@
   }
   return {
     keys,
+    termBank,
     subjects,
     flatten,
     diff,
