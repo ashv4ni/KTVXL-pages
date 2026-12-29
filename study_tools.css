@@ -36,3 +36,6 @@
   #study-tools.is-dragging { transition: none; }
   #study-tools.is-dragging .study-tools-body { visibility: visible; }
 }
+@media print {
+  #study-tools, #side-planner-drawer, #side-notes-drawer, #note-table-dialog, .notes-toast-msg { display:none !important; }
+}
