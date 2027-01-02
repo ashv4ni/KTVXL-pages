@@ -83,3 +83,47 @@
   .ls-book .ls-item ol { margin:3pt 0; }
   .ls-book .titlepage p { font-size:10.5pt; }
 }
+
+/* End-of-term essay practice */
+.ls-writing { display:grid; grid-template-columns: minmax(220px,29%) minmax(0,1fr); gap:clamp(24px,5vw,78px); padding-block:30px 60px; align-items:start; }
+.ls-writing :is(article,.ls-directory) { min-width:0; overflow-wrap:anywhere; }
+.ls-directory { position:sticky; top:var(--top); }
+.ls-directory h2 { font-size:1.05rem; margin:0 0 14px; }
+.ls-directory :is(label,select) { display:none; }
+.ls-directory nav { position:relative; max-height:calc(100dvh - var(--top) - 85px); overflow:auto; overscroll-behavior:contain; }
+.ls-directory nav a { display:flex; gap:12px; align-items:baseline; padding:11px 10px; font-size:.9rem; line-height:1.45; color:var(--text-main); border-bottom:1px solid var(--border-color); }
+.ls-directory nav span { flex:none; white-space:nowrap; font-size:.78rem; color:var(--text-muted); font-variant-numeric:tabular-nums; }
+.ls-directory nav :is(a:hover,[aria-current]) { background:var(--accent-soft); color:var(--accent); }
+.ls-directory nav [aria-current] { font-weight:650; }
+.ls-writing article { max-width:760px; }
+.ls-writing article h2 { font-size:clamp(1.15rem,2vw,1.48rem); margin:16px 0 12px; line-height:1.5; }
+.ls-source,.ls-jump { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; font-size:.85rem; color:var(--text-muted); }
+.ls-writing article a { color:var(--accent); font-weight:600; padding-block:6px; }
+.ls-writing article a:hover { text-decoration:underline; }
+.ls-jump { padding-block:8px; border-block:1px solid var(--border-color); }
+.ls-jump :first-child { margin-right:auto; }
+.ls-writing article label { display:block; margin:22px 0 8px; font-weight:650; }
+.ls-writing :is(textarea,select) { width:100%; font:inherit; font-size:1rem; padding:12px; line-height:1.65; background:var(--bg-card); color:var(--text-main); border:1px solid var(--line-strong); border-radius:8px; }
+.ls-writing textarea { display:block; resize:vertical; }
+.ls-writing small { display:block; margin:6px 0 20px; color:var(--text-muted); }
+.ls-writing summary { cursor:pointer; padding:15px 0; font-weight:650; color:var(--accent); }
+.ls-writing .ls-brief { background:var(--accent-soft); padding:0 18px; border-radius:9px; }
+.ls-writing p { white-space:pre-line; line-height:1.75; margin:0 0 .8em; }
+.ls-writing .ls-brief p { margin:0; padding-bottom:16px; }
+.ls-writing .ls-caution { border-left:3px solid var(--accent); padding-left:14px; margin:10px 0 22px; }
+.ls-writing .ls-source strong { background:var(--accent-soft); color:var(--accent); padding:5px 9px; border-radius:5px; }
+.ls-writing .ls-source .ls-ai { background:var(--bg-card); color:var(--text-main); border:1px solid var(--line-strong); }
+.ls-answer section { padding:14px 0; border-top:1px solid var(--border-color); }
+.ls-answer section .ls-source { margin-bottom:16px; }
+.ls-writing .ls-scroll { overflow:auto; margin-bottom:1em; }
+.ls-writing table { border-collapse:collapse; font-size:.91rem; line-height:1.6; }
+.ls-writing :is(td,th) { min-width:148px; border:1px solid var(--border-color); padding:10px; vertical-align:top; white-space:pre-line; text-align:left; }
+.ls-writing th { background:var(--accent-soft); }
+@media(max-width:820px) {
+  .ls-writing { display:block; padding-top:20px; }
+  .ls-directory { position:static; margin-bottom:16px; }
+  .ls-directory nav { display:none; }
+  .ls-directory :is(label,select) { display:block; }
+  .ls-directory label { font-size:.84rem; margin-bottom:6px; color:var(--text-muted); }
+  .ls-writing .ls-jump { gap:10px; font-size:.8rem; }
+}
