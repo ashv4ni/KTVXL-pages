@@ -120,7 +120,7 @@
   .pp-trigger-bar[data-state="mid"] > i { background: var(--accent); }
   .pp-trigger-bar[data-state="done"] > i { background: var(--success); }
 
-  /* Source prefix tag pill (lms / kma_public / kev1n) */
+  /* Source tags */
   .pp-tag {
     flex: none;
     display: inline-flex;
@@ -146,12 +146,12 @@
     color: #96c7ff;
     border-color: #2c4e82;
   }
-  .pp-tag[data-tag="kma_public"] {
+  .pp-tag:is([data-tag="kma_public"],[data-tag="kmapublic"]) {
     background: #fbf1dc;
     color: #8f5005;
     border-color: #e9d2a2;
   }
-  body.dark-mode .pp-tag[data-tag="kma_public"] {
+  body.dark-mode .pp-tag:is([data-tag="kma_public"],[data-tag="kmapublic"]) {
     background: #332919;
     color: #f6c978;
     border-color: #5b4827;
@@ -543,7 +543,8 @@
       gap: 6px;
       font-size: .78rem;
     }
-    .pp-trigger .pp-tag { display: none; }
+    .pp-trigger .pp-tag:not([data-tag="kmapublic"]) { display: none; }
+    .pp-trigger-main:has([data-tag="kmapublic"]) { flex-wrap: wrap; row-gap: 3px; }
     .pp-pct {
       min-width: 40px;
       padding: 2px 6px;
@@ -555,5 +556,16 @@
       animation: none !important;
       transition: none !important;
     }
+  }
+}
+
+@media print {
+  .pp-tag[data-tag="kmapublic"] {
+    display: inline-block;
+    font: 600 9pt/1.4 sans-serif;
+    padding: 0 5px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    vertical-align: middle;
   }
 }
